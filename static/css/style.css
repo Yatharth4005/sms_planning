@@ -1,0 +1,694 @@
+/* --- Root Variables & Reset --- */
+:root {
+    --sidebar-color: #111827;
+    --sidebar-hover: #1f2937;
+    --primary-color: #2563eb;
+    --text-main: #111827;
+    --text-muted: #9ca3af;
+    --bg-light: #f9fafb;
+    --white: #ffffff;
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg-light);
+    overflow-x: hidden;
+}
+
+/* --- Sidebar Styling --- */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: 260px;
+    background: var(--sidebar-color);
+    padding: 20px;
+    z-index: 100;
+    transition: var(--transition);
+    /* Add these two lines: */
+    display: flex;
+    flex-direction: column; 
+}
+
+/* Sidebar Header: Logo on Left, Toggle on Right */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    padding: 0 5px;
+}
+
+.logo-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    background: var(--primary-color);
+    color: white;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo_name {
+    color: var(--white);
+    font-size: 19px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+#sidebar-toggle {
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 18px;
+    transition: var(--transition);
+}
+
+#sidebar-toggle:hover {
+    color: var(--white);
+}
+
+/* --- Navigation Links --- */
+.menu-label {
+    color: #4b5563;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin: 25px 0 10px 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    padding-left: 0; 
+    /* Add the lines below: */
+    flex: 1;               /* Takes up all remaining middle space */
+    overflow-y: auto;      /* Allows scrolling when zoomed in */
+    margin-bottom: 10px;   /* Gives a little breathing room before the profile card */
+}
+
+/* Optional: Make the scrollbar look sleek so it matches your dark sidebar */
+.nav-links::-webkit-scrollbar {
+    width: 4px;
+}
+.nav-links::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.nav-links li {
+    margin-bottom: 4px;
+}
+
+.nav-links li a {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.nav-links li a i {
+    min-width: 35px;
+    font-size: 19px;
+}
+
+.nav-links li a span {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Active & Hover States */
+.nav-links li a:hover {
+    background: var(--sidebar-hover);
+    color: var(--white);
+}
+
+.nav-links li a.active {
+    background: rgba(37, 99, 235, 0.1);
+    color: #3b82f6;
+    font-weight: 600;
+}
+
+.user-profile {
+    /* REMOVE these 4 lines */
+    /* position: absolute; */
+    /* bottom: 20px;       */
+    /* left: 20px;         */
+    /* right: 20px;        */
+    
+    /* Keep these existing styles */
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition);
+    
+    /* Add these two lines: */
+    margin-top: auto;      /* Forces the profile card to the very bottom */
+    width: 100%;           /* Ensures it still spans the full width of the sidebar */
+}
+
+.user-profile img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-color);
+}
+
+.user-details {
+    overflow: hidden;
+}
+
+.user-details .name {
+    display: block;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.user-details .job {
+    color: var(--text-muted);
+    font-size: 12px;
+    display: block;
+}
+
+/* --- Main Layout Adjustments --- */
+.main-container {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    transition: var(--transition);
+    min-height: 100vh;
+}
+
+.top-header {
+    height: 70px;
+    background: var(--white);
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+
+.header-left .page-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-box {
+    background: #f3f4f6;
+    padding: 8px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-box input {
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.profile-icon {
+    width: 35px;
+    height: 35px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.page-content {
+    padding: 30px;
+}
+
+/* --- Sidebar Collapsed Logic --- */
+.sidebar.collapsed {
+    width: 80px;
+}
+
+.sidebar.collapsed .logo_name,
+.sidebar.collapsed .menu-label,
+.sidebar.collapsed .nav-links li span,
+.sidebar.collapsed .user-details {
+    display: none;
+}
+
+.sidebar.collapsed ~ .main-container {
+    margin-left: 80px;
+    width: calc(100% - 80px);
+}
+
+.sidebar.collapsed .sidebar-header {
+    justify-content: center;
+}
+
+.sidebar.collapsed .user-profile {
+    justify-content: center;
+    padding: 8px;
+}
+
+/* 1. Hide the logo icon and name when collapsed */
+.sidebar.collapsed .logo-icon,
+.sidebar.collapsed .logo_name {
+    display: none;
+}
+
+/* 2. Center the toggle button when collapsed */
+.sidebar.collapsed .sidebar-header {
+    justify-content: center;
+    padding: 0;
+}
+
+/* 3. Hide the redundant toggle button in the header */
+.top-header #sidebar-toggle {
+    display: none; /* This removes it from the white header bar */
+}
+
+/* 4. Ensure the sidebar toggle inside the sidebar is always visible */
+.sidebar .sidebar-header #sidebar-toggle {
+    display: block;
+    font-size: 22px; /* Make it a bit bigger for easier clicking */
+}
+
+
+
+/* --- Professional Header Styling --- */
+.top-header {
+    height: 90px; /* Increased height for sub-title */
+    padding: 0 25px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-left .page-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.header-left .sub-title {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.header-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.control-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: #94a3b8;
+    letter-spacing: 0.5px;
+}
+
+/* Toggle Buttons (Daily/Weekly/Monthly) */
+.toggle-buttons {
+    display: flex;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.tgl-btn {
+    padding: 5px 15px;
+    border: none;
+    background: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    border-radius: 15px;
+    transition: 0.2s;
+}
+
+.tgl-btn.active {
+    background: #64748b;
+    color: white;
+}
+
+/* Date Input */
+.date-input-wrapper input {
+    border: 1px solid #e2e8f0;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #334155;
+    background: #f8fafc;
+}
+
+
+.btn-generate:hover { background: #4338ca; }
+
+
+
+
+
+
+/* Container for all right-side controls */
+.header-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* Spacing between groups */
+    background: white;
+    padding: 8px 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Wrapper for the buttons on the far right */
+.action-buttons-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 20px;
+    border-left: 1px solid #e2e8f0; /* Small divider line */
+}
+
+/* Generate Button Styling */
+.btn-generate {
+    background: #4f46e5;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+/* Save Button Styling (Blue text on white/light blue) */
+.btn-save {
+    background: #eff6ff; /* Light blue background */
+    color: #2563eb;       /* Strong blue text */
+    border: 1px solid #bfdbfe;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-save:hover {
+    background: #dbeafe;
+    border-color: #3b82f6;
+}
+
+/* Ensure View/Edit buttons look clean next to Save */
+.view-edit-switch {
+    display: flex;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.switch-btn {
+    padding: 8px 14px;
+    border: none;
+    background: white;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.switch-btn.active {
+    background: #f1f5f9;
+    color: #4f46e5;
+}
+
+/* Fix Bootstrap Body Conflict */
+body {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Ensure Sidebar stays fixed to left 0 */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    z-index: 100; /* Higher than Bootstrap's content but lower than Modals */
+}
+
+/* Ensure Main Container starts exactly after Sidebar */
+.main-container {
+    margin-left: 260px; /* Replace with your actual sidebar width */
+    width: calc(100% - 260px);
+    transition: all 0.5s ease;
+}
+
+/* When Sidebar is collapsed (if you have that feature) */
+.sidebar.close ~ .main-container {
+    margin-left: 78px;
+    width: calc(100% - 78px);
+}
+
+/* style.css */
+.nav-links {
+    list-style: none;
+    padding-left: 0; /* Add this line to fix the shift */
+}
+
+/* --- Dropdown Specific Styles --- */
+
+
+/* Allow the text to wrap to a second line instead of cutting off */
+.nav-links .menu-item .dropdown-header .link-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.3px;
+    
+    /* These three lines are the magic for wrapping */
+    white-space: normal;  /* Tells the browser it's okay to drop to line 2 */
+    line-height: 1.2;     /* Keeps the spacing tight between "Blast Furnace" and "Iron Zone" */
+    flex: 1;              /* Ensures it takes up the middle space properly */
+    
+    padding-right: 10px;  /* Gives a little breathing room before the arrow */
+}
+
+/* Make sure the arrow stays exactly where it should be */
+.dropdown-header .arrow {
+    margin-left: auto;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+    flex-shrink: 0; /* Prevents the arrow from shrinking */
+}
+
+/* Ensure the main icon stays at the top/center nicely if the text wraps */
+.dropdown-header {
+    display: flex;
+    align-items: center; /* Keeps everything vertically aligned */
+    padding: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: var(--transition);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dropdown-header:hover {
+    background: var(--sidebar-hover);
+    color: var(--white);
+    transform: translateX(4px);
+}
+
+.dropdown-header i:not(.arrow) {
+    min-width: 35px;
+    font-size: 19px;
+}
+
+/* .dropdown-header .arrow {
+    margin-left: auto;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+} */
+
+
+/* Accordion Logic */
+.sub-menu {
+    max-height: 0;
+    overflow: hidden;
+    list-style: none;
+    padding-left: 35px;
+    transition: max-height 0.4s ease-in-out;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 0 0 8px 8px;
+}
+
+/* Added .open and .active to ensure it catches your JS toggle */
+.menu-item.show .sub-menu,
+.menu-item.open .sub-menu,
+.menu-item.active .sub-menu {
+    max-height: 800px; /* Increased from 300px so longer menus don't cut off */
+    padding-bottom: 10px;
+}
+
+/* Rotates the arrow 90 degrees when open */
+.menu-item.show .arrow,
+.menu-item.open .arrow,
+.menu-item.active .arrow {
+    transform: rotate(90deg);
+}
+
+
+
+.sub-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.sub-menu li a:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sub-menu li a i {
+    font-size: 14px;
+    width: 20px;
+}
+
+
+/* --- Reverted to Blue Active State --- */
+.nav-link.active, 
+.sub-menu li a.active-link {
+    background: rgba(99, 146, 233, 0.1) !important; /* Light blue glow */
+    color: #3b82f6 !important;                     /* Primary blue text */
+    font-weight: 600;
+    border-left: 3px solid #2563eb;               /* Blue vertical bar */
+}
+
+/* Ensure sub-menu items hover in blue-grey as well */
+.sub-menu li a:hover {
+    color: var(--white);
+    background: rgba(37, 99, 235, 0.1);
+}
+
+/* --- Active & Green State --- */
+
+
+/* Collapsed Sidebar Tweaks */
+.sidebar.collapsed .arrow,
+.sidebar.collapsed .sub-menu,
+.sidebar.collapsed .link-name {
+    display: none;
+}
+
+/* --- Main Menu Typography (Bold & Differentiated) --- */
+.nav-links .menu-item .nav-link span,
+.nav-links .menu-item .dropdown-header .link-name {
+    font-size: 18px;          /* Slightly larger for main items */
+    font-weight: 700;         /* Strong Bold */
+    color: var(--white);      /* Brighter than sub-menu text */
+    letter-spacing: 0.3px;    /* Subtle spacing for professional look */
+}
+
+/* Ensure sub-menu items remain subtle to show hierarchy */
+.sub-menu li a {
+    font-weight: 400 !important; /* Regular weight for sub-items */
+    font-size: 14px !important;
+    color: var(--text-muted);    /* Dimmed color for secondary items */
+}
+
+/* --- Fix: Blue Active State (Reverted from Green) --- */
+.nav-link.active, 
+.sub-menu li a.active-link {
+    background: rgba(37, 99, 235, 0.15) !important; 
+    color: #3b82f6 !important;                     
+    font-weight: 600;
+    border-left: 4px solid #2563eb;               
+}
+
+/* --- Hover Highlight --- */
+.dropdown-header:hover, .nav-link:hover {
+    background: var(--sidebar-hover);
+    color: var(--white);
+}
+
+/* --- Partition Labels Inside Sub-Menus --- */
+.sub-menu-label {
+    color: #64748b;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 800;
+    padding: 12px 12px 4px 12px;
+    letter-spacing: 0.5px;
+    pointer-events: none; /* Prevents hovering/clicking */
+}

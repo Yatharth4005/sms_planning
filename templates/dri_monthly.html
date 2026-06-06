@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block header %}
+{% endblock header %}
+
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dri_monthly.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<div class="dri-page-wrapper">
+    <div class="planning-header-card">
+        <div class="header-left">
+            <div class="status-icon">
+                <i class="fa-solid fa-fire-flame-simple"></i>
+            </div>
+            <div class="header-titles">
+                <h1>DRI Monthly Planning</h1>
+                <p>Industrial Production Control</p>
+            </div>
+        </div>
+        
+       <div class="header-right">
+    <div class="mode-toggle">
+        <button id="viewModeBtn" class="tgl-btn active" onclick="setGlobalMode('view')">View</button>
+        <button id="editModeBtn" class="tgl-btn" onclick="setGlobalMode('edit')">Edit</button>
+    </div>
+    <div class="input-divider"></div>
+    <div class="erp-select">
+        <label>FINANCIAL YEAR</label>
+        <select id="yearSelect">
+            <option value="2024">2024 - 2025</option>
+            <option value="2025">2025 - 2026</option>
+            <option value="2026" selected>2026 - 2027</option>
+        </select>
+    </div>
+            <div class="erp-select">
+                <label>MONTH</label>
+                <select id="monthSelect">
+                    <option value="0">January</option>
+                    <option value="1">February</option>
+                    <option value="2">March</option>
+                    <option value="3" selected>April</option>
+                    <option value="4">May</option>
+                    <option value="5">June</option>
+                    <option value="6">July</option>
+                    <option value="7">August</option>
+                    <option value="8">September</option>
+                    <option value="9">October</option>
+                    <option value="10">November</option>
+                    <option value="11">December</option>
+                </select>
+            </div>
+            <button id="saveAllBtn" class="save-all-btn" onclick="saveAll(true)">
+    <i class="fa-solid fa-check-circle"></i> Save All
+</button>
+        </div>
+    </div>
+
+    <div class="dashboard-cards-container">
+    <div class="stat-card card-purple">
+        <div class="card-header-row">
+            <span class="shop-title">DRI UNIT - 01</span>
+            <span class="total-value-main" id="dash-u1-total">0</span>
+        </div>
+        <div class="card-detail-divider"></div>
+        <div class="card-furnace-breakdown">
+            <div class="furnace-item"><span class="f-name">Kiln-01</span><span class="f-val" id="val-u1-k1">0</span></div>
+            <div class="f-divider"></div>
+            <div class="furnace-item"><span class="f-name">Kiln-02</span><span class="f-val" id="val-u1-k2">0</span></div>
+            <div class="f-divider"></div>
+            <div class="furnace-item"><span class="f-name">Kiln-03</span><span class="f-val" id="val-u1-k3">0</span></div>
+            <div class="f-divider"></div>
+            <div class="furnace-item"><span class="f-name">Kiln-04</span><span class="f-val" id="val-u1-k4">0</span></div>
+            <div class="f-divider"></div>
+            <div class="furnace-item"><span class="f-name">Kiln-05</span><span class="f-val" id="val-u1-k5">0</span></div>
+            <div class="f-divider"></div>
+            <div class="furnace-item"><span class="f-name">Kiln-06</span><span class="f-val" id="val-u1-k6">0</span></div>
+        </div>
+    </div>
+
+    <div class="stat-card card-red">
+        <div class="card-header-row">
+            <span class="shop-title">DRI UNIT - 02</span>
+            <span class="total-value-main" id="dash-u2-total">0</span>
+        </div>
+        <div class="card-detail-divider"></div>
+        <div class="card-furnace-breakdown">
+            <div class="furnace-item"><span class="f-name">Kiln-07</span><span class="f-val" id="val-u2-k7">0</span></div>
+            <div class="f-divider"></div>
+            <div class="furnace-item"><span class="f-name">Kiln-08</span><span class="f-val" id="val-u2-k8">0</span></div>
+            <div class="f-divider"></div>
+            <div class="furnace-item"><span class="f-name">Kiln-09</span><span class="f-val" id="val-u2-k9">0</span></div>
+            <div class="f-divider"></div>
+            <div class="furnace-item"><span class="f-name">Kiln-10</span><span class="f-val" id="val-u2-k10">0</span></div>
+        </div>
+    </div>
+
+    <div class="stat-card card-green">
+        <div class="card-header-row">
+            <span class="shop-title">DRI (LUMPS) REQUIREMENT</span>
+            <span class="total-value-main" id="dash-lumps-total">0</span>
+        </div>
+        <div class="card-detail-divider"></div>
+        <div class="card-furnace-breakdown breakdown-3-col">
+            <div class="furnace-item"><span class="f-name">NOF</span><span class="f-val" id="val-lumps-nof">0</span></div>
+            <div class="f-divider"></div>
+            <div class="furnace-item"><span class="f-name">EAF-II</span><span class="f-val" id="val-lumps-eaf2">0</span></div>
+            <div class="f-divider"></div>
+            <div class="furnace-item"><span class="f-name">EAF-III</span><span class="f-val" id="val-lumps-eaf3">0</span></div>
+        </div>
+    </div>
+</div>
+
+    <div class="table-card">
+        <div class="table-viewport">
+            <table class="unified-table">
+                <thead>
+                    <tr class="main-header">
+                        <th rowspan="2" class="sticky-col date-head">DATE</th>
+                        <th colspan="8" class="prod-group">DRI UNIT - 01</th>
+                        <th colspan="6" class="prod-group">DRI UNIT - 02</th>
+                        <th rowspan="2" class="prod-group">DRI (1+2)</th>
+                        <th colspan="4" class="prod-group">DRI (LUMPS) REQUIREMENT</th>
+                        <th rowspan="2" class="sticky-col action-head">ACTION</th>
+                    </tr>
+                    <tr class="sub-header">
+                        <th>SHUTDOWN</th>
+                        <th>KILN-1</th><th>KILN-2</th><th>KILN-3</th><th>KILN-4</th><th>KILN-5</th><th>KILN-6</th>
+                        <th class="total-th">TOTAL</th>
+                        <th>SHUTDOWN</th>
+                        <th>KILN-7</th><th>KILN-8</th><th>KILN-9</th><th>KILN-10</th>
+                        <th class="total-th">TOTAL</th>
+                        
+                        <th>NOF</th><th>EAF-II</th><th>EAF-III</th>
+                        <th class="total-th">TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody id="driTableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dri_monthly.js') }}"></script>
+{% endblock %}

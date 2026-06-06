@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block header %}
+{% endblock header %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<div class="dashboard-container">
+    <div class="dash-top-bar">
+        <div class="dash-title-section">
+            <h2 class="dash-main-title">Production Executive Dashboard</h2>
+            <p class="dash-timestamp" id="current-date-display"></p>
+        </div>
+        <div class="dash-filters">
+            <select id="view-type" class="form-select dash-select">
+                <option value="daily">Daily View</option>
+                <option value="weekly">Weekly View</option>
+                <option value="monthly" selected>Monthly View</option>
+                <option value="yearly">FY Analysis</option>
+            </select>
+            <button class="btn-refresh-dash"><i class="fa-solid fa-sync"></i> Refresh Data</button>
+        </div>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="kpi-card theme-bf">
+            <div class="kpi-header">
+                <span>BLAST FURNACE</span>
+                <i class="fa-solid fa-fire-burner"></i>
+            </div>
+            <div class="kpi-body">
+                <div class="main-stat">
+                    <span class="value" id="bf-act">0</span>
+                    <span class="unit">Actual (T)</span>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-bar" id="bf-progress"></div>
+                </div>
+                <div class="stat-footer">
+                    <span>Target: <b id="bf-plan">0</b></span>
+                    <span class="percentage" id="bf-perc">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="kpi-card theme-dri">
+            <div class="kpi-header">
+                <span>DRI PRODUCTION</span>
+                <i class="fa-solid fa-cubes"></i>
+            </div>
+            <div class="kpi-body">
+                <div class="main-stat">
+                    <span class="value" id="dri-act">0</span>
+                    <span class="unit">Actual (T)</span>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-bar" id="dri-progress"></div>
+                </div>
+                <div class="stat-footer">
+                    <span>Target: <b id="dri-plan">0</b></span>
+                    <span class="percentage" id="dri-perc">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="kpi-card theme-sms">
+            <div class="kpi-header">
+                <span>SMS (STEEL)</span>
+                <i class="fa-solid fa-faucet-drip"></i>
+            </div>
+            <div class="kpi-body">
+                <div class="main-stat">
+                    <span class="value" id="sms-act">0</span>
+                    <span class="unit">Actual (T)</span>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-bar" id="sms-progress"></div>
+                </div>
+                <div class="stat-footer">
+                    <span>Target: <b id="sms-plan">0</b></span>
+                    <span class="percentage" id="sms-perc">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="kpi-card theme-caster">
+            <div class="kpi-header">
+                <span>CASTER OUTPUT</span>
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div class="kpi-body">
+                <div class="main-stat">
+                    <span class="value" id="caster-act">0</span>
+                    <span class="unit">Actual (T)</span>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-bar" id="caster-progress"></div>
+                </div>
+                <div class="stat-footer">
+                    <span>Target: <b id="caster-plan">0</b></span>
+                    <span class="percentage" id="caster-perc">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="analysis-row">
+        <div class="analysis-card table-section">
+            <div class="card-title">Unit Wise Summary (FY Totals)</div>
+            <table class="dash-table">
+                <thead>
+                    <tr>
+                        <th>Section/Unit</th>
+                        <th>Planned</th>
+                        <th>Actual</th>
+                        <th>Efficiency</th>
+                    </tr>
+                </thead>
+                <tbody id="summary-table-body">
+                    </tbody>
+            </table>
+        </div>
+        
+        <div class="analysis-card chart-section">
+            <div class="card-title">Production Trend (12 Months)</div>
+            <div class="mock-chart-container">
+                <div class="chart-bar" style="height: 60%;"><span>Apr</span></div>
+                <div class="chart-bar" style="height: 75%;"><span>May</span></div>
+                <div class="chart-bar" style="height: 45%;"><span>Jun</span></div>
+                <div class="chart-bar" style="height: 90%;"><span>Jul</span></div>
+                <div class="chart-bar" style="height: 80%;"><span>Aug</span></div>
+                <div class="chart-bar" style="height: 65%;"><span>Sep</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

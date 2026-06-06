@@ -1,0 +1,30 @@
+.grade-wrapper { padding: 20px; background: #f8fafc; min-height: 90vh; }
+.grade-header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.main-title { font-size: 24px; font-weight: 800; color: #1e293b; }
+.sub-text { color: #64748b; font-size: 14px; }
+
+.btn-add-new { background: #2563eb; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 600; transition: 0.3s; }
+.btn-add-new:hover { background: #1d4ed8; transform: translateY(-2px); }
+
+.grade-card { background: white; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; }
+.grade-table { width: 100%; border-collapse: collapse; }
+.grade-table thead th { background: #1e293b; color: white; padding: 15px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.grade-table tbody td { padding: 15px; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #334155; }
+
+/* Modal Styles */
+.grade-modal-content { border-radius: 16px; border: none; }
+.modal-header { background: #1e293b; color: white; border-top-left-radius: 16px; border-top-right-radius: 16px; }
+.form-label-custom { font-weight: 700; color: #334155; margin-bottom: 8px; display: block; }
+.custom-input { border: 2px solid #e2e8f0; border-radius: 8px; padding: 12px; }
+
+.chemistry-grid-container { background: #f1f5f9; padding: 20px; border-radius: 12px; }
+.grid-label { font-weight: 800; color: #475569; margin-bottom: 20px; font-size: 13px; text-transform: uppercase; }
+
+.chem-input-card { background: white; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; }
+.chem-name { font-weight: 800; font-size: 11px; color: #2563eb; display: block; margin-bottom: 5px; }
+.range-group { display: flex; gap: 4px; }
+.range-group input, .single-input { width: 100%; border: 1px solid #e2e8f0; border-radius: 4px; padding: 4px 8px; font-size: 12px; }
+.range-group input:focus { border-color: #2563eb; outline: none; }
+
+.btn-save { background: #059669; color: white; padding: 10px 40px; font-weight: 700; border-radius: 8px; }
+.btn-action { width: 32px; height: 32px; border-radius: 6px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }

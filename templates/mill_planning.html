@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mill_planning.css') }}">
+
+<div class="mill-planning-container">
+    <div id="blocksContainer">
+        <div class="date-block">
+            <div class="date-header">
+                <span><i class="fa-solid fa-calendar-day"></i> <span id="displayDate">Saturday, 14 Mar 2026</span></span>
+                <button class="btn-add-row" onclick="addMillRow()"><i class="fa-solid fa-plus"></i> Add Row</button>
+            </div>
+
+            <div class="table-responsive-wrapper">
+                <table class="excel-table mill-grid">
+                    <thead>
+                        <tr>
+                            <th colspan="5" class="header-dark-green">
+                                PLATE MILL
+                                <div class="status-badge-container">
+                                    <button class="status-btn active" onclick="handleStatusToggle(this, 'plate')">ACTIVE</button>
+                                    <div class="avail-text" id="plate-avail">Available: 24h</div>
+                                </div>
+                            </th>
+                            <th colspan="5" class="header-dark-green border-left-heavy">
+                                RAIL MILL
+                                <div class="status-badge-container">
+                                    <button class="status-btn active" onclick="handleStatusToggle(this, 'rail')">ACTIVE</button>
+                                    <div class="avail-text" id="rail-avail">Available: 24h</div>
+                                </div>
+                            </th>
+                            <th colspan="5" class="header-dark-green border-left-heavy">
+                                SPM
+                                <div class="status-badge-container">
+                                    <button class="status-btn active" onclick="handleStatusToggle(this, 'spm')">ACTIVE</button>
+                                    <div class="avail-text" id="spm-avail">Available: 24h</div>
+                                </div>
+                            </th>
+                        </tr>
+                        <tr class="sub-label-row">
+                            <td>Section</td><td>Grade</td><td>Customer</td><td>Plan</td><td>Actual</td>
+                            <td class="border-left-heavy">Section</td><td>Grade</td><td>Customer</td><td>Plan</td><td>Actual</td>
+                            <td class="border-left-heavy">Section</td><td>Grade</td><td>Customer</td><td>Plan</td><td>Actual</td>
+                        </tr>
+                    </thead>
+                    <tbody id="mill-tbody">
+                        <tr class="data-row">
+                            <td><select class="cell-select"><option value="">Select</option><option value="Sec A">Sec A</option></select></td>
+                            <td><select class="cell-select"><option value="">Select</option><option value="Grade 1">Grade 1</option></select></td>
+                            <td><select class="cell-select"><option value="">Select</option><option value="Cust X">Cust X</option></select></td>
+                            <td><input type="number" class="cell-input plate-p" value="0"></td>
+                            <td><input type="number" class="cell-input plate-a" value="0"></td>
+                            
+                            <td class="border-left-heavy"><select class="cell-select"><option value="">Select</option></select></td>
+                            <td><select class="cell-select"><option value="">Select</option></select></td>
+                            <td><select class="cell-select"><option value="">Select</option></select></td>
+                            <td><input type="number" class="cell-input rail-p" value="0"></td>
+                            <td><input type="number" class="cell-input rail-a" value="0"></td>
+                            
+                            <td class="border-left-heavy"><select class="cell-select"><option value="">Select</option></select></td>
+                            <td><select class="cell-select"><option value="">Select</option></select></td>
+                            <td><select class="cell-select"><option value="">Select</option></select></td>
+                            <td><input type="number" class="cell-input spm-p" value="0"></td>
+                            <td><input type="number" class="cell-input spm-a" value="0"></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td colspan="3">Total</td><td id="total-plate-p">0</td><td id="total-plate-a">0</td>
+                            <td colspan="3" class="border-left-heavy">Total</td><td id="total-rail-p">0</td><td id="total-rail-a">0</td>
+                            <td colspan="3" class="border-left-heavy">Total</td><td id="total-spm-p">0</td><td id="total-spm-a">0</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/mill_planning.js') }}"></script>
+{% endblock %}

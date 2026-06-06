@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}DRI Deviation - ABP/OSP{% endblock %}
+
+{% block header %}
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dri_prod_daily.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dri_deviation.css') }}">
+
+<div class="planning-container">
+    
+    <div class="header-card">
+        <div class="header-left">
+            <div class="icon-circle" style="background-color: #8b5cf6;">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h2 class="page-title">DRI Deviation - ABP/OSP</h2>
+        </div>
+        
+        <div class="header-right">
+            <div class="btn-group-container">
+                <button type="button" id="btn-view" class="mode-btn active" onclick="setMode('view')">View</button>
+                <button type="button" id="btn-edit" class="mode-btn" onclick="setMode('edit')">Edit</button>
+            </div>
+
+            <div class="month-selector-widget">
+                <div class="select-wrapper">
+                    <span class="select-label">REFERENCE DATE</span>
+                    <input type="date" id="ref-date" class="header-select" style="padding-top: 4px; cursor: pointer;" onchange="fetchData()">
+                </div>
+                
+            </div>
+
+            <button class="btn-save-green" onclick="saveData()">
+                <i class="fas fa-save"></i> Save All
+            </button>
+        </div>
+    </div>
+
+    <div class="table-wrapper mt-4">
+        <table class="dev-table" id="deviationTable">
+            <thead>
+                <tr>
+                    <th colspan="2" class="date-header-cell" style="background-color: #d9ead3 !important; color: #000; text-align: left; padding-left: 15px;">
+                        Date- <span id="display-date" style="font-weight: 800;"></span>
+                    </th>
+                    <th colspan="8" class="main-title-cell" style="background-color: #e6eed5 !important; color: #004d40; font-size: 1.1rem; text-align: center;">
+                        DRI Production ( Target v/s Actual )
+                    </th>
+                </tr>
+                <tr style="background-color: #e6eed5; color: #0f3224;">
+                    <th>Sec.</th>
+                    <th>Camp<br>Day</th>
+                    <th>Feed<br>Rate</th>
+                    <th>Target<br>ABP</th>
+                    <th>Target<br>OSP</th>
+                    <th>Actual<br>Prdn</th>
+                    <th>Diff.<br>ABP</th>
+                    <th>F/loss<br>(Min.)</th>
+                    <th>Avg.<br>Fe(M)</th>
+                    <th style="width: 25%;">Reason for losses</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in range(1, 11) %}
+                <tr class="k-row" data-kiln="{{ i }}">
+                    <td class="sec-label"><strong>K#{{ "%02d" | format(i) }}</strong></td>
+                    <td><input type="number" class="dev-input c-camp"></td>
+                    <td><input type="number" class="dev-input c-feed"></td>
+                    <td><input type="number" class="dev-input c-tabp"></td>
+                    <td><input type="number" class="dev-input c-tosp"></td>
+                    <td><input type="number" class="dev-input c-act"></td>
+                    <td class="c-diff fw-bold">0</td>
+                    <td><input type="number" class="dev-input c-floss"></td>
+                    <td><input type="number" class="dev-input c-fe"></td>
+                    <td><input type="text" class="dev-input txt-left c-reason"></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="summary-row dric-row">
+                    <td><strong>DRI C</strong></td>
+                    <td></td>
+                    <td class="s-feed">0</td>
+                    <td class="s-tabp">0</td>
+                    <td class="s-tosp">0</td>
+                    <td class="s-act">0</td>
+                    <td class="s-diff fw-bold">0</td>
+                    <td class="s-floss">0</td>
+                    <td class="s-fe">0</td>
+                    <td></td>
+                </tr>
+                <tr class="summary-row dri1-row">
+                    <td><strong>DRI 1</strong></td>
+                    <td></td>
+                    <td class="s-feed">0</td>
+                    <td class="s-tabp">0</td>
+                    <td class="s-tosp">0</td>
+                    <td class="s-act">0</td>
+                    <td class="s-diff fw-bold">0</td>
+                    <td class="s-floss">0</td>
+                    <td class="s-fe">0</td>
+                    <td></td>
+                </tr>
+                <tr class="summary-row dri2-row">
+                    <td><strong>DRI 2</strong></td>
+                    <td></td>
+                    <td class="s-feed">0</td>
+                    <td class="s-tabp">0</td>
+                    <td class="s-tosp">0</td>
+                    <td class="s-act">0</td>
+                    <td class="s-diff fw-bold">0</td>
+                    <td class="s-floss">0</td>
+                    <td class="s-fe">0</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dri_deviation.js') }}"></script>
+{% endblock %}

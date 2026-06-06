@@ -1,0 +1,129 @@
+/* Planning Page Specific UI */
+.planning-header {
+    background: var(--white);
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 1.5rem;
+}
+
+.planning-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--sidebar-color);
+    margin: 0;
+}
+
+.param-container {
+    padding: 0 2rem;
+    margin-bottom: 2rem;
+}
+
+.param-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.card-header {
+    background: #f8fafc;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.param-grid {
+    display: grid;
+    grid-template-columns: 120px repeat(4, 1fr);
+    gap: 1rem;
+    padding: 1.5rem;
+    align-items: center;
+}
+
+.grid-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.furnace-name {
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.param-grid input {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.param-grid input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.btn-generate-plan {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 1.5rem;
+    transition: 0.3s;
+}
+
+.btn-generate-plan:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+/* Table Styling */
+.table-card {
+    background: white;
+    margin: 0 2rem 2rem 2rem;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+th {
+    background: #f1f5f9;
+    color: #475569;
+    font-weight: 600;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+td {
+    padding: 8px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.total-col {
+    background: #f8fafc;
+    font-weight: 700;
+}
+
+tr:nth-child(even) { background: #fcfcfc; }
+tr:hover { background: #f1f5f9; }

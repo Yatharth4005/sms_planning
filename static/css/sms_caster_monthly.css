@@ -1,0 +1,916 @@
+/* Add this to the very top of your planning.css */
+body {
+    zoom: 0.8; /* Reduces size to 80% */
+    background-color: #f4f7f9; /* Keeps your background consistent */
+    overflow-x: hidden; /* Prevents unwanted horizontal scrolling */
+}
+
+/* Ensure the sidebar and header don't get misaligned */
+#main-content-wrapper, .container-fluid {
+    width: 100% !important;
+}
+
+
+
+
+
+:root {
+    --jindal-blue: #003366;
+    --bg-main: #f1f5f9;
+    --border-color: #cbd5e1;
+    --date-bg: #eef2ff; /* Professional Indigo Pastel for Date */
+    --date-text: #4338ca;
+    --radius-main: 12px;
+}
+
+body { background: var(--bg-main); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+.erp-header {
+    background: #fff;
+    padding: 12px 30px;
+    border-bottom: 2px solid var(--jindal-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky; top: 0; z-index: 1000;
+}
+
+.brand-logo { color: var(--jindal-blue); font-weight: 900; font-size: 1.4rem; letter-spacing: 1px; }
+.page-title { color: #64748b; font-size: 0.9rem; margin-left: 10px; font-weight: 600; }
+
+.control-pills {
+    background: #f8fafc; border: 1px solid var(--border-color);
+    border-radius: 8px; display: flex; padding: 4px;
+}
+
+.p-control { padding: 0 15px; }
+.p-control label { display: block; font-size: 0.6rem; font-weight: 800; color: #94a3b8; margin-bottom: 2px; }
+.p-control select { border: none; background: transparent; font-size: 0.8rem; font-weight: 700; outline: none; color: #1e293b; cursor: pointer; }
+.p-divider { width: 1px; background: var(--border-color); margin: 5px 0; }
+
+.erp-main { padding: 20px 30px 100px 30px; }
+
+.schedule-bar {
+    background: #fff; padding: 12px 25px; border-radius: var(--radius-main);
+    display: flex; justify-content: space-between; align-items: center;
+    border: 1px solid var(--border-color); margin-bottom: 20px;
+}
+
+.table-card-rounded {
+    background: #fff; border-radius: var(--radius-main);
+    border: 1px solid var(--border-color); overflow: hidden;
+}
+
+.modern-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.modern-table th, .modern-table td { padding: 10px; font-size: 0.75rem; border: 1px solid #e2e8f0; text-align: center; }
+
+/* Date Column Style */
+.date-col { background: var(--date-bg) !important; color: var(--date-text); font-weight: 800; border-right: 2px solid #c7d2fe !important; }
+
+.h-past-billet { background: #e0f2fe; color: #0369a1; font-weight: 800; }
+.h-past-combi { background: #f3e8ff; color: #7e22ce; font-weight: 800; }
+.h-past-slab { background: #ffe4e6; color: #be123c; font-weight: 800; }
+.sub-header-row th { background: #f8fafc; color: #64748b; font-weight: 700; font-size: 0.65rem; }
+
+/* Compact Monthly Production Footer */
+.monthly-summary-footer {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    width: 85%; max-width: 1000px; background: #0f172a;
+    color: #fff; padding: 12px 30px; border-radius: 50px;
+    display: flex; justify-content: space-around; align-items: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3); z-index: 1000;
+}
+
+.sum-item { display: flex; flex-direction: column; align-items: center; }
+.sum-label { font-size: 0.6rem; color: #94a3b8; font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
+.sum-value { font-size: 1.1rem; font-weight: 800; }
+.sum-divider { width: 1px; height: 25px; background: #334155; }
+.text-emerald { color: #10b981; }
+
+
+/* Professional Header Styles */
+.erp-header-professional {
+    background: #ffffff;
+    border-bottom: 3px solid var(--jindal-blue);
+    padding: 10px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.header-main-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-identity { display: flex; align-items: center; gap: 12px; }
+.brand-divider { color: var(--border-color); font-weight: 300; font-size: 1.5rem; }
+.page-title-main { color: #334155; font-weight: 600; font-size: 1rem; }
+
+/* Toggle Navigation Cards */
+.nav-toggle-container {
+    display: flex;
+    gap: 10px;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: 12px;
+    margin-right: 20px;
+}
+
+.nav-card {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+.nav-card i { font-size: 0.9rem; color: #64748b; }
+.nav-card span { font-size: 0.75rem; font-weight: 700; color: #64748b; }
+
+.nav-card:hover { background: rgba(255, 255, 255, 0.5); }
+
+.nav-card.active {
+    background: #ffffff;
+    border-color: var(--border-color);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-card.active i { color: var(--jindal-blue); }
+.nav-card.active span { color: var(--jindal-blue); }
+
+/* Period Selectors */
+.period-selectors { display: flex; align-items: center; gap: 15px; }
+.select-wrapper { display: flex; flex-direction: column; }
+.select-wrapper label { font-size: 0.6rem; font-weight: 800; color: #94a3b8; }
+.select-wrapper select {
+    border: none;
+    font-weight: 700;
+    color: var(--jindal-blue);
+    font-size: 0.85rem;
+    cursor: pointer;
+    background: transparent;
+}
+
+/* Schedule Banner Accent */
+.modern-schedule-banner {
+    background: #ffffff;
+    padding: 15px 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.banner-info { display: flex; align-items: center; gap: 15px; }
+.calendar-accent {
+    background: #eef2ff;
+    color: #4338ca;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 1.2rem;
+}
+
+.label-tiny { display: block; font-size: 0.6rem; font-weight: 800; color: #94a3b8; }
+.value-large { font-size: 1.1rem; font-weight: 800; color: #1e293b; }
+
+/* Section Analysis Table Enhancements */
+.analysis-table { table-layout: auto !important; }
+
+/* Group Row Headers (Product Categories) */
+.group-label { 
+    background: #f8fafc; 
+    font-weight: 800; 
+    color: var(--jindal-blue); 
+    text-align: left !important;
+    padding-left: 20px !important;
+}
+
+/* Pastel Product Colors */
+.prod-combi { background-color: #f3e8ff !important; color: #7e22ce; } /* Pastel Purple */
+.prod-billet { background-color: #e0f2fe !important; color: #0369a1; } /* Pastel Blue */
+.prod-slab { background-color: #ffe4e6 !important; color: #be123c; } /* Pastel Rose */
+
+/* Styling for Subtotals and Grand Totals */
+.row-subtotal { background-color: #f1f5f9; font-weight: 700; }
+.row-grand-total { background-color: #0f172a !important; color: white !important; }
+
+/* Alignment for monthly data cells */
+.analysis-table td:not(:first-child) { text-align: right; font-family: 'Roboto Mono', monospace; }
+
+/* Hidden state for month dropdown */
+.d-none { display: none !important; }
+
+/* --- Updated Table Total Styling --- */
+
+/* Pastel styling for Category Totals (e.g., TOTAL BILLET) */
+.row-subtotal-pastel {
+    background-color: #f8fafc !important; /* Extremely light slate */
+    font-weight: 700;
+    color: var(--jindal-blue);
+}
+
+/* Pastel styling for the Grand Total row (Bottom row of table) */
+.row-grand-total-pastel {
+    background-color: #e0f2fe !important; /* Soft Pastel Blue */
+    color: #0369a1 !important;           /* Deep blue text to match */
+    font-weight: 800;
+    border-top: 2px solid var(--border-color);
+}
+
+/* Ensure empty cells don't collapse */
+.analysis-table td {
+    min-height: 40px;
+    empty-cells: show;
+}
+
+/* Make product labels stand out with clean alignment */
+.prod-combi, .prod-billet {
+    vertical-align: middle !important;
+    text-align: center !important;
+}
+
+/* --- Professional Alignment & Font Updates --- */
+
+/* Force a clean Sans-Serif font across the entire table */
+.modern-table {
+    font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+}
+
+/* Specific alignment for the Section Column */
+.analysis-table td:nth-child(2) {
+    text-align: left !important;
+    padding-left: 15px !important;
+    font-weight: 500;
+    color: #475569; /* Slate gray for professional look */
+    letter-spacing: 0.02em;
+}
+
+/* Ensure the Product (rowspan) columns are perfectly centered */
+.analysis-table td[rowspan] {
+    vertical-align: middle !important;
+    text-align: center !important;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Improve dummy data readability */
+.analysis-table td {
+    height: 45px; /* Consistent row height */
+}
+
+
+.individual-rows-table td {
+    height: 35px;
+    vertical-align: middle;
+}
+
+.date-col {
+    vertical-align: middle !important;
+    font-size: 0.85rem;
+    border-bottom: 2px solid #cbd5e1 !important; /* Thick line between days */
+}
+
+/* Alternate row background for readability within the same day */
+.individual-rows-table tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+
+/* Vertical divider for caster groups */
+.caster-divider {
+    border-left: 2px solid #cbd5e1 !important; /* Steel gray line */
+}
+
+/* Header divider to match */
+.modern-table th.caster-divider {
+    border-left: 2px solid #94a3b8 !important;
+}
+
+/* Optional: Subtle hover effect for row clarity */
+.individual-rows-table tbody tr:hover {
+    background-color: #f1f5f9 !important;
+}
+
+/* Ensure the sub-header row alignment stays sharp */
+.sub-header-row th {
+    border-bottom: 2px solid #e2e8f0;
+}
+
+/* Vertical divider for caster groups */
+.caster-divider {
+    border-left: 2px solid #cbd5e1 !important;
+}
+
+/* Header Bottom Line */
+.sub-header-row th {
+    border-bottom: 3px solid #64748b !important; /* Thick line below column headers */
+    background: #f8fafc;
+    color: #475569;
+    font-size: 0.65rem;
+    padding: 8px 4px !important;
+}
+
+/* --- Caster Specific Column Coloring --- */
+
+/* SMS2 Billet - Blue Theme */
+.col-billet { background-color: #f0f9ff !important; color: #0369a1; }
+/* SMS2 Combi - Purple Theme */
+.col-combi { background-color: #faf5ff !important; color: #7e22ce; }
+/* SMS2 Slab - Rose Theme */
+.col-slab { background-color: #fff1f2 !important; color: #be123c; }
+
+/* Actual Column highlighting */
+.text-actual-val {
+    font-weight: 800;
+    color: #059669 !important; /* Emerald green for production actuals */
+}
+
+/* Table Cell refinement */
+.modern-table td {
+    padding: 8px 10px !important;
+    border: 1px solid #e2e8f0;
+    transition: background 0.2s;
+}
+
+.modern-table tbody tr:hover td:not(.date-col) {
+    filter: brightness(0.97); /* Subtle hover effect */
+}
+
+
+/* Styling for Stacked Plan/Actual in Footer */
+.sum-value-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.v-plan {
+    font-size: 0.75rem;
+    color: #94a3b8; /* Slate gray for Plan */
+    font-weight: 600;
+}
+
+.v-actual {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #ffffff; /* Bright white for Actual */
+}
+
+.v-actual.text-emerald {
+    color: #10b981 !important; /* Emerald for Aggregate */
+}
+
+.sum-item {
+    min-width: 150px;
+}
+
+/* Custom styling for the Dual Footer (Plan/Actual) */
+.sum-value-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.v-plan {
+    font-size: 0.75rem;
+    color: #94a3b8; /* Slate gray for Plan label */
+    font-weight: 600;
+}
+
+.v-actual {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #ffffff; /* Bright white for Actual value */
+}
+
+.v-actual.text-emerald {
+    color: #10b981 !important; /* Emerald green for Aggregate */
+}
+
+.sum-item {
+    min-width: 150px;
+}
+
+
+
+
+
+/* top card*/
+
+/* Container for the 4 Cards */
+/* Import Poppins Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* Apply Poppins to the whole card section */
+.summary-card-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px; /* Reduced gap to allow more room for content */
+    margin-bottom: 25px;
+    width: 100%; /* Ensures it matches table width */
+    font-family: 'Poppins', sans-serif !important;
+}
+
+.stat-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px 18px; /* Optimized padding to prevent overlap */
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    flex: 1; /* Makes cards grow equally to fill the full width */
+    min-width: 0; /* Important for flex child sizing */
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    white-space: nowrap; /* Prevents label and % from wrapping */
+}
+
+.stat-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-percent {
+    font-size: 0.95rem; /* Slightly larger for visibility */
+    font-weight: 800;
+}
+
+.stat-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-col { 
+    display: flex; 
+    flex-direction: column; 
+    flex: 1;
+}
+
+.stat-tiny { 
+    font-size: 0.55rem; 
+    font-weight: 600; 
+    color: #94a3b8; 
+    margin-bottom: -2px;
+}
+
+.stat-val { font-size: 1.2rem; font-weight: 700; color: #1e293b; }
+.stat-val-actual { font-size: 1.2rem; font-weight: 800; }
+
+.stat-divider { 
+    width: 1px; 
+    height: 25px; 
+    background: #e2e8f0; 
+    margin: 0 5px;
+}
+
+/* Progress Bar at bottom */
+/* Container for the progress line */
+.stat-progress-bg {
+    height: 6px; /* Slightly thicker for visibility */
+    background: #f1f5f9;
+    border-radius: 10px;
+    margin-top: 12px;
+    width: 100%;
+    overflow: hidden; /* Clips the inner bar to the rounded corners */
+}
+
+/* The actual colored line that moves */
+.stat-progress-bar {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); /* Adds a smooth growing effect */
+}
+
+
+/* Themes matching your table colors */
+.theme-billet .stat-val-actual, .theme-billet .stat-percent { color: #0369a1; }
+.theme-billet .stat-progress-bar { background: #0369a1; }
+.theme-billet { border-top: 4px solid #0369a1; }
+
+.theme-combi .stat-val-actual, .theme-combi .stat-percent { color: #7e22ce; }
+.theme-combi .stat-progress-bar { background: #7e22ce; }
+.theme-combi { border-top: 4px solid #7e22ce; }
+
+.theme-slab .stat-val-actual, .theme-slab .stat-percent { color: #be123c; }
+.theme-slab .stat-progress-bar { background: #be123c; }
+.theme-slab { border-top: 4px solid #be123c; }
+
+.theme-aggregate .stat-val-actual, .theme-aggregate .stat-percent { color: #059669; }
+.theme-aggregate .stat-progress-bar { background: #059669; }
+.theme-aggregate { border-top: 4px solid #059669; background: #f0fdf4; }
+
+/* Ensure footer summary bar hidden by default */
+.monthly-summary-footer { display: none !important; }
+
+
+/* Scroll and Sticky Management */
+.analysis-scroll-container {
+    max-height: 70vh;
+    overflow: auto;
+    border: 1px solid var(--border-color);
+}
+
+.sticky-header thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Sticky First and Second Columns */
+.sticky-col {
+    position: sticky;
+    left: 0;
+    background: white !important;
+    z-index: 5;
+    border-right: 2px solid var(--border-color) !important;
+}
+
+.sticky-col-2 {
+    position: sticky;
+    left: 150px; /* Width of the first column */
+    background: white !important;
+    z-index: 5;
+    border-right: 2px solid var(--border-color) !important;
+}
+
+.bg-total {
+    background-color: #f8fafc !important;
+    font-weight: 800;
+}
+
+/* Vertical & Horizontal grid lines enhancement */
+/* Analysis Table Layout */
+
+/* Container for the scrollable table */
+.analysis-scroll-container {
+    max-height: 70vh;
+    overflow: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.analysis-table {
+    width: 100%;
+    border-collapse: separate; /* Required for sticky columns to keep borders */
+    border-spacing: 0;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Header & Column Alignment */
+.analysis-table th, 
+.analysis-table td {
+    padding: 12px 8px !important;
+    font-size: 0.75rem;
+    text-align: center; /* Ensures month values are centered */
+    border: 0.5px solid #e2e8f0 !important;
+    white-space: nowrap;
+}
+
+/* Fixed width for Month columns to prevent distortion */
+.analysis-table th:not(.sticky-col):not(.sticky-col-2),
+.analysis-table td:not(.sticky-col):not(.sticky-col-2) {
+    min-width: 90px;
+    width: 90px;
+}
+
+/* Sticky Header Logic */
+.analysis-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* Caster Unit Column (Sticky Left 1) */
+.analysis-table .sticky-col {
+    position: sticky;
+    left: 0;
+    background: #f8fafc !important;
+    z-index: 50;
+    min-width: 120px !important;
+    width: 120px !important;
+    border-right: 2px solid #cbd5e1 !important;
+    color: #4338ca;
+    font-weight: 700;
+}
+
+/* Section Name Column (Sticky Left 2) */
+.analysis-table .sticky-col-2 {
+    position: sticky;
+    left: 120px; /* Must match Width of sticky-col */
+    background: #ffffff !important;
+    z-index: 40;
+    min-width: 160px !important;
+    width: 160px !important;
+    border-right: 2px solid #cbd5e1 !important;
+    text-align: left !important; /* Section names look better left-aligned */
+    padding-left: 15px !important;
+}
+
+/* Professional Colors */
+.analysis-table .group-label td {
+    background: #1e293b !important; /* Dark slate */
+    color: #ffffff !important;
+    text-align: left !important;
+    padding-left: 20px !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border: none !important;
+}
+
+.bg-total-column { background-color: #f1f5f9 !important; font-weight: 800; }
+.bg-percent-column { background-color: #ecfdf5 !important; color: #059669; font-weight: 800; }
+
+
+/* Styling for the Analysis Header */
+.analysis-main-header th {
+    background: linear-gradient(90deg, #003366 0%, #0052a3 100%) !important;
+    color: white !important;
+    padding: 15px !important;
+    font-size: 1rem !important;
+    letter-spacing: 2px;
+}
+
+/* Distinct Colors for Caster Units */
+.row-theme-billet .caster-name-cell { color: #0369a1; background: #f0f9ff !important; font-weight: 800; }
+.row-theme-billet td { border-bottom: 1px solid #c7e9ff; }
+
+.row-theme-combi .caster-name-cell { color: #7e22ce; background: #faf5ff !important; font-weight: 800; }
+.row-theme-combi td { border-bottom: 1px solid #e8d5fd; }
+
+.row-theme-slab .caster-name-cell { color: #be123c; background: #fff1f2 !important; font-weight: 800; }
+.row-theme-slab td { border-bottom: 1px solid #fabec2; }
+
+/* Section Name Styling */
+.section-name-cell {
+    font-weight: 600 !important;
+    color: #475569 !important;
+    background: #ffffff !important;
+}
+
+/* Group Label (SMS-II / SMS-III) */
+.group-label td {
+    background: #334155 !important;
+    color: #f8fafc !important;
+    font-size: 0.85rem !important;
+    padding: 10px 20px !important;
+    text-align: left !important;
+    text-transform: uppercase;
+}
+
+/* Highlight Total and Percentage */
+.font-bold {
+    font-weight: 700;
+}
+
+.bg-total-column {
+    background-color: #f8fafc !important;
+    color: #1e293b;
+}
+
+.bg-percent-column {
+    background-color: #ecfdf5 !important;
+    color: #059669 !important;
+}
+
+/* Smooth Scrolling for the container */
+.analysis-scroll-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+.analysis-scroll-container::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+
+/* Container to keep text centered and fixed during horizontal scroll */
+.sticky-center-content {
+    position: sticky;
+    left: 50%;
+    transform: translateX(-50%); /* Keeps it perfectly centered in the viewport */
+    display: inline-block;
+    width: max-content;
+    text-align: center;
+    pointer-events: none; /* Ensures it doesn't interfere with clicks */
+}
+
+/* Update Analysis Header for centering */
+.analysis-main-header th {
+    background: linear-gradient(90deg, #003366 0%, #0052a3 100%) !important;
+    color: white !important;
+    padding: 15px !important;
+    font-size: 1rem !important;
+    letter-spacing: 2px;
+    text-align: center !important; /* Base alignment */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Update Unit Group Labels for centering */
+.group-label td {
+    background: #334155 !important;
+    color: #f8fafc !important;
+    font-size: 0.85rem !important;
+    padding: 10px 0 !important;
+    text-transform: uppercase;
+    text-align: center !important; /* Base alignment */
+    border: none !important;
+    position: relative;
+}
+
+/* Ensure the table width doesn't collapse now that columns are removed */
+.analysis-table {
+    min-width: 1200px; /* Adjust based on your preferred minimum width */
+}
+
+/* Removed styles for .bg-total-column and .bg-percent-column as they are no longer used */
+
+/* Import Poppins if not already present */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Apply Poppins to the whole analysis table */
+.poppins-font {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Force uniform font size for Section names */
+.standard-font-size {
+    font-size: 0.75rem !important; /* Adjust this value to your preferred uniform size */
+    font-weight: 500 !important;
+    white-space: nowrap;
+}
+
+/* Ensure the Section Name Column has standard formatting */
+.section-name-cell {
+    color: #334155 !important;
+    background: #ffffff !important;
+    text-align: left !important;
+    padding-left: 15px !important;
+    height: 40px; /* Fixed height for uniformity */
+}
+
+/* Sticky Column 2 adjustment to ensure alignment */
+.analysis-table .sticky-col-2 {
+    left: 120px; 
+    z-index: 40;
+    min-width: 160px !important;
+    border-right: 2px solid #cbd5e1 !important;
+}
+
+/* Center group labels properly */
+.sticky-center-content {
+    position: sticky;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-block;
+    width: max-content;
+    font-weight: 600;
+}
+
+/* Update this existing class in your CSS file */
+.analysis-scroll-container {
+    /* calc(Total Viewport Height - Header/Banner Space) */
+    /* Adjust '250px' based on the height of your top navbar and banner */
+    height: calc(100vh - 250px); 
+    
+    /* Ensure it doesn't get too small on tiny screens */
+    min-height: 500px; 
+    
+    overflow: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure the main container doesn't have restrictive padding */
+.erp-main {
+    padding: 20px 30px 20px 30px; /* Reduced bottom padding */
+}
+
+/* 1. Global Font and Navy Color for Sections */
+.analysis-table {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+.section-name-cell {
+    /* Dark Navy Blue Color */
+    color: #001f3f !important; 
+    /* Uniform font size and weight */
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    text-align: left !important;
+    padding-left: 15px !important;
+    background: #ffffff !important;
+}
+
+/* 2. Style for Monthly Values (April to March) */
+.analysis-table td:not(.sticky-col):not(.sticky-col-2) {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 0.8rem !important;
+    color: #475569; /* Soft slate for numbers */
+    text-align: center !important; /* Centering the values */
+    vertical-align: middle !important;
+}
+
+/* 3. Header Alignment update */
+.sub-header-row th {
+    text-align: center !important;
+    font-weight: 700 !important;
+}
+
+/* 4. Fix for the scroll container height as requested earlier */
+.analysis-scroll-container {
+    height: calc(100vh - 220px); 
+    overflow: auto;
+}
+
+
+/* Styling for the Section Change Summary Card */
+.theme-changes {
+    border-top: 4px solid #dd6215; /* Slate header */
+    background: #fffbf8;
+    min-width: 200px;
+}
+
+.change-list-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 5px;
+}
+
+.change-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 0;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.change-row:last-child {
+    border-bottom: none;
+}
+
+.change-row span {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.change-row strong {
+    font-size: 0.9rem;
+    color: #1e293b;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.change-row small {
+    font-size: 0.6rem;
+    font-weight: 400;
+    color: #94a3b8;
+}
+
+/* Ensure the container can scroll if cards exceed width on small screens */
+.summary-card-row {
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.summary-card-row::-webkit-scrollbar {
+    height: 4px;
+}
+.summary-card-row::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Monthly Production Schedule - Full Output</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/monthly.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="plan-output-container">
+        <div class="page-header-bar mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2>Generated Monthly Production Schedule</h2>
+                <button class="btn-outline-primary" onclick="window.print()">
+                    <i class="fa-solid fa-print"></i> Print / Save PDF
+                </button>
+            </div>
+        </div>
+
+        <div class="table-scroller">
+            <table id="planOutputTable" class="plan-table">
+                <thead>
+                    <tr class="main-th heats-grp">
+                        <th rowspan="2" class="date-col">Date</th>
+                        <th colspan="4">No. of Heats</th>
+                        <th colspan="4">Production (Tons)</th>
+                        <th colspan="4">HM Consumption (Tons)</th>
+                        <th colspan="4">Total Charge (Tons)</th>
+                        <th colspan="4">DRI Lumps Required (Tons)</th>
+                        <th colspan="4">DRI Fines Req. (+1-3mm)</th>
+                    </tr>
+                    <tr class="sub-th">
+                        <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th class="total-col">TOTAL</th>
+                        <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th class="total-col">TOTAL</th>
+                        <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th class="total-col">TOTAL</th>
+                        <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th class="total-col">TOTAL</th>
+                        <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th class="total-col">TOTAL</th>
+                        <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th class="total-col">TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody id="planBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/monthly_calc.js') }}"></script>
+</body>
+</html>

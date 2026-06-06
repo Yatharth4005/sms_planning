@@ -1,0 +1,491 @@
+{% extends "base.html" %}
+
+/* This empty block overrides the header in base.html specifically for this page */
+{% block header %}{% endblock header %}
+
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+
+<div class="planning-container p-2"> 
+    <div class="card shadow-sm border-0 mb-3 compact-header" style="border-radius: 8px;">
+        <div class="card-body d-flex justify-content-between align-items-center py-2">
+            <div class="header-left d-flex align-items-center">
+                <h3 class="fw-bold mb-0" style="color: #2D3748; border-right: 2px solid #e2e8f0; padding-right: 12px; font-size: 1.25rem;">STEEL</h3>
+                <span class="text-teal ms-3 fw-bold" style="font-size: 0.95rem; letter-spacing: 0.5px;">OSP - Operations Planning</span>
+            </div>
+            
+            <div class="header-right d-flex gap-2 align-items-center">
+                <div class="filter-group">
+                    <label class="form-label mb-0 me-1 text-muted fw-bold" style="font-size: 11px;">FINANCIAL YEAR</label>
+                    <select id="finYearSelect" class="form-select form-select-sm shadow-sm" style="width: 120px; font-size: 0.8rem;"></select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="form-label mb-0 me-1 text-muted fw-bold" style="font-size: 11px;">MONTH</label>
+                    <select id="monthSelect" class="form-select form-select-sm shadow-sm" style="width: 110px; font-size: 0.8rem;"></select>
+                </div>
+
+                <button class="btn btn-warning btn-sm px-3 d-flex align-items-center gap-2 text-white" id="downloadExcelBtn" style="font-size: 0.8rem; height: 31px; background-color: #d97706; border-color: #d97706;">
+                    <i class="fa-solid fa-download"></i> Export OSP Excel
+                </button>
+
+                <button class="btn btn-teal btn-sm px-3 ms-2 d-flex align-items-center gap-2 text-white" id="saveAllBtn" style="font-size: 0.8rem; height: 31px;">
+                    <i class="fa-solid fa-floppy-disk"></i> Save OSP Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-2 mb-4" id="summaryCards">
+        <div class="col">
+            <div class="card shadow-sm h-100 summary-card card-border-heats">
+                <div class="card-body p-2">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="fw-bold text-uppercase mb-0 card-text-heats">No. of Heats</h6>
+                        <span class="fw-bold card-text-heats" style="font-size: 0.9rem;" id="card-heats-total">0</span>
+                    </div>
+                    <div class="row g-0 text-center">
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">NOF</div>
+                            <div class="fw-bold small" id="val-h-nof">0</div>
+                        </div>
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">EAF-II</div>
+                            <div class="fw-bold small" id="val-h-e2">0</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-muted mb-0">EAF-III</div>
+                            <div class="fw-bold small" id="val-h-e3">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm h-100 summary-card card-border-steel">
+                <div class="card-body p-2">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="fw-bold text-uppercase mb-0 card-text-steel">Steel Prod.</h6>
+                        <span class="fw-bold card-text-steel" style="font-size: 0.9rem;" id="card-steel-total">0</span>
+                    </div>
+                    <div class="row g-0 text-center">
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">NOF</div>
+                            <div class="fw-bold small" id="val-s-nof">0</div>
+                        </div>
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">EAF-II</div>
+                            <div class="fw-bold small" id="val-s-e2">0</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-muted mb-0">EAF-III</div>
+                            <div class="fw-bold small" id="val-s-e3">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm h-100 summary-card card-border-hm">
+                <div class="card-body p-2">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="fw-bold text-uppercase mb-0 card-text-hm">HM Req. (MT)</h6>
+                        <span class="fw-bold card-text-hm" style="font-size: 0.9rem;" id="card-hm-total">0</span>
+                    </div>
+                    <div class="row g-0 text-center">
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">NOF</div>
+                            <div class="fw-bold small" id="val-m-nof">0</div>
+                        </div>
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">EAF-II</div>
+                            <div class="fw-bold small" id="val-m-e2">0</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-muted mb-0">EAF-III</div>
+                            <div class="fw-bold small" id="val-m-e3">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm h-100 summary-card card-border-dri">
+                <div class="card-body p-2">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="fw-bold text-uppercase mb-0 card-text-dri">DRI Req. (MT)</h6>
+                        <span class="fw-bold card-text-dri" style="font-size: 0.9rem;" id="card-dri-total">0</span>
+                    </div>
+                    <div class="row g-0 text-center">
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">NOF</div>
+                            <div class="fw-bold small" id="val-d-nof">0</div>
+                        </div>
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">EAF-II</div>
+                            <div class="fw-bold small" id="val-d-e2">0</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-muted mb-0">EAF-III</div>
+                            <div class="fw-bold small" id="val-d-e3">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm h-100 summary-card card-border-charge">
+                <div class="card-body p-2">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="fw-bold text-uppercase mb-0 card-text-charge">Total Charge</h6>
+                        <span class="fw-bold card-text-charge" style="font-size: 0.9rem;" id="card-charge-total">0</span>
+                    </div>
+                    <div class="row g-0 text-center">
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">NOF</div>
+                            <div class="fw-bold small" id="val-c-nof">0</div>
+                        </div>
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">EAF-II</div>
+                            <div class="fw-bold small" id="val-c-e2">0</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-muted mb-0">EAF-III</div>
+                            <div class="fw-bold small" id="val-c-e3">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm h-100 summary-card card-border-hsize">
+                <div class="card-body p-2">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="fw-bold text-uppercase mb-0 card-text-hsize">Heat Size (MT)</h6>
+                        <span class="fw-bold card-text-hsize" style="font-size: 0.9rem;" id="card-hsize-total">—</span>
+                    </div>
+                    <div class="row g-0 text-center">
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">NOF</div>
+                            <div class="fw-bold small" id="val-hsize-nof">0</div>
+                        </div>
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">EAF-II</div>
+                            <div class="fw-bold small" id="val-hsize-e2">0</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-muted mb-0">EAF-III</div>
+                            <div class="fw-bold small" id="val-hsize-e3">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm h-100 summary-card card-border-hmheat">
+                <div class="card-body p-2">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="fw-bold text-uppercase mb-0 card-text-hmheat">HM / Heat</h6>
+                        <span class="fw-bold card-text-hmheat" style="font-size: 0.9rem;" id="card-hmheat-total">—</span>
+                    </div>
+                    <div class="row g-0 text-center">
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">NOF</div>
+                            <div class="fw-bold small" id="val-hmheat-nof">0</div>
+                        </div>
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">EAF-II</div>
+                            <div class="fw-bold small" id="val-hmheat-e2">0</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-muted mb-0">EAF-III</div>
+                            <div class="fw-bold small" id="val-hmheat-e3">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card shadow-sm h-100 summary-card card-border-yield">
+                <div class="card-body p-2">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h6 class="fw-bold text-uppercase mb-0 card-text-yield">Yield (%)</h6>
+                        <span class="fw-bold card-text-yield" style="font-size: 0.9rem;" id="card-yield-total">—</span>
+                    </div>
+                    <div class="row g-0 text-center">
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">NOF</div>
+                            <div class="fw-bold small" id="val-yield-nof">0%</div>
+                        </div>
+                        <div class="col-4 border-end">
+                            <div class="text-muted mb-0">EAF-II</div>
+                            <div class="fw-bold small" id="val-yield-e2">0%</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="text-muted mb-0">EAF-III</div>
+                            <div class="fw-bold small" id="val-yield-e3">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="monthly-table-wrapper shadow-sm">
+    <table class="table table-bordered text-center align-middle mb-0" id="monthlyPlanningTable">
+        <thead class="sticky-header">
+            <tr>
+                <th rowspan="2" class="sticky-col-header">Date</th>
+                <th colspan="7">No. of Heats
+                    <i class="fa-solid fa-calculator text-warning" style="cursor:pointer;" onclick="new bootstrap.Modal(document.getElementById('calcSettingsModal')).show()"></i>
+                </th> 
+                <th colspan="4">Steel Production (MT)</th>
+                <th colspan="3">HM %</th>
+                <th colspan="4">HM Requirement</th>
+                <th colspan="4">DRI (Lumps) Requirement</th>
+                <th colspan="4" class="grand-total-header">Total Charge</th>
+                <th colspan="3" style="background-color: #374151; color: #fff;">GPI Requirement</th> 
+
+                <th colspan="2">No. of Buckets</th>
+                <th colspan="2">Scrap</th>
+                <th colspan="2">Parsada</th>
+                <th colspan="2">DRI Fines (+1-3 mm)</th>
+                <th colspan="2">Bucket Charge</th>
+                <th colspan="3" style="background-color: #2d3748; color: #fff;">Yield %</th>
+                <th rowspan="2">Action</th>
+            </tr>
+            <tr class="sub-header">
+                <th>SD NOF</th><th>NOF</th>
+                <th>SD EAF-II</th><th>EAF-II</th>
+                <th>SD EAF-III</th><th>EAF-III</th>
+                <th>TOTAL</th>
+                
+                <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th>TOTAL</th>
+                <th>NOF</th><th>EAF-II</th><th>EAF-III</th>
+                <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th>TOTAL</th>
+                <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th>TOTAL</th>
+                
+                <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th>TOTAL</th>
+                <th>NOF</th><th>EAF-II</th><th>EAF-III</th>
+
+                <th>EAF-II</th><th>EAF-III</th> <th>EAF-II</th><th>EAF-III</th> <th>EAF-II</th><th>EAF-III</th> <th>EAF-II</th><th>EAF-III</th> <th>EAF-II</th><th>EAF-III</th> <th>NOF (%)</th><th>EAF-II (%)</th><th>EAF-III (%)</th> </tr>
+            </tr>
+        </thead>
+        <tbody id="planningBody">
+            </tbody>
+        <tfoot class="fw-bold" id="totalRow">
+            <tr>
+                <td class="sticky-col-cell">TOTAL</td>
+                <td>-</td> <td id="total-h-nof">0</td>
+                <td>-</td> <td id="total-h-e2">0</td>
+                <td>-</td> <td id="total-h-e3">0</td>
+                <td id="total-h-tot">0</td>
+                
+                <td id="total-s-nof">0</td><td id="total-s-e2">0</td><td id="total-s-e3">0</td><td id="total-s-tot">0</td>
+                <td>-</td><td>-</td><td>-</td>
+                <td id="total-m-nof">0</td><td id="total-m-e2">0</td><td id="total-m-e3">0</td><td id="total-m-tot">0</td>
+                <td id="total-d-nof">0</td><td id="total-d-e2">0</td><td id="total-d-e3">0</td><td id="total-d-tot">0</td>
+                <td id="total-c-nof">0</td><td id="total-c-e2">0</td><td id="total-c-e3">0</td><td id="total-c-gt">0</td>
+                <td id="total-gpi-nof">0</td><td id="total-gpi-e2">0</td><td id="total-gpi-e3">0</td>
+               
+                <td id="total-b-e2">0</td><td id="total-b-e3">0</td>
+                <td id="total-sc-e2">0</td><td id="total-sc-e3">0</td>
+                <td id="total-p-e2">0</td><td id="total-p-e3">0</td>
+                <td id="total-df-e2">0</td><td id="total-df-e3">0</td>
+                <td id="total-bc-e2">0</td><td id="total-bc-e3">0</td>
+               
+                <td class="text-muted">-</td><td class="text-muted">-</td><td class="text-muted">-</td>
+                <td>-</td> 
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<div class="modal fade" id="calcSettingsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-light">
+                <h6 class="modal-title fw-bold"><i class="fa-solid fa-gears me-2 text-teal"></i>Cycle Configuration (OSP Engine)</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <label class="small fw-bold text-muted">NOF EBT Every (Heats)</label>
+                        <input type="number" id="thr-nof-ebt" class="form-control form-control-sm" value="300">
+                    </div>
+                    <div class="col-6">
+                        <label class="small fw-bold text-muted">Shell after 'X' EBTs</label>
+                        <input type="number" id="thr-nof-cycle" class="form-control form-control-sm" value="4">
+                    </div>
+                    <div class="col-12">
+                        <label class="small fw-bold text-muted">EAF Shell Threshold (Heats)</label>
+                        <input type="number" id="thr-eaf-shell" class="form-control form-control-sm" value="420">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-teal btn-sm w-100 text-white" onclick="saveThresholds()">Apply & Recompute Live OSP</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="maintenance-dashboard-panel mt-5 mb-5">
+    <div class="d-flex align-items-center justify-content-between mb-4 px-2">
+        <div class="dashboard-section-title text-charcoal">
+            <i class="fa-solid fa-chart-line text-teal me-2"></i>
+            <span>OSP Live Automated Operations &amp; Campaign Tracking</span>
+        </div>
+        <div class="status-indicator-tag">
+            <span class="dot-pulse-teal"></span> Active Production Run Forecast
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-xl-4 col-md-12">
+            <div class="furnace-insight-card h-100 border-top-nof">
+                <div class="card-unit-header">
+                    <div class="unit-title-group">
+                        <div class="icon-avatar nof-avatar"><i class="fa-solid fa-fire-burner"></i></div>
+                        <div>
+                            <h5 class="m-0 text-charcoal fw-bold" style="font-size: 0.95rem;">New Oxygen Furnace</h5>
+                            <span class="text-muted text-uppercase tracking-wider fw-semibold" style="font-size: 0.65rem;">Unit Code: NOF (OSP)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-unit-body">
+                    <div class="row g-2 mb-3 text-center">
+                        <div class="col-6">
+                            <div class="metric-mini-box">
+                                <span class="mini-label">EBT Total</span>
+                                <span class="badge bg-ebt font-monospace custom-badge-lg" id="panel-count-nof-ebt">0</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="metric-mini-box">
+                                <span class="mini-label">Shell Total</span>
+                                <span class="badge bg-shell font-monospace custom-badge-lg" id="panel-count-nof-shl">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-strip border-bottom-dash pb-2 mb-2">
+                        <span class="strip-label"><i class="fa-solid fa-history text-secondary me-1"></i> Last Maintenance:</span>
+                        <span class="strip-value text-dark fw-bold" id="panel-last-nof">—</span>
+                    </div>
+                    <div class="timeline-strip mb-3">
+                        <span class="strip-label"><i class="fa-solid fa-hourglass-start text-danger me-1"></i> Next Upcoming Run:</span>
+                        <span class="strip-value-badge" id="panel-next-nof">—</span>
+                    </div>
+                    <div class="log-matrix-box">
+                        <div class="log-matrix-title">OSP Sequence Log</div>
+                        <div class="log-matrix-list" id="log-list-nof">
+                            <div class="text-muted small ps-2 py-1">No shifts planned</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-md-6">
+            <div class="furnace-insight-card h-100 border-top-e2">
+                <div class="card-unit-header">
+                    <div class="unit-title-group">
+                        <div class="icon-avatar e2-avatar"><i class="fa-solid fa-bolt-lightning"></i></div>
+                        <div>
+                            <h5 class="m-0 text-charcoal fw-bold" style="font-size: 0.95rem;">Electric Arc Furnace II</h5>
+                            <span class="text-muted text-uppercase tracking-wider fw-semibold" style="font-size: 0.65rem;">Unit Code: EAF-2 (OSP)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-unit-body">
+                    <div class="row g-2 mb-3 text-center">
+                        <div class="col-6">
+                            <div class="metric-mini-box disabled-strip">
+                                <span class="mini-label">EBT Total</span>
+                                <span class="text-muted font-monospace small">—</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="metric-mini-box">
+                                <span class="mini-label">Shell Total</span>
+                                <span class="badge bg-shell font-monospace custom-badge-lg" id="panel-count-e2-shl">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-strip border-bottom-dash pb-2 mb-2">
+                        <span class="strip-label"><i class="fa-solid fa-history text-secondary me-1"></i> Last Maintenance:</span>
+                        <span class="strip-value text-dark fw-bold" id="panel-last-e2">—</span>
+                    </div>
+                    <div class="timeline-strip mb-3">
+                        <span class="strip-label"><i class="fa-solid fa-hourglass-start text-danger me-1"></i> Next Upcoming Run:</span>
+                        <span class="strip-value-badge" id="panel-next-e2">—</span>
+                    </div>
+                    <div class="log-matrix-box">
+                        <div class="log-matrix-title">OSP Sequence Log</div>
+                        <div class="log-matrix-list" id="log-list-e2">
+                            <div class="text-muted small ps-2 py-1">No shifts planned</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-md-6">
+            <div class="furnace-insight-card h-100 border-top-e3">
+                <div class="card-unit-header">
+                    <div class="unit-title-group">
+                        <div class="icon-avatar e3-avatar"><i class="fa-solid fa-bolt-lightning"></i></div>
+                        <div>
+                            <h5 class="m-0 text-charcoal fw-bold" style="font-size: 0.95rem;">Electric Arc Furnace III</h5>
+                            <span class="text-muted text-uppercase tracking-wider fw-semibold" style="font-size: 0.65rem;">Unit Code: EAF-3 (OSP)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-unit-body">
+                    <div class="row g-2 mb-3 text-center">
+                        <div class="col-6">
+                            <div class="metric-mini-box disabled-strip">
+                                <span class="mini-label">EBT Total</span>
+                                <span class="text-muted font-monospace small">—</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="metric-mini-box">
+                                <span class="mini-label">Shell Total</span>
+                                <span class="badge bg-shell font-monospace custom-badge-lg" id="panel-count-e3-shl">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-strip border-bottom-dash pb-2 mb-2">
+                        <span class="strip-label"><i class="fa-solid fa-history text-secondary me-1"></i> Last Maintenance:</span>
+                        <span class="strip-value text-dark fw-bold" id="panel-last-e3">—</span>
+                    </div>
+                    <div class="timeline-strip mb-3">
+                        <span class="strip-label"><i class="fa-solid fa-hourglass-start text-danger me-1"></i> Next Upcoming Run:</span>
+                        <span class="strip-value-badge" id="panel-next-e3">—</span>
+                    </div>
+                    <div class="log-matrix-box">
+                        <div class="log-matrix-title">OSP Sequence Log</div>
+                        <div class="log-matrix-list" id="log-list-e3">
+                            <div class="text-muted small ps-2 py-1">No shifts planned</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/osp.css') }}">
+<script src="{{ url_for('static', filename='js/osp.js') }}"></script>
+{% endblock %}

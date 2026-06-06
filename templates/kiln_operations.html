@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+{% block header %}
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/kiln_operations.css') }}">
+
+<header class="top-header">
+    <div class="header-left">
+        <h1 class="page-title">{{ title }}</h1>
+        <p class="sub-title">SMS Production Unit Overview</p>
+    </div>
+
+    <div class="header-right-controls" style="display: flex; gap: 15px; align-items: flex-end;">
+
+    <div class="control-group">
+            <span class="control-label" style="font-size: 10px; font-weight: 700; color: #64748b; display: block; margin-bottom: 4px;">EDIT MODE</span>
+            <div class="btn-group-container shadow-sm">
+                <button type="button" id="btn-view" class="mode-toggle-btn active" onclick="setMode('view')">View</button>
+                <button type="button" id="btn-edit" class="mode-toggle-btn" onclick="setMode('edit')">Edit</button>
+            </div>
+    </div>
+    
+    <div class="control-group">
+        <span class="control-label" style="font-size: 10px; font-weight: 700; color: #64748b;">MODE</span>
+        <div class="btn-group btn-group-sm shadow-sm" role="group">
+            <button type="button" class="btn btn-primary mode-btn active" data-mode="monthly">Monthly</button>
+            <button type="button" class="btn btn-outline-primary mode-btn" data-mode="yearly">Yearly</button>
+        </div>
+    </div>
+                                                                                        
+    <div class="control-group">
+        <span class="control-label" style="font-size: 10px; font-weight: 700; color: #64748b;">FINANCIAL YEAR</span>
+        <select id="finYearSelect" class="form-select form-select-sm shadow-sm" style="width: 120px; font-size: 0.8rem; font-weight: bold;"></select>
+    </div>
+
+    <div class="control-group" id="monthGroup">
+        <span class="control-label" style="font-size: 10px; font-weight: 700; color: #64748b;">MONTH</span>
+        <select id="monthSelect" class="form-select form-select-sm shadow-sm" style="width: 120px; font-size: 0.8rem; font-weight: bold;"></select>
+    </div>
+
+    <div class="action-buttons-wrapper">
+        <button class="btn-generate btn btn-primary btn-sm shadow-sm" style="padding: 5px 15px; font-weight: bold;">
+            <i class="fa-solid fa-rotate me-1"></i> Generate
+        </button>
+    </div>
+</div>
+</header>
+{% endblock header %}
+
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/kiln_operations.css') }}">
+
+<div class="container-fluid py-4">
+    
+    <!-- Enhanced Scorecards -->
+    <div class="summary-cards-container scorecards-row mb-3">
+
+        <div class="summary-card theme-green">
+            <div class="card-header">
+                <span class="card-title">OPERATIONAL KILNS</span>
+                <i class="fas fa-fire card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div>
+                    <span class="stat-value fs-2" id="sc-operational">0</span>
+                    <span class="unit-label" id="total-kilns-label">/ 10 Total</span>
+                </div>
+                <span class="sc-pill pill-green" id="sc-op-rate">0%</span>
+            </div>
+            <div class="card-indicator"></div>
+        </div>
+
+        <!-- <div class="summary-card theme-red">
+            <div class="card-header">
+                <span class="card-title">UNAVAILABLE UNITS</span>
+                <i class="fas fa-exclamation-triangle card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div>
+                    <span class="stat-value fs-2" id="sc-unavailable">0</span>
+                    <span class="badge ms-2" style="background-color:#fff5f6;color:#dc3545;border:1px solid #dc3545;font-size:0.70rem;padding:4px 6px;">Status Awareness</span>
+                </div>
+            </div>
+            <div class="card-indicator"></div>
+        </div> -->
+
+        <div class="summary-card theme-purple">
+            <div class="card-header">
+                <span class="card-title">AVG CAMPAIGN DAY</span>
+                <i class="fas fa-calendar-day card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div>
+                    <span class="stat-value fs-2" id="sc-avg-camp">0</span>
+                    <span class="unit-label">Days</span>
+                </div>
+            </div>
+            <div class="card-indicator"></div>
+        </div>
+
+        <div class="summary-card theme-orange">
+            <div class="card-header">
+                <span class="card-title">UNDER MAINTENANCE</span>
+                <i class="fas fa-wrench card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div>
+                    <span class="stat-value fs-2" id="sc-maintenance">0</span>
+                    <span class="unit-label">Kilns</span>
+                </div>
+            </div>
+            <div class="card-indicator"></div>
+        </div>
+
+        <div class="summary-card theme-dark">
+            <div class="card-header">
+                <span class="card-title">SHUTDOWN KILNS</span>
+                <i class="fas fa-power-off card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div>
+                    <span class="stat-value fs-2" id="sc-shutdown">0</span>
+                    <span class="unit-label">Kilns</span>
+                </div>
+            </div>
+            <div class="card-indicator"></div>
+        </div>
+
+        <div class="summary-card theme-blue">
+            <div class="card-header">
+                <span class="card-title">KILN AVAILABILITY</span>
+                <i class="fas fa-gauge card-icon"></i>
+            </div>
+            <div class="card-body">
+                <div>
+                    <span class="stat-value fs-2" id="sc-availability">0</span>
+                    <span class="unit-label">%</span>
+                </div>
+                <span class="sc-pill" id="sc-avail-pill" style="background:#dbeafe;color:#1d4ed8;">--</span>
+            </div>
+            <div class="card-indicator"></div>
+        </div>
+
+    </div>
+
+    <!-- Insight Panel -->
+    <div id="kiln-insight-panel" class="kiln-insight-panel mb-4"></div>
+
+    <div class="planning-header shadow-sm mb-4">
+        <h4 class="m-0"><i class="fa-solid fa-fire-burner me-2"></i>Kiln Operations Planning</h4>
+        <div class="header-actions">
+            <button class="btn btn-primary me-2" onclick="saveAllKilns()">
+                <i class="fa-solid fa-floppy-disk me-2"></i>Save Planning
+            </button>
+            <button class="btn btn-success" onclick="downloadExcel()">
+                <i class="fa-solid fa-file-excel me-2"></i>Download Excel
+            </button>
+        </div>
+    </div>
+
+    <div class="table-responsive shadow-sm rounded">
+        </div>
+</div>
+
+<div id="statusModal" class="modal-overlay">
+    <div class="modal-content shadow">
+        <div class="modal-header d-flex justify-content-between align-items-center">
+            <div>
+                <h5 class="mb-0 fw-bold text-white">STATUS TRANSITION</h5>
+                <small class="text-uppercase" style="letter-spacing: 1px; font-size: 0.7rem; color: #b0c4de;">Incident Root Cause & Recovery Estimate</small>
+            </div>
+            <span class="close-modal" id="closeModalCross">&lt;</span>
+        </div>
+        <div class="modal-body p-4">
+            <div class="mb-4">
+                <label class="form-label text-muted fw-bold text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Selected Status</label>
+                <div id="modalSelectedStatus" class="form-control bg-light fw-bold" style="color: #003366;">MAINTENANCE</div>
+            </div>
+            <div class="mb-2">
+                <label class="form-label text-muted fw-bold text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Estimated Completion Date</label>
+                <input type="date" id="modalEstimateDate" class="form-control fw-bold">
+            </div>
+            <p class="text-muted fst-italic text-uppercase mb-4" style="font-size: 0.7rem;">Planning will be unlocked for dates after this target.</p>
+            
+            <div class="d-flex justify-content-between gap-3">
+                <button id="cancelStatusBtn" class="btn btn-outline-secondary w-50 fw-bold">CANCEL</button>
+                <button id="saveStatusBtn" class="btn text-white w-50 fw-bold" style="background-color: #1a4971;">SAVE TRANSITION</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/kiln_operations.js') }}"></script>
+{% endblock %}

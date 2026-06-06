@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+
+{% block header %}
+{% endblock header %}
+
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/blast_monthly.css') }}">
+
+<div class="planning-container">
+    <div class="header-card">
+        <div class="header-left">
+            <div class="icon-circle">
+                <i class="fas fa-fire"></i>
+            </div>
+            <h2 class="page-title">Blast Furnace Monthly Planning</h2>
+        </div>
+        
+        <div class="header-right">
+    <div class="btn-group-container">
+        <button type="button" id="btn-view" class="mode-btn active" onclick="setMode('view')">View</button>
+        <button type="button" id="btn-edit" class="mode-btn" onclick="setMode('edit')">Edit</button>
+    </div>
+
+    <div class="select-wrapper">
+        <label class="select-label">FINANCIAL YEAR</label>
+        <select id="year-select" class="header-select" onchange="generateCalendar()">
+            <option value="2025">2025 - 2026</option>
+            <option value="2026">2026 - 2027</option>
+        </select>
+    </div>
+
+    <div class="select-wrapper">
+        <label class="select-label">MONTH</label>
+        <select id="month-select" class="header-select" onchange="generateCalendar()">
+            <option value="3">April</option>
+            <option value="0">May</option>
+            <option value="1">June</option>
+            <option value="2">July</option>
+            <option value="0">August</option>
+            <option value="1">September</option>
+            <option value="2">October</option>
+            <option value="0">Novemeber</option>
+            <option value="1">Decemeber</option>
+            <option value="0">January</option>
+            <option value="1">February</option>
+            <option value="0">March</option>
+            
+
+            </select>
+    </div>
+    
+    <button class="btn-save-green" onclick="saveData()">
+        <i class="fas fa-save"></i> Save All
+    </button>
+</div>
+    </div>
+
+
+<div class="summary-cards-container">
+    <div class="summary-card theme-blue">
+        <div class="card-header">
+            <span class="card-title">BF-1 TOTAL PRODUCTION</span>
+            <i class="fas fa-industry card-icon"></i>
+        </div>
+        <div class="card-body">
+            <span class="stat-value" id="bf1-cap-total">0</span>
+            <span class="unit-label">MT</span>
+        </div>
+        <div class="card-indicator"></div>
+    </div>
+
+    <div class="summary-card theme-purple">
+        <div class="card-header">
+            <span class="card-title">BF-1 PIG CASTING</span>
+            <i class="fas fa-cube card-icon"></i>
+        </div>
+        <div class="card-body">
+            <span class="stat-value" id="bf1-pig-total">0</span>
+            <span class="unit-label">MT</span>
+        </div>
+        <div class="card-indicator"></div>
+    </div>
+
+    <div class="summary-card theme-red">
+        <div class="card-header">
+            <span class="card-title">BF-2 TOTAL PRODUCTION</span>
+            <i class="fas fa-industry card-icon"></i>
+        </div>
+        <div class="card-body">
+            <span class="stat-value" id="bf2-cap-total">0</span>
+            <span class="unit-label">MT</span>
+        </div>
+        <div class="card-indicator"></div>
+    </div>
+
+    <div class="summary-card theme-green">
+        <div class="card-header">
+            <span class="card-title">BF-2 PIG CASTING</span>
+            <i class="fas fa-cube card-icon"></i>
+        </div>
+        <div class="card-body">
+            <span class="stat-value" id="bf2-pig-total">0</span>
+            <span class="unit-label">MT</span>
+        </div>
+        <div class="card-indicator"></div>
+    </div>
+
+    <div class="summary-card theme-blue">
+        <div class="card-header">
+            <span class="card-title">HM REQUIREMENT (MT)</span>
+            <span class="card-total-val" id="hm-grand-total">0</span>
+        </div>
+        <div class="card-body hm-grid">
+            <div class="stat-group">
+                <span class="stat-label">NOF</span>
+                <span class="stat-value-sm" id="hm-nof-total">0</span>
+            </div>
+            <div class="stat-group">
+                <span class="stat-label">EAF-II</span>
+                <span class="stat-value-sm" id="hm-eaf2-total">0</span>
+            </div>
+            <div class="stat-group">
+                <span class="stat-label">EAF-III</span>
+                <span class="stat-value-sm" id="hm-eaf3-total">0</span>
+            </div>
+        </div>
+        <div class="card-indicator"></div>
+    </div>
+</div>
+
+    <div class="table-wrapper">
+        <table class="bf-table">
+           <thead>
+    <tr>
+        <th class="sticky-col-left" rowspan="2">Date</th>
+        <th rowspan="2">BF-1 Shutdown</th>
+        <th rowspan="2">BF-1 Planning</th>
+        <th rowspan="2">BF-1 Pig Casting</th>
+        <th rowspan="2">SMS-2 Prod. Transfer</th>
+        <th rowspan="2">BF-2 Shutdown</th>
+        <th rowspan="2">BF-2 Planning</th>
+        <th rowspan="2">BF-2 Pig Casting</th>
+        <th rowspan="2">SMS-3 Prod. Transfer</th>
+        <th rowspan="2">BF(1+2) TOTAL</th>
+        <th rowspan="2">PIG IRON(1+2) TOTAL</th>
+        
+        <th rowspan="2">Total (T)</th>
+        
+       <th colspan="4" style="border-bottom: 2px solid #fff; text-align: center;">HM REQUIREMENT</th>
+        
+       <th rowspan="2" class="pig-iron-header">Pig Iron</th>
+        <th class="sticky-col-right" rowspan="2">Action</th>
+    </tr>
+    <tr>
+        <th>NOF</th>
+        <th>EAF-II</th>
+        <th>EAF-III</th>
+        <th>TOTAL</th>
+       
+    </tr>
+</thead>
+            <tbody id="planning-body">
+                </tbody>
+            <tfoot>
+    <tr class="summary-row">
+        <td class="sticky-col-left"><strong>TOTAL</strong></td> 
+        <td></td> <td id="ft-bf1-cap">0</td>
+        <td id="ft-bf1-pig">0</td>
+        <td></td> <td></td> <td id="ft-bf2-cap">0</td>
+        <td id="ft-bf2-pig">0</td>
+        <td></td> <td id="ft-bf-total">0</td>
+        <td id="ft-pig-total">0</td>
+        <td id="ft-grand-total">0</td>
+        <td id="ft-hm-nof">0</td>
+        <td id="ft-hm-eaf2">0</td>
+        <td id="ft-hm-eaf3">0</td>
+        <td id="ft-hm-total">0</td>
+        <td id="ft-pig-iron">0</td>
+        <td class="sticky-col-right"></td> </tr>
+</tfoot>
+        </table>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/blast_monthly.js') }}"></script>
+{% endblock %}

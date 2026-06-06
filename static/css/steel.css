@@ -1,0 +1,399 @@
+/* Add this to the very top of your planning.css */
+body {
+    zoom: 0.8; /* Reduces size to 80% */
+    background-color: #f4f7f9; /* Keeps your background consistent */
+    overflow-x: hidden; /* Prevents unwanted horizontal scrolling */
+}
+
+/* Ensure the sidebar and header don't get misaligned */
+#main-content-wrapper, .container-fluid {
+    width: 100% !important;
+}
+
+
+
+
+
+
+
+/* Container & Layout */
+
+
+/* New Header Container Styles */
+.planning-header-container {
+    margin-bottom: 20px;
+}
+
+.header-main-bar {
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border: 1px solid #eef2f6;
+}
+
+/* Left Side: STEEL | Monthly Planning */
+.header-left-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand-text {
+    font-size: 24px;
+    font-weight: 800;
+    color: #002d62; /* Dark Blue */
+    letter-spacing: 1px;
+}
+
+.separator {
+    color: #cbd5e1;
+    font-size: 24px;
+    font-weight: 300;
+}
+
+.page-subtitle {
+    font-size: 18px;
+    color: #64748b;
+    font-weight: 400;
+}
+
+/* Right Side: Month and Year Boxes */
+.header-right-section {
+    display: flex;
+    gap: 15px;
+}
+
+.info-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 5px 20px;
+    min-width: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.info-box label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.info-box .value-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2563eb; /* Blue color from image */
+}
+
+/* Adjust Action Controls spacing */
+.action-controls {
+    padding: 0 5px;
+}
+
+/* View/Edit Switch Styling inside Header */
+.view-edit-switch {
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 8px;
+    display: flex;
+    gap: 4px;
+}
+
+.switch-btn {
+    border: none;
+    padding: 6px 20px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+    background: transparent;
+    color: #64748b;
+}
+
+.switch-btn.active {
+    background: #ffffff;
+    color: #2563eb;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Save button styling when it appears in Edit mode */
+.btn-save-main {
+    background-color: #0f172a;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Ensure the header-right-section aligns items */
+.header-right-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+/* Update this existing class to ensure everything sits in a line */
+.header-right-section {
+    display: flex;
+    align-items: center; /* Keeps buttons and boxes vertically centered */
+    gap: 12px;           /* Standard spacing between elements */
+}
+
+/* Refined Toggle Switch Styling */
+.view-edit-switch {
+    background: #f1f5f9;
+    padding: 3px;        /* Slightly slimmer padding */
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.switch-btn {
+    border: none;
+    padding: 6px 16px;   /* Adjusted for the compact look in the image */
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.switch-btn.active {
+    background: #ffffff;
+    color: #2563eb;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+
+/* Table Design - Matches Image 2 */
+.planning-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #eef2f6;
+}
+
+.p-table { width: 100%; border-collapse: collapse; }
+
+.p-table thead th {
+    background-color: #1e293b;
+    color: #ffffff;
+    font-size: 11px;
+    text-transform: uppercase;
+    padding: 12px 8px;
+    border: 1px solid #334155;
+    text-align: center;
+}
+
+/* Specifically color the Total Column Cyan as per Image 1 */
+.p-table thead .col-total {
+    background-color: #1e293b !important; /* Matches the rest of the header */
+    border: 1px solid #334155;
+}
+
+.p-table tbody td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+    color: #475569;
+    text-align: center;
+}
+
+.p-table tbody tr:hover { background-color: #f8fafc; }
+
+/* Add Row Button */
+.btn-add-row {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* Action Icons */
+.btn-action {
+    background: none;
+    border: none;
+    color: #64748b;
+    margin: 0 5px;
+    transition: 0.2s;
+}
+
+.btn-action.edit:hover { color: #2563eb; }
+.btn-action.delete:hover { color: #ef4444; }
+
+/* --- Professional Modal Styles (Matching Image 3) --- */
+
+/* 1. This handles the blur effect on the main page content */
+.modal-backdrop.show {
+    backdrop-filter: blur(8px) !important; /* The core blur effect */
+    background-color: rgba(0, 0, 0, 0.3) !important; /* Soft dark overlay */
+    opacity: 1 !important;
+}
+
+/* 2. Modal Body/Content Styling */
+.professional-modal-content {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.professional-modal-content .modal-header {
+    background-color: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    padding: 1rem 1.5rem;
+}
+
+.professional-modal-content .modal-title {
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: #1e293b;
+}
+
+/* 3. Input Grid & Styling */
+.professional-modal-content .modal-body {
+    padding: 2rem;
+}
+
+.prof-inp-group {
+    margin-bottom: 1rem;
+}
+
+/* Label styling matching reference */
+.prof-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.5px;
+}
+
+/* Input field styling matching reference */
+.prof-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #334155;
+    transition: border-color 0.2s;
+}
+
+.prof-input:focus {
+    border-color: #cbd5e1;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.1);
+}
+
+/* Row separation within modal */
+.modal-row-sep {
+    border-bottom: 1px solid #f1f5f9;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.95rem;
+}
+
+/* 4. Footer & Buttons matching reference */
+.professional-modal-content .modal-footer {
+    border-top: none;
+    padding: 1rem 1.5rem 1.5rem;
+}
+
+.btn-prof-save {
+    background-color: #1e293b; /* Dark Blue from reference */
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.btn-prof-save:hover {
+    background-color: #0f172a;
+}
+
+/* Compact Input Fields */
+.prof-input {
+    width: 100%;
+    padding: 6px 10px; /* Reduced from 10px */
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    font-size: 0.85rem; /* Smaller text */
+    color: #334155;
+}
+
+.prof-label {
+    font-size: 0.7rem; /* Smaller labels */
+    margin-bottom: 2px;
+}
+
+.modal-row-sep {
+    font-size: 0.85rem;
+    padding-bottom: 4px;
+    margin-top: 15px;
+}
+
+/* Modal sizing override */
+.modal-lg {
+    max-width: 700px; /* Force it to stay compact */
+}
+
+
+/* Add to steel.css */
+.row-highlight {
+    background-color: #fff3cd !important; /* Soft yellow highlight */
+    outline: 2px solid #ffc107;
+}
+
+/* Ensure Table Headers remain consistent */
+.p-table thead th {
+    background-color: #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+
+
+/* Target the header cells and body cells for specific sections */
+.p-table th.boundary, 
+.p-table td.boundary {
+    border-right: 2px solid #cbd5e1 !important; /* Steel blue-grey boundary */
+}
+
+/* Optional: Make the boundary darker for the main header row */
+.p-table thead tr.main-headers th {
+    border-right: 1px solid #334155; /* Default header border */
+}
+
+/* Apply specific border to the headers of the requested columns */
+.p-table .col-shop,
+.p-table .col-month,
+.p-table .col-total,
+.p-table .col-ebt-e3,
+.p-table .col-shl-e3,
+.p-table .col-h-e3,
+.p-table .col-hm-e3,
+.p-table .col-dri-e3,
+.p-table .col-y-e3,
+.p-table .col-b-e3 {
+    border-right: 2px solid #64748b !important;
+}

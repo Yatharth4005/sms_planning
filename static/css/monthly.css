@@ -1,0 +1,695 @@
+/* Add this to the very top of your planning.css */
+body {
+    zoom: 0.8; /* Reduces size to 80% */
+    background-color: #f4f7f9; /* Keeps your background consistent */
+    overflow-x: hidden; /* Prevents unwanted horizontal scrolling */
+}
+
+/* Ensure the sidebar and header don't get misaligned */
+#main-content-wrapper, .container-fluid {
+    width: 100% !important;
+}
+
+
+
+
+
+/* --- Container & Scroll --- */
+.monthly-table-wrapper {
+    max-height: 70vh;
+    overflow: auto;
+    border: 1px solid #d1d9e6;
+    border-radius: 8px;
+    background-color: white;
+}
+
+/* --- Table Base --- */
+#monthlyPlanningTable {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+}
+
+#monthlyPlanningTable th, 
+#monthlyPlanningTable td {
+    padding: 12px 14px;
+    font-size: 0.88rem;
+    border: 1px solid #dbe5f0;
+    white-space: nowrap;
+}
+
+/* --- Header Styling (Navy Blue) --- */
+.sticky-header th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #002147 !important; /* Deep Navy from Section Master */
+    color: #ffffff !important;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.03rem;
+    border: 1px solid #003366 !important;
+}
+
+.sub-header th {
+    top: 45px;
+}
+
+/* --- Row Striping (Matching reference image) --- */
+#planningBody tr:nth-child(even) {
+    background-color: #eef6ff !important; /* Specific Light Blue from Section Master */
+}
+
+#planningBody tr:nth-child(odd) {
+    background-color: #ffffff !important;
+}
+
+#planningBody tr:hover {
+    background-color: #e2efff !important;
+}
+
+/* --- Sticky Column (Date) --- */
+.sticky-col-header {
+    position: sticky;
+    left: 0;
+    z-index: 15 !important;
+}
+
+.sticky-col-cell {
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    background-color: #f1f7ff !important;
+    font-weight: 600;
+    color: #002147;
+    border-right: 2px solid #002147 !important;
+}
+
+/* --- Shutdown Row Highlighting --- */
+.bg-ebt {
+    background-color: #fff9c4 !important; /* Soft Yellow override */
+    box-shadow: inset 5px 0 0 #fbc02d;
+}
+
+.bg-shell {
+    background-color: #ffe0b2 !important; /* Soft Orange override */
+    box-shadow: inset 5px 0 0 #f57c00;
+}
+
+/* --- Cell Specifics --- */
+.grand-total-header {
+    background-color: #001a38 !important;
+}
+
+.grand-total-cell {
+    background-color: #e2efff !important;
+    font-weight: 700;
+    color: #002147;
+}
+
+.shutdown-dropdown {
+    font-size: 0.8rem;
+    border: 1px solid #c2cfe0;
+    border-radius: 4px;
+    background-color: white;
+}
+
+/* Add this to monthly.css */
+.editable-heat[contenteditable="true"] {
+    outline: 2px solid #002147;
+    background-color: #ffffff !important;
+    cursor: text;
+}
+
+.edit-btn {
+    padding: 2px 8px;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+/* --- Sticky Column (Action) --- */
+/* Target the last column in every row */
+#monthlyPlanningTable th:last-child, 
+#monthlyPlanningTable td:last-child {
+    position: sticky;
+    right: 0; /* Fixes it to the right side */
+    z-index: 15;
+    background-color: #ffffff; /* Must have a background to hide text scrolling under it */
+    border-left: 2px solid #002147 !important;
+}
+
+/* Ensure the header part of Action is also sticky and navy */
+#monthlyPlanningTable thead th:last-child {
+    background-color: #002147 !important;
+    z-index: 20;
+}
+
+/* Cleaner look for editable cells */
+.editable-heat[contenteditable="true"] {
+    outline: none !important; /* Remove the default orange/blue browser outline */
+    background-color: #fff9c4 !important; /* Subtle yellow tint to show it's active */
+    box-shadow: inset 0 0 0 1px #002147; /* Professional thin inner border */
+    cursor: text;
+}
+
+/* Update the dropdown width inside table cells */
+.sd-nof, .sd-e2, .sd-e3 {
+    min-width: 80px;
+    padding: 2px 4px;
+    font-size: 0.75rem;
+}
+
+/* Ensure the No. of Heat sub-columns don't get too wide */
+#monthlyPlanningTable th:nth-child(n+2):nth-child(-n+8) {
+    min-width: 60px;
+}
+
+
+/* Add to monthly.css */
+#monthlyPlanningTable select:disabled {
+    background-color: #f8f9fa;
+    color: #6c757d;
+    border-color: #dee2e6;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+#monthlyPlanningTable select:not(:disabled) {
+    background-color: #ffffff;
+    border-color: #002147;
+    cursor: pointer;
+}
+
+
+
+
+
+
+/* Add to monthly.css */
+#totalRow td {
+    background-color: #f1f7ff !important;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    font-weight: bold;
+}
+
+/* Ensure the sticky Total label stays fixed on the left too */
+#totalRow td:first-child {
+    z-index: 15;
+    left: 0;
+}
+
+
+#summaryCards .card {
+    border-radius: 10px;
+    background: #ffffff;
+    transition: all 0.3s ease;
+}
+
+#summaryCards .card:hover {
+    transform: translateY(-5px);
+}
+
+#summaryCards h3 {
+    font-size: 1.8rem;
+    letter-spacing: -1px;
+}
+
+.text-navy {
+    color: #002147;
+}
+
+#summaryCards .badge {
+    font-weight: 500;
+}
+
+#summaryCards .small {
+    font-size: 0.75rem;
+    color: #6c757d;
+}
+
+.summary-card {
+    transition: all 0.2s ease-in-out;
+    background-color: #fff;
+}
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+.border-end {
+    border-color: #ebf0f5 !important;
+}
+
+.summary-card {
+    transition: all 0.3s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
+}
+
+/* Custom border color for purple unit if not using Bootstrap 5.3 */
+.border-purple {
+    border-color: #6f42c1 !important;
+}
+
+/* Ensure sub-labels are readable over light backgrounds */
+.summary-card .text-muted {
+    color: #5a6a85 !important;
+    font-weight: 600;
+}
+
+
+
+
+#summaryCards {
+    display: flex;
+    flex-wrap: nowrap; /* Forces them to stay in one line */
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+
+
+/* Unique Design for Master Settings Overview */
+.master-card {
+    background: #ffffff;
+    border-top: 3px solid #6c757d !important; /* Neutral grey top border */
+    border-radius: 8px;
+    transition: transform 0.2s;
+}
+
+.master-card:hover {
+    transform: scale(1.02);
+}
+
+.master-icon {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #495057;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.master-card .fw-bold {
+    font-size: 0.95rem;
+    color: #002147;
+}
+
+.master-card .text-muted {
+    font-size: 0.65rem;
+    font-weight: 600;
+}
+
+/* Add specialized colors for the top borders of master cards */
+#masterSettingsCards .col-md-3:nth-child(1) .master-card { border-top-color: #002147 !important; } /* Navy */
+#masterSettingsCards .col-md-3:nth-child(2) .master-card { border-top-color: #dc3545 !important; } /* Red */
+#masterSettingsCards .col-md-3:nth-child(3) .master-card { border-top-color: #198754 !important; } /* Green */
+#masterSettingsCards .col-md-3:nth-child(4) .master-card { border-top-color: #0d6efd !important; } /* Blue */
+
+
+/* Maintenance Alert Badge */
+.maintenance-alert {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 0.65rem;
+    border-radius: 4px;
+    margin-top: 4px;
+    font-weight: bold;
+    color: white;
+}
+.bg-suggested { background-color: #ffc107; color: #000; } /* Yellow for "Action Required" */
+.bg-active { background-color: #dc3545; } /* Red for "Maintenance Applied" */
+
+
+.calc-icon {
+    cursor: pointer;
+    color: #ffc107; /* Gold color to stand out */
+    margin-left: 10px;
+    font-size: 0.9rem;
+    padding: 4px;
+    background: #002147;
+    border-radius: 4px;
+}
+.calc-icon:hover {
+    color: #ffffff;
+    background: #dc3545;
+}
+
+
+/* Badge Styles */
+.m-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    border-radius: 4px;
+    margin-top: 4px;
+    text-transform: uppercase;
+    width: 100%;
+    text-align: center;
+}
+
+/* Badge Styles */
+.m-badge {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    padding: 3px 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border-radius: 4px;
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+/* Yellow for EBT Change */
+.bg-ebt { background-color: #ffc107; color: #000; } 
+/* Orange for Shell Change */
+.bg-shell { background-color: #fd7e14; color: #000; }
+
+/* Professional Modal Styling */
+.modal-content { border-radius: 12px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+.modal-header { background: #f8f9fa; border-radius: 12px 12px 0 0; }
+
+.edit-input {
+    border: none;
+    background: transparent;
+    text-align: center;
+    padding: 0;
+    font-weight: inherit;
+    width: 100%;
+}
+.edit-input:focus {
+    background: #fff;
+    border: 1px solid #0d6efd;
+    outline: none;
+    box-shadow: none;
+}
+.edit-input:disabled {
+    background: transparent;
+    color: inherit;
+}
+
+#summaryCards {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 10px;
+}
+
+#summaryCards .col {
+    flex: 0 0 13.5% !important; /* Force the cards to occupy a tighter, smaller percentage */
+    min-width: 155px !important; /* Reduces the absolute minimum boundary width */
+}
+
+/* Ensure the inner body container text sizes remain balanced inside smaller boxes */
+#summaryCards h3 {
+    font-size: 1.5rem !important; /* Marginally drops master total header text size if needed */
+}
+
+.summary-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* --- Optimized Summary Cards Layout --- */
+#summaryCards {
+    display: flex;
+    flex-wrap: nowrap;     /* Keeps cards in a clean horizontal strip */
+    overflow-x: auto;      /* Allows clean scrolling if screens are smaller */
+    gap: 16px;             /* Better breathing room between cards */
+    padding: 10px 4px 15px 4px;
+}
+
+#summaryCards .col {
+    flex: 0 0 260px !important; /* Forces a professional, fixed-larger width for every card */
+    min-width: 260px !important;
+}
+
+.summary-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    transition: all 0.25s ease-in-out;
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Fix for the borders visibility across different background variations */
+#summaryCards .border-end {
+    border-right: 1px solid rgba(0, 0, 0, 0.12) !important; /* Visible, elegant dark-opacity divider */
+}
+
+/* Fallback border color helper for the purple card layout */
+.border-purple {
+    border-color: #6f42c1 !important;
+}
+
+
+/* Premium Tracking Panel Framework */
+.maintenance-dashboard-panel {
+    margin-top: 2.5rem !important; /* Forces distinct systemic space beneath the matrix */
+    font-family: inherit;
+}
+
+.dashboard-section-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    color: #002147;
+}
+
+.status-indicator-tag {
+    background-color: #f1f5f9;
+    color: #475569;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dot-pulse {
+    width: 6px;
+    height: 6px;
+    background-color: #10b981;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Individual Unit Card Styles */
+.furnace-insight-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.furnace-insight-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+/* Furnace Branding Accents */
+.border-top-nof { border-top: 4px solid #002147 !important; }
+.border-top-e2  { border-top: 4px solid #198754 !important; }
+.border-top-e3  { border-top: 4px solid #0dc6ff !important; }
+
+.card-unit-header {
+    background-color: #fafbfc;
+    padding: 14px 16px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.unit-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Round Avatars for Icons */
+.icon-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+.nof-avatar { background-color: #e6f0fa; color: #002147; }
+.e2-avatar  { background-color: #e6f4ea; color: #198754; }
+.e3-avatar  { background-color: #e6f7ff; color: #0d6efd; }
+
+.card-unit-body {
+    padding: 16px;
+}
+
+/* Metric Display Blocks */
+.metric-mini-box {
+    background-color: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 6px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.disabled-strip {
+    background-color: #fdfdfd;
+    opacity: 0.55;
+}
+
+.mini-label {
+    font-size: 0.68rem;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.custom-badge-lg {
+    padding: 4px 12px !important;
+    font-size: 0.8rem !important;
+    border-radius: 4px;
+}
+
+/* Horizontal Row Content Strips */
+.timeline-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+.border-bottom-dash {
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+.strip-label {
+    color: #64748b;
+    font-semibold: 500;
+}
+
+.strip-value {
+    font-weight: 600;
+    font-size: 0.78rem;
+}
+
+/* High Contrast Predicted Target Alerts */
+.strip-value-badge {
+    background-color: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fee2e2;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.75rem;
+}
+
+/* Ensure tracking boxes adapt naturally when containing multiple occurrence dates */
+.metric-mini-box .badge {
+    white-space: normal !important;
+    word-break: break-word;
+    line-height: 1.4;
+    text-align: center;
+    width: 100%;
+}
+
+
+/* Premium Sequence Log UI Structure */
+.log-matrix-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 12px;
+}
+
+.log-matrix-title {
+    font-size: 0.72rem;
+    color: #475569;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 4px;
+}
+
+.log-matrix-list {
+    max-height: 105px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-right: 2px;
+}
+
+/* Custom Scrollbar for Sequence Log Lists */
+.log-matrix-list::-webkit-scrollbar {
+    width: 4px;
+}
+.log-matrix-list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.log-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #f1f5f9;
+}
+
+.log-item-date {
+    font-size: 0.75rem;
+    font-family: monospace;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* Micro Mini Sequence Indicator Badges */
+.log-badge-ebt {
+    background-color: #fef08a;
+    color: #713f12;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+}
+
+.log-badge-shell {
+    background-color: #fed7aa;
+    color: #7c2d12;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+}

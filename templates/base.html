@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS | {{ title }}</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-content">
+                <div class="logo-icon">SMS</div>
+                <span class="logo_name">Planning</span>
+            </div>
+            <i class="fa-solid fa-bars-staggered" id="sidebar-toggle"></i>
+        </div>
+
+    
+
+
+    <ul class="nav-links">
+        <p class="menu-label">Main Menu</p>
+        
+        <li class="menu-item">
+            <a href="/" class="nav-link {{ 'active' if request.path == '/' }}">
+                <i class="fa-solid fa-grip"></i>
+                <span class="link-name">Dashboard</span>
+            </a>
+        </li>
+
+        <li class="menu-item has-dropdown">
+            <div class="dropdown-header">
+                <i class="fa-solid fa-industry"></i>
+                <span class="link-name">Steel Zone</span>
+                <i class="fa-solid fa-chevron-right arrow"></i>
+            </div>
+            <ul class="sub-menu">
+                 <li><a href="/sms_dashboard"><i class="fa-solid fa-chart-line"></i> SMS Dashboard</a></li>
+                <li><a href="/sms_caster_monthly"><i class="fa-solid fa-calendar-days"></i> Caster Monthly (View)</a></li>
+                <li><a href="/planning"><i class="fa-solid fa-clock"></i> Caster Daily (Plan)</a></li>
+                <li><a href="/caster_month_plan"><i class="fa-solid fa-clipboard-list"></i> Caster Monthly Plan</a></li>
+                <li><a href="/monthly"><i class="fa-solid fa-chart-bar"></i> Steel Monthly(ABP)</a></li>
+                <li><a href="/osp"><i class="fa-solid fa-chart-bar"></i> Steel Monthly(OSP)</a></li>
+                
+            </ul>
+        </li>
+
+        <li class="menu-item has-dropdown">
+            <div class="dropdown-header">
+                <i class="fa-solid fa-fire-burner"></i>
+                <span class="link-name">Blast Furnace Iron Zone</span>
+                <i class="fa-solid fa-chevron-right arrow"></i>
+            </div>
+            <ul class="sub-menu">
+                <li><a href="/blast_monthly"><i class="fa-solid fa-fire"></i> Blast Furnace Monthly</a></li>
+                <li><a href="/hot_metal"><i class="fa-solid fa-fire"></i> Blast Furnace Daily</a></li>
+            </ul>
+        </li>
+
+        <li class="menu-item has-dropdown">
+            <div class="dropdown-header">
+                <i class="fa-solid fa-bolt"></i>
+                <span class="link-name">DRI Iron Zone</span>
+                <i class="fa-solid fa-chevron-right arrow"></i>
+            </div>
+            <ul class="sub-menu">
+                <li><a href="/dri_prod_daily" ><i class="fa-solid fa-bolt"></i> DRI Monthly Production Plan</a></li>            
+                <li><a href="/dri_prod_month_plan" ><i class="fa-solid fa-bolt"></i> DRI Yearly Production Plan</a></li>  
+                <li><a href="/dri_deviation"><i class="fas fa-chart-line"></i> DRI Deviation - ABP/OSP</a></li>          
+                <li><a href="/kiln_operations" ><i class="fa-solid fa-bolt"></i> Kiln Operations</a></li>
+            </ul>
+        </li>
+
+        <li class="menu-item has-dropdown">
+            <div class="dropdown-header">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span class="link-name">Analysis</span>
+                <i class="fa-solid fa-chevron-right arrow"></i>
+            </div>
+            <ul class="sub-menu">
+                <li><a href="/summary"><i class="fa-solid fa-chart-line"></i> Steel Production Analysis</a></li>
+                <li><a href="/dri_production"><i class="fa-solid fa-bolt"></i> DRI Production Analysis</a></li>
+                <li><a href="/hm_production" ><i class="fa-solid fa-bolt"></i> HOT METAL Production Analysis</a></li>
+                
+
+            </ul>
+        </li>
+
+        <li class="menu-item has-dropdown">
+            <div class="dropdown-header">
+                <i class="fa-solid fa-gear"></i>
+                <span class="link-name">Settings</span>
+                <i class="fa-solid fa-chevron-right arrow"></i>
+            </div>
+            <ul class="sub-menu">
+                <li><a href="/section_master"><i class="fa-solid fa-sitemap"></i> Section Master</a></li>
+    
+                <li><a href="/steel_planning"><i class="fa-solid fa-database"></i> Steel Master</a></li>
+                <li><a href="/solver"><i class="fa-solid fa-calculator"></i> Solver</a></li>
+            </ul>
+        </li>
+        {% if session.get('role') == 'admin' %}
+        <p class="menu-label">Administration</p>
+        <li class="menu-item">
+            <a href="/admin/users" class="nav-link {{ 'active' if request.path == '/admin/users' }}">
+                <i class="fa-solid fa-users-gear"></i>
+                <span class="link-name">Manage Users</span>
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+
+    <div class="user-profile">
+        <div class="logo-icon" style="background: #1e293b;">
+            {{ session.get('email', 'JS')[:2].upper() }}
+        </div>
+        <div class="user-details">
+            <span class="name" style="word-break: break-all; font-size: 11px; font-weight: 600;">{{ session.get('email', 'Jindal Steel') }}</span>
+            <span class="job" style="color: #fb923c; font-weight: 800; font-size: 10px; text-transform: uppercase;">{{ session.get('role', 'GUEST') }} TERMINAL</span>
+        </div>
+        <a href="/logout" style="color: #ef4444; margin-left: auto; margin-right: 10px; font-size: 1.1rem;" title="Logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+        </a>
+    </div>
+</nav>
+    </nav>
+
+    <section class="main-container">
+     {% block header %}   <header class="top-header">
+            <div class="header-left">
+                <h1 class="page-title">{{ title }}</h1>
+                <p class="sub-title">SMS Production Unit Overview</p>
+            </div>
+
+            <div class="header-right-controls">
+
+                <div class="control-group">
+    <span class="control-label">VIEW TYPE</span>
+    <div class="btn-group btn-group-sm" role="group">
+        <button type="button" class="btn btn-outline-primary active" onclick="switchViewType('planned', this)">Planned</button>
+        <button type="button" class="btn btn-outline-primary" onclick="switchViewType('actual', this)">Actual</button>
+    </div>
+</div>
+                <div class="control-group">
+                    <span class="control-label">MODE</span>
+                    <div class="toggle-buttons">
+                        <button class="tgl-btn active">Daily</button>
+                        <button class="tgl-btn">Weekly</button>
+                        
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <span class="control-label">REFERENCE DATE</span>
+                    <div class="date-input-wrapper">
+                        <input type="date" id="baseDate">
+                    </div>
+                </div>
+
+                <div class="action-buttons-wrapper">
+                    <button class="btn-generate">
+                        <i class="fa-solid fa-rotate"></i> Generate
+                    </button>
+                    
+                    <div class="view-edit-switch">
+                        <button class="switch-btn active" onclick="toggleMode('view')">View</button>
+                        <button class="switch-btn" onclick="toggleMode('edit')">Edit</button>
+                    </div>
+                    <button class="btn-save">
+                        <i class="fa-solid fa-floppy-disk"></i> Save
+                    </button>
+                </div>
+            </div>
+        </header>
+
+       {% endblock header %} <div class="page-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages container-fluid mb-4">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'danger' if category == 'error' else (category if category != 'warning' else 'warning') }} alert-dismissible fade show shadow-sm" role="alert">
+                                {% if category == 'success' %}
+                                    <i class="fa-solid fa-circle-check me-2 text-success"></i>
+                                {% elif category == 'danger' or category == 'error' %}
+                                    <i class="fa-solid fa-circle-exclamation me-2 text-danger"></i>
+                                {% elif category == 'warning' %}
+                                    <i class="fa-solid fa-triangle-exclamation me-2 text-warning"></i>
+                                {% else %}
+                                    <i class="fa-solid fa-circle-info me-2 text-primary"></i>
+                                {% endif %}
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

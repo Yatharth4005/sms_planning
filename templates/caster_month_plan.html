@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block header %}{% endblock header %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/caster_month_plan.css') }}">
+
+<div class="caster-container">
+    <div class="custom-header-card">
+    <div class="header-main-section">
+        <div class="header-icon-main">
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="header-info">
+            <h1>Monthly Caster Planning</h1>
+            <p>Plan sections, grades and quantities (MT) for the selected month.</p>
+        </div>
+    </div>
+
+    <div class="header-controls">
+        <div class="toggle-group">
+            <button class="tgl-btn active" onclick="filterSMS('both', this)">Both</button>
+            <button class="tgl-btn" onclick="filterSMS('sms2', this)"><i class="fas fa-edit"></i> SMS-2</button>
+            <button class="tgl-btn" onclick="filterSMS('sms3', this)"><i class="fas fa-layer-group"></i> SMS-3</button>
+        </div>
+        
+        <div class="select-wrapper">
+    <i class="fas fa-calendar-alt"></i>
+    <select class="custom-select" id="fy-select">
+        <option value="2025-2026">FY 2025-2026</option>
+        <option value="2026-2027">FY 2026-2027</option>
+        <option value="2027-2028">FY 2027-2028</option>
+    </select>
+</div>
+
+<div class="select-wrapper">
+    <i class="fas fa-calendar-check"></i>
+    <select class="custom-select" id="month-select">
+        <option value="0">April</option>
+        <option value="1">May</option>
+        <option value="2">June</option>
+        <option value="3">July</option>
+        <option value="4">August</option>
+        <option value="5">September</option>
+        <option value="6">October</option>
+        <option value="7">November</option>
+        <option value="8">December</option>
+        <option value="9">January</option>
+        <option value="10">February</option>
+        <option value="11">March</option>
+    </select>
+</div>
+
+        <button class="btn-download"><i class="fas fa-download"></i> Download</button>
+        <button class="btn-save-plan" onclick="savePlan()">
+    <i class="fas fa-save"></i> Save Plan
+</button>
+    </div>
+</div>
+
+    <div class="status-indicator-card">
+        <div class="d-flex align-items-center">
+            <div class="status-icon"><i class="fas fa-calendar-check"></i></div>
+            <div class="ms-3">
+                <span class="text-muted small d-block">Selected Planning Period</span>
+                <h5 class="mb-0 fw-bold">Monthly Caster Planning for May 2026</h5>
+            </div>
+        </div>
+    </div>
+
+    <div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-icon icon-blue"><i class="fas fa-calendar-alt"></i></div>
+        <div class="kpi-data"><span class="label">SELECTED MONTH</span><span class="value">May 2026</span></div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon icon-green"><i class="fas fa-chart-line"></i></div>
+        <div class="kpi-data"><span class="label">TOTAL PLAN (MT)</span><span class="value" id="total-mt">0 MT</span></div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon icon-purple"><i class="fas fa-layer-group"></i></div>
+        <div class="kpi-data"><span class="label">TOTAL SECTIONS</span><span class="value" id="kpi-sections">0</span></div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon icon-orange"><i class="fas fa-users"></i></div>
+        <div class="kpi-data"><span class="label">TOTAL CUSTOMERS</span><span class="value" id="kpi-customers">0</span></div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon icon-teal"><i class="fas fa-award"></i></div>
+        <div class="kpi-data"><span class="label">TOTAL GRADES</span><span class="value" id="kpi-grades">0</span></div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-icon icon-red"><i class="fas fa-bullseye"></i></div>
+        <div class="kpi-data"><span class="label">DAILY AVG</span><span class="value" id="kpi-avg">0 MT</span></div>
+    </div>
+</div>
+
+    <div class="caster-panels-row">
+        <div class="caster-panel sms-2-panel" id="panel-sms2">
+            <div class="panel-header">SMS-2</div>
+            <div class="panel-body">
+                <div class="caster-tabs mb-3">
+                    <button class="tab-btn active" onclick="switchCaster('sms2', 'billet', this)">Billet Caster</button>
+                    <button class="tab-btn" onclick="switchCaster('sms2', 'combi', this)">Combi Caster</button>
+                    <button class="tab-btn" onclick="switchCaster('sms2', 'slab', this)">Slab Caster</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table custom-table">
+                        <thead>
+                            <tr>
+                                <th width="50px">Sr.</th>
+                                <th>Section</th>
+                                <th>Grade</th>
+                                <th>Customer</th>
+                                <th width="120px">Plan (MT)</th>
+                                <th width="80px">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-sms2"></tbody>
+                    </table>
+                </div>
+                <button class="btn-add-row" onclick="addRow('sms2')"><i class="fas fa-plus"></i> Add Row</button>
+                <div class="panel-footer-stats">
+                    <span>Total SMS-2:</span>
+                    <span class="total-val"><span id="total-sms2">0</span> MT</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="caster-panel sms-3-panel" id="panel-sms3">
+            <div class="panel-header">SMS-3</div>
+            <div class="panel-body">
+                <div class="caster-tabs mb-3">
+                    <button class="tab-btn active" onclick="switchCaster('sms3', 'billet', this)">Billet Caster</button>
+                    <button class="tab-btn" onclick="switchCaster('sms3', 'combi', this)">Combi Caster</button>
+                    <button class="tab-btn" onclick="switchCaster('sms3', 'slab', this)">Slab Caster</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table custom-table">
+                        <thead>
+                            <tr>
+                                <th width="50px">Sr.</th>
+                                <th>Section</th>
+                                <th>Grade</th>
+                                <th>Customer</th>
+                                <th width="120px">Plan (MT)</th>
+                                <th width="80px">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-sms3"></tbody>
+                    </table>
+                </div>
+                <button class="btn-add-row" onclick="addRow('sms3')"><i class="fas fa-plus"></i> Add Row</button>
+                <div class="panel-footer-stats">
+                    <span>Total SMS-3:</span>
+                    <span class="total-val"><span id="total-sms3">0</span> MT</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-summary-card mt-4">
+        <div class="note-box">
+            <i class="fas fa-info-circle"></i>
+            <p><strong>Note:</strong> Changes are saved locally until "Save Plan" is clicked. This plan will be used as a reference for daily planning.</p>
+        </div>
+        <div class="grand-total-box">
+            <div class="grand-label">Grand Total Plan (MT)</div>
+            <div class="grand-value" id="grand-total">0 MT</div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/caster_month_plan.js') }}"></script>
+{% endblock %}

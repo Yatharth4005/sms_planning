@@ -1,0 +1,144 @@
+:root {
+    --header-green: #064e3b; /* Dark green matching image */
+    --border-gray: #cbd5e1;
+    --avail-yellow: #ffd43b;
+}
+
+.mill-planning-container { padding: 10px; }
+
+.date-block {
+    background: white;
+    border: 1px solid var(--border-gray);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.date-header {
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #6366f1;
+}
+
+.header-dark-green {
+    background-color: var(--header-green) !important;
+    color: white !important;
+    font-weight: bold;
+    height: 70px;
+    vertical-align: middle;
+}
+
+.status-badge-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: 5px;
+}
+
+.status-btn {
+    background: #16a34a;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px;
+    font-size: 10px;
+    padding: 2px 8px;
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.status-btn.shutdown-mode { background: #dc2626; }
+
+.avail-text {
+    font-size: 11px;
+    color: var(--avail-yellow);
+    font-weight: normal;
+}
+
+.excel-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    table-layout: fixed;
+}
+
+.excel-table th, .excel-table td {
+    border: 1px solid var(--border-gray);
+    padding: 6px;
+    text-align: center;
+}
+
+.sub-label-row td { background: #f8fafc; font-weight: bold; }
+.total-row td { background: #f1f5f9; font-weight: 800; }
+.border-left-heavy { border-left: 3px solid #64748b !important; }
+
+.cell-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    text-align: center;
+}
+
+/* View Mode restriction */
+.view-only-mode input { pointer-events: none; }
+.view-only-mode .btn-add-row { display: none; }
+
+
+/* ... Keep your existing CSS variables and grid styles ... */
+
+.cell-input, .cell-select {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    text-align: center;
+    font-size: 11px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Remove default dropdown arrow for a cleaner "Excel" look */
+.cell-select {
+    appearance: none;
+    -webkit-appearance: none;
+    text-align-last: center; /* Centers text in certain browsers */
+}
+
+.cell-select:focus, .cell-input:focus {
+    background-color: #fff9db; /* Slight yellow highlight on focus */
+}
+
+/* Re-add a small indicator for dropdowns if desired, otherwise keep it clean */
+.cell-select {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 2px center;
+    padding-right: 10px;
+}
+
+/* ... Keep the rest of your heavy borders and status buttons ... */
+
+/* When this class is added to the container, it locks all inputs */
+.view-only-mode input, 
+.view-only-mode select { 
+    pointer-events: none;      /* Prevents clicking/typing */
+    background: #f8fafc !important; /* Light gray background to show it's locked */
+    border: none !important;
+    color: #64748b;            /* Muted text color */
+}
+
+/* Hide the 'Add Row' and 'Delete' buttons in View mode */
+.view-only-mode .btn-add-row, 
+.view-only-mode .btn-del { 
+    display: none !important; 
+}
+
+/* Ensure the status toggle (Active/Shutdown) is also disabled in View mode */
+.view-only-mode .status-btn {
+    pointer-events: none;
+    opacity: 0.8;
+}

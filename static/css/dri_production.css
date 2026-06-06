@@ -1,0 +1,448 @@
+/* =============================================
+   DRI Production Analysis — CSS
+   ============================================= */
+
+/* ── Scorecards ───────────────────────────── */
+
+body {
+    zoom: 0.8; /* This matches your DRI and Hot Metal planning scale */
+    background-color: #f4f7f9;
+    overflow-x: hidden;
+}
+
+/* Ensure the container takes full width after zoom */
+.container-fluid {
+    width: 100% !important;
+}
+/* ── Scorecards ───────────────────────────── */
+
+.scorecards-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.summary-card {
+    flex: 1;
+    min-width: 220px;
+    border-radius: 6px; /* Sharper corners to match the image */
+    padding: 16px 20px 26px 20px; /* Increased bottom padding to make room for the inner line */
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid transparent; /* Will be set by theme colors below */
+    box-shadow: none; /* Removed heavy shadow for the flat look */
+    transition: transform 0.2s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-2px);
+}
+
+.summary-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.summary-card .card-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary, #64748b);
+}
+
+.summary-card .card-icon {
+    font-size: 1rem;
+    color: #94a3b8; /* Uniform greyish icons to match the image */
+}
+
+.summary-card .card-body {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.summary-card .stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary, #1e293b);
+    line-height: 1;
+}
+
+.summary-card .unit-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary, #64748b);
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+/* Positioned inside the card with padding to look like the image */
+.card-indicator {
+    position: absolute;
+    bottom: 14px;
+    left: 20px;
+    right: 20px;
+    height: 3px;
+    border-radius: 2px;
+}
+
+/* ── Theme Colours (Border, Background tint, Inner Line) ── */
+.theme-blue {
+    background-color: #f8fafc; /* Very light tint */
+    border-color: #2563eb;     /* Blue border */
+}
+.theme-blue .card-indicator { background: #2563eb; }
+
+.theme-red {
+    background-color: #fef2f2;
+    border-color: #dc2626;
+}
+.theme-red .card-indicator { background: #dc2626; }
+
+.theme-purple {
+    background-color: #faf5ff;
+    border-color: #7e22ce;
+}
+.theme-purple .card-indicator { background: #7e22ce; }
+
+.theme-green {
+    background-color: #f0fdf4;
+    border-color: #10b981;
+}
+.theme-green .card-indicator { background: #10b981; }
+
+/* ── Planning Header Bar ─────────────────── */
+.planning-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card-bg, #fff);
+    border: 1px solid var(--border-color, #e2e8f0);
+    border-radius: 10px;
+    padding: 14px 20px;
+}
+.planning-header h4 {
+    color: var(--text-primary, #1e293b);
+    font-weight: 600;
+}
+.header-actions { display: flex; gap: 10px; }
+
+/* ── Month title ──────────────────────────── */
+.month-title {
+    color: var(--text-primary, #1e293b);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* ── Excel-style Table ───────────────────── */
+.excel-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    background: var(--card-bg, #fff);
+}
+.excel-table thead tr.header-main th {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-align: center;
+    border: 1px solid #cbd5e1;
+}
+.excel-table thead tr.header-sub th {
+    padding: 8px 12px;
+    background: #f1f5f9;
+    color: var(--text-primary, #1e293b);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    border: 1px solid #cbd5e1;
+}
+.excel-table tbody tr td {
+    padding: 9px 12px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    color: var(--text-secondary, #475569);
+    vertical-align: middle;
+}
+.excel-table tbody tr:hover td {
+    background: rgba(59, 130, 246, 0.04);
+}
+
+.kiln-name-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f1f5f9;
+    font-weight: 600;
+    color: var(--text-primary, #1e293b) !important;
+    white-space: nowrap;
+    min-height: 52px; /* Keeps the cell height consistent */
+}
+
+.tpd-label {
+    font-size: 10px;
+    color: #94a3b8;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.border-left-heavy {
+    border-left: 3px solid #3b82f6 !important;
+}
+
+.bg-light { background: #f8fafc !important; }
+
+/* ── Read-only inputs (fallback) ─────────── */
+.grid-input {
+    width: 100%;
+    min-width: 60px;
+    padding: 5px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    text-align: center;
+    background: var(--input-bg, #f8fafc);
+    color: var(--text-primary, #1e293b);
+}
+.grid-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+/* ── Status Badge (read-only, mirrors kiln) ── */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border: 1px solid transparent;
+}
+
+.status-running {
+    background: rgba(16,185,129,0.12);
+    color: #059669;
+    border-color: #059669;
+}
+.status-maintenance {
+    background: rgba(245,158,11,0.12);
+    color: #d97706;
+    border-color: #d97706;
+}
+.status-shutdown {
+    background: rgba(239,68,68,0.12);
+    color: #dc2626;
+    border-color: #dc2626;
+}
+
+/* ── Hide Month button ───────────────────── */
+.btn-hide-month {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border: 1px solid #fca5a5;
+    border-radius: 6px;
+}
+.btn-hide-month:hover { background: #fee2e2 !important; }
+
+
+/* ── View/Edit Toggle Buttons ───────────────────── */
+.btn-group-container { 
+    display: inline-flex; 
+    background: #f1f5f9; 
+    padding: 4px; 
+    border-radius: 8px; 
+}
+.mode-toggle-btn { 
+    border: none; 
+    background: transparent; 
+    padding: 6px 16px; 
+    font-size: 0.85rem; 
+    font-weight: 600; 
+    color: #64748b; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    transition: all 0.2s; 
+}
+.mode-toggle-btn.active { 
+    background: white; 
+    color: #ea580c; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
+}
+
+/* ── Input Styling based on Mode ────────── */
+.grid-input:disabled {
+    background: transparent !important;
+    border: none !important;
+    color: #475569 !important;
+    cursor: default !important;
+    pointer-events: none;
+}
+/* Hide the up/down arrows on number inputs when disabled */
+.grid-input:disabled::-webkit-outer-spin-button,
+.grid-input:disabled::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ── Capacity Edit Icons ────────── */
+.mode-edit-icon {
+    opacity: 0.6;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+    cursor: pointer;
+}
+.mode-edit-icon:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.theme-orange {
+    background-color: #fff7ed;
+    border-color: #ea580c;
+}
+.theme-orange .card-indicator { background: #ea580c; }
+
+/* ── Capacity vs Requirement Insight Panel ── */
+.capacity-insight-panel {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    padding: 20px 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.insight-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.insight-metrics {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+}
+
+.insight-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 160px;
+    padding: 0 24px;
+    border-right: 1px solid #e2e8f0;
+}
+.insight-metric:first-child { padding-left: 0; }
+.insight-metric:last-of-type { border-right: none; }
+
+.insight-metric .metric-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #94a3b8;
+    margin-bottom: 4px;
+}
+.insight-metric .metric-value {
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #1e293b;
+}
+.insight-metric .metric-unit {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.insight-verdict {
+    flex: 1;
+    margin-left: 28px;
+    padding: 14px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 260px;
+}
+
+.insight-verdict.surplus {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+}
+.insight-verdict.deficit {
+    background: #fff1f2;
+    border: 1px solid #fca5a5;
+}
+.insight-verdict.balanced {
+    background: #f0f9ff;
+    border: 1px solid #7dd3fc;
+}
+
+.verdict-icon {
+    font-size: 1.4rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+.verdict-icon.surplus { color: #16a34a; }
+.verdict-icon.deficit { color: #dc2626; }
+.verdict-icon.balanced { color: #0284c7; }
+
+.verdict-body .verdict-heading {
+    font-size: 0.82rem;
+    font-weight: 800;
+    margin-bottom: 3px;
+    color: #1e293b;
+}
+.verdict-body .verdict-text {
+    font-size: 0.78rem;
+    color: #475569;
+    line-height: 1.5;
+}
+.verdict-body .verdict-qty {
+    font-weight: 800;
+}
+.verdict-qty.surplus-qty { color: #16a34a; }
+.verdict-qty.deficit-qty { color: #dc2626; }
+
+.insight-progress-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 24px;
+    min-width: 200px;
+    border-right: 1px solid #e2e8f0;
+}
+.progress-row-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #64748b;
+}
+.insight-progress-bar {
+    height: 10px;
+    border-radius: 6px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+.insight-progress-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.5s ease;
+}

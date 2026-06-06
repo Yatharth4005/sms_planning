@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dri_planning.css') }}">
+
+
+<div class="summary-cards-wrapper">
+    <div class="summary-card card-blue">
+        <div class="card-header">
+            <span class="card-title">DRI-1 TOTAL</span>
+            <span class="card-pct" id="pct-dri1">0%</span>
+        </div>
+        <div class="card-body">
+            <div class="metric">
+                <span class="label">PLANNED</span>
+                <span class="value" id="sum-d1p">0</span>
+            </div>
+            <div class="metric">
+                <span class="label">ACTUAL</span>
+                <span class="value" id="sum-d1a">0</span>
+            </div>
+        </div>
+        <div class="progress-bar"><div class="fill" id="fill-dri1"></div></div>
+    </div>
+
+    <div class="summary-card card-green">
+        <div class="card-header">
+            <span class="card-title">DRI-2 TOTAL</span>
+            <span class="card-pct" id="pct-dri2">0%</span>
+        </div>
+        <div class="card-body">
+            <div class="metric">
+                <span class="label">PLANNED</span>
+                <span class="value" id="sum-d2p">0</span>
+            </div>
+            <div class="metric">
+                <span class="label">ACTUAL</span>
+                <span class="value" id="sum-d2a">0</span>
+            </div>
+        </div>
+        <div class="progress-bar"><div class="fill" id="fill-dri2"></div></div>
+    </div>
+
+    <div class="summary-card card-red">
+        <div class="card-header">
+            <span class="card-title">DRI (1+2) TOTAL</span>
+            <span class="card-pct" id="pct-dricomb">0%</span>
+        </div>
+        <div class="card-body">
+            <div class="metric">
+                <span class="label">PLANNED</span>
+                <span class="value" id="sum-cp">0</span>
+            </div>
+            <div class="metric">
+                <span class="label">ACTUAL</span>
+                <span class="value" id="sum-ca">0</span>
+            </div>
+        </div>
+        <div class="progress-bar"><div class="fill" id="fill-dricomb"></div></div>
+    </div>
+
+    <div class="summary-card card-sms">
+        <div class="card-header">
+            <span class="card-title">SMS PLANNING</span>
+            <div class="sms-total-top">
+                <span class="total-label">Total:</span>
+                <span class="total-val" id="sms-total-val">0</span>
+            </div>
+        </div>
+        <div class="sms-body">
+            <div class="sms-metric">
+                <span class="sms-sub">EAF2</span>
+                <span class="sms-val" id="sms-eaf2">0</span>
+            </div>
+            <div class="sms-metric">
+                <span class="sms-sub">NOF</span>
+                <span class="sms-val" id="sms-nof">0</span>
+            </div>
+            <div class="sms-metric">
+                <span class="sms-sub">EAF3</span>
+                <span class="sms-val" id="sms-eaf3">0</span>
+            </div>
+        </div>
+        <div class="progress-bar"><div class="fill" style="width: 100%; opacity: 0.3;"></div></div>
+    </div>
+</div>
+
+<div id="dynamic-tables-container"></div>
+
+
+
+
+<script src="{{ url_for('static', filename='js/dri_planning.js') }}"></script>
+{% endblock %}

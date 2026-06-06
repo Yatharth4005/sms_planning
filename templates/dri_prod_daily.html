@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block header %}
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+{% endblock header %}
+
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dri_prod_daily.css') }}">
+<div class="planning-container">
+    <div class="header-card">
+        <div class="header-left">
+            <div class="icon-circle" style="background-color: #8b5cf6;">
+                <i class="fas fa-table-list"></i>
+            </div>
+            <h2 class="page-title">DRI Monthly Production Plan</h2>
+        </div>
+        
+        <div class="header-right">
+            <div class="btn-group-container">
+                <button type="button" id="btn-abp" class="mode-btn active" onclick="setTarget('ABP')">ABP</button>
+                <button type="button" id="btn-osp" class="mode-btn" onclick="setTarget('OSP')">OSP</button>
+            </div>
+
+            <div class="btn-group-container">
+                <button type="button" id="btn-view" class="mode-btn active" onclick="setMode('view')">View</button>
+                <button type="button" id="btn-edit" class="mode-btn" onclick="setMode('edit')">Edit</button>
+            </div>
+
+            <div class="month-selector-widget date-range-widget" style="display: flex; gap: 10px; align-items: flex-end;">
+                <div class="select-wrapper">
+                    <span class="select-label">FROM DATE</span>
+                    <input type="date" id="date-from" class="header-select" style="padding-top: 4px; cursor: pointer;">
+                </div>
+                <div class="select-wrapper">
+                    <span class="select-label">TO DATE</span>
+                    <input type="date" id="date-to" class="header-select" style="padding-top: 4px; cursor: pointer;">
+                </div>
+                
+                <button class="btn-generate" onclick="fetchRangeData()">
+                    <i class="fas fa-sync-alt"></i> Fetch
+                </button>
+                <button class="btn-export-excel" onclick="exportToExcel()" style="margin-left: auto;">
+                    <i class="fa-solid fa-file-excel"></i> Excel
+                </button>
+            </div>
+
+            <button class="btn-save-green" onclick="saveData()">
+                <i class="fas fa-save"></i> Save All
+            </button>
+        </div>
+    </div>
+
+    <div id="infrastructure-alert" class="alert-banner" style="display: none;">
+        </div>
+
+    <div class="summary-cards-container mb-3">
+    <div class="summary-card theme-green">
+        <div class="card-header">
+            <span class="card-title">TOTAL DRI-1</span>
+            <i class="fas fa-cubes card-icon"></i>
+        </div>
+        <div class="card-body">
+            <div><span class="stat-value" id="sc-dri1">0</span><span class="unit-label">MT</span></div>
+        </div>
+        <div class="card-indicator"></div>
+    </div>
+    
+    <div class="summary-card theme-blue">
+        <div class="card-header">
+            <span class="card-title">TOTAL DRI-2</span>
+            <i class="fas fa-cubes card-icon"></i>
+        </div>
+        <div class="card-body">
+            <div><span class="stat-value" id="sc-dri2">0</span><span class="unit-label">MT</span></div>
+        </div>
+        <div class="card-indicator"></div>
+    </div>
+    
+    <div class="summary-card theme-purple">
+        <div class="card-header">
+            <span class="card-title">TOTAL DRI-C</span>
+            <i class="fas fa-industry card-icon"></i>
+        </div>
+        <div class="card-body">
+            <div><span class="stat-value" id="sc-dric">0</span><span class="unit-label">MT</span></div>
+        </div>
+        <div class="card-indicator"></div>
+    </div>
+</div>
+
+<div class="kiln-insight-panel mb-4">
+    <div class="kip-title">
+        <i class="fas fa-file-alt me-2"></i> KILN FLEET STATUS — <span id="fleet-month-display"></span>
+    </div>
+    <div class="kiln-status-grid" id="kiln-fleet-grid">
+        </div>
+</div>
+
+    <div class="table-wrapper">
+        <table class="dri-table">
+            <thead>
+                <tr>
+                    <th colspan="16" id="main-table-title" class="table-main-title theme-abp">Daywise ABP target (Planner Editable)</th>
+                </tr>
+                <tr class="column-headers">
+                    <th class="sticky-col-left">Date</th>
+                    <th class="sticky-col-left-2">Day</th>
+                    <th>K1 Plan</th>
+                    <th>K2 Plan</th>
+                    <th>K3 Plan</th>
+                    <th>K4 Plan</th>
+                    <th>K5 Plan</th>
+                    <th>K6 Plan</th>
+                    <th class="col-dri1">DRI-1 Daily</th>
+                    <th>K7 Plan</th>
+                    <th>K8 Plan</th>
+                    <th>K9 Plan</th>
+                    <th>K10 Plan</th>
+                    <th class="col-dri2">DRI-2 Daily</th>
+                    <th class="col-dric">DRI-C Daily</th>
+                    <th class="sticky-col-right">Remarks</th>
+                </tr>
+            </thead>
+            <tbody id="planning-body">
+                </tbody>
+            <tfoot>
+                <tr class="summary-row">
+                    <td class="sticky-col-left" colspan="2" style="text-align: right;"><strong>TOTAL</strong></td>
+                    <td id="ft-k1">0</td><td id="ft-k2">0</td><td id="ft-k3">0</td>
+                    <td id="ft-k4">0</td><td id="ft-k5">0</td><td id="ft-k6">0</td>
+                    <td id="ft-dri1" class="col-dri1">0</td>
+                    <td id="ft-k7">0</td><td id="ft-k8">0</td><td id="ft-k9">0</td><td id="ft-k10">0</td>
+                    <td id="ft-dri2" class="col-dri2">0</td>
+                    <td id="ft-dric" class="col-dric">0</td>
+                    
+                    <td class="sticky-col-right" style="background-color: var(--brand-dark-blue); border-color: #1a3656;"></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dri_prod_daily.js') }}"></script>
+{% endblock %}

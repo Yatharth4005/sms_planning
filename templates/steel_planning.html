@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block header %}{% endblock header %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/steel.css') }}">
+
+<div class="planning-wrapper">
+    <div class="planning-header-container">
+    <div class="header-main-bar">
+        <div class="header-left-section">
+            <span class="brand-text">STEEL</span>
+            <span class="separator">|</span>
+            <span class="page-subtitle">Monthly Planning</span>
+        </div>
+
+       <div class="header-right-section">
+    <div class="filter-group me-2">
+        <label class="prof-label">Financial Year</label>
+        <select id="yearSelect" class="form-select form-select-sm shadow-sm" style="width: 150px;">
+    <option value="2024">2024 - 2025</option>
+    <option value="2025">2025 - 2026</option>
+    <option value="2026" selected>2026 - 2027</option> </select>
+    </div>
+    
+    <div class="filter-group me-2">
+        <label class="prof-label">Highlight Month</label>
+        <select id="monthHighlight" class="form-select form-select-sm shadow-sm" style="width: 130px;"></select>
+    </div>
+
+    <button id="mainSaveBtn" class="btn btn-success btn-sm fw-bold px-3 shadow-sm" style="height: 31px; margin-top: 18px;">
+        <i class="fa-solid fa-floppy-disk me-1"></i> Save All
+    </button>
+</div>
+    </div>
+</div>
+
+    <div class="planning-card shadow-sm">
+        
+        <div class="table-responsive planning-table-container">
+            <table class="p-table" id="planningTable">
+                <thead>
+    <tr class="main-headers">
+        <th rowspan="2">Shop Name</th>
+        <th rowspan="2">Month</th>
+        <th colspan="4" class="bg-planning">Normal Planning (Heats)</th>
+        <th colspan="3">EBT Change</th>
+        <th colspan="3">Shell Change</th>
+        
+        <th colspan="3">Heat Size</th>
+        <th colspan="3">HM/Heat</th>
+        <th colspan="3" class="bg-total-charge">Total Charge(%)</th>
+        <th colspan="3">Yield (%)</th>
+        <th colspan="3" class="bg-buckets">No. of Buckets</th>
+        <th rowspan="2" class="text-center">Action</th>
+    </tr>
+    <tr class="sub-headers">
+        <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th class="col-total">Total</th>
+        <th>NOF</th><th>EAF-II</th><th>EAF-III</th>
+        <th>NOF</th><th>EAF-II</th><th>EAF-III</th>
+        <th>NOF</th><th>EAF-II</th><th>EAF-III</th>
+        
+        <th>NOF</th><th>EAF-II</th><th>EAF-III</th>
+        <th>NOF</th><th>EAF-II</th><th>EAF-III</th>
+        <th>NOF</th><th>EAF-II</th><th>EAF-III</th>
+        <th>NOF</th><th>EAF-II</th><th>EAF-III</th>
+         
+    </tr>
+</thead>
+                <tbody id="pTableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content professional-modal-content">
+            <div class="modal-header py-2 px-3">
+                <h5 class="modal-title" style="font-size: 1rem;">Edit Details - <span id="modalMonthTitle"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="rowEditForm">
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="prof-label">Shop Name</label>
+                            <input type="text" class="prof-input form-control-sm" id="in_shop">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="prof-label">Month</label>
+                            <input type="text" class="prof-input form-control-sm" id="in_month" readonly>
+                        </div>
+                    </div>
+
+                    <div class="modal-row-sep mt-3 mb-2">Technical Parameters</div>
+                    
+                    <div class="row g-2 text-center mb-1 d-none d-md-flex">
+                        <div class="col-3"></div>
+                        <div class="col-3"><small class="fw-bold text-muted">NOF</small></div>
+                        <div class="col-3"><small class="fw-bold text-muted">EAF-II</small></div>
+                        <div class="col-3"><small class="fw-bold text-muted">EAF-III</small></div>
+                    </div>
+
+                    <div class="row g-2 align-items-center mb-2">
+                        <div class="col-md-3"><label class="prof-label m-0">Normal Planning</label></div>
+                        <div class="col-md-3"><input type="number" class="prof-input" id="in_p_nof"></div>
+                        <div class="col-md-3"><input type="number" class="prof-input" id="in_p_e2"></div>
+                        <div class="col-md-3"><input type="number" class="prof-input" id="in_p_e3"></div>
+                    </div>
+
+                    <div class="row g-2 align-items-center mb-2">
+    <div class="col-md-3"><label class="prof-label m-0">EBT Change</label></div>
+    <div class="col-md-3"><input type="number" class="prof-input" id="in_ebt_nof"></div>
+    <div class="col-md-3"><input type="number" class="prof-input" id="in_ebt_e2"></div>
+    <div class="col-md-3"><input type="number" class="prof-input" id="in_ebt_e3"></div>
+</div>
+
+<div class="row g-2 align-items-center mb-2">
+    <div class="col-md-3"><label class="prof-label m-0">Shell Change</label></div>
+    <div class="col-md-3"><input type="number" class="prof-input" id="in_shl_nof"></div>
+    <div class="col-md-3"><input type="number" class="prof-input" id="in_shl_e2"></div>
+    <div class="col-md-3"><input type="number" class="prof-input" id="in_shl_e3"></div>
+</div>
+
+                    <div class="row g-2 align-items-center mb-2">
+                        <div class="col-md-3"><label class="prof-label m-0">Heat Size</label></div>
+                        <div class="col-md-3"><input type="number" step="0.1" class="prof-input" id="in_h_nof"></div>
+                        <div class="col-md-3"><input type="number" step="0.1" class="prof-input" id="in_h_e2"></div>
+                        <div class="col-md-3"><input type="number" step="0.1" class="prof-input" id="in_h_e3"></div>
+                    </div>
+
+                    <div class="row g-2 align-items-center mb-2">
+    <div class="col-md-3"><label class="prof-label m-0">HM/Heat</label></div> <div class="col-md-3"><input type="number" step="0.1" class="prof-input" id="in_hm_nof"></div>
+    <div class="col-md-3"><input type="number" step="0.1" class="prof-input" id="in_hm_e2"></div>
+    <div class="col-md-3"><input type="number" step="0.1" class="prof-input" id="in_hm_e3"></div>
+</div>
+
+            <div class="row g-2 align-items-center mb-2">
+    <div class="col-md-3"><label class="prof-label m-0">Total Charge %</label></div>
+    <div class="col-md-3"><input type="text" class="prof-input" id="in_tc_nof" readonly style="background-color: #f8f9fa; border: 1px solid #dee2e6;"></div>
+    <div class="col-md-3"><input type="text" class="prof-input" id="in_tc_e2" readonly style="background-color: #f8f9fa; border: 1px solid #dee2e6;"></div>
+    <div class="col-md-3"><input type="text" class="prof-input" id="in_tc_e3" readonly style="background-color: #f8f9fa; border: 1px solid #dee2e6;"></div>
+</div>
+
+                    <div class="row g-2 align-items-center">
+                        <div class="col-md-3"><label class="prof-label m-0">Yield (%)</label></div>
+                        <div class="col-md-3"><input type="number" class="prof-input" id="in_y_nof"></div>
+                        <div class="col-md-3"><input type="number" class="prof-input" id="in_y_e2"></div>
+                        <div class="col-md-3"><input type="number" class="prof-input" id="in_y_e3"></div>
+                    </div>
+
+
+                    <div class="row g-2 align-items-center mt-2">
+                    <div class="col-md-3"><label class="prof-label m-0">No. of Buckets</label></div>
+                    <div class="col-md-3"><input type="number" class="prof-input" id="in_b_nof"></div>
+                    <div class="col-md-3"><input type="number" class="prof-input" id="in_b_e2"></div>
+                    <div class="col-md-3"><input type="number" class="prof-input" id="in_b_e3"></div>
+</div>
+
+
+                </form>
+            </div>
+            <div class="modal-footer py-2">
+                <button class="btn btn-sm btn-light" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn-prof-save btn-sm" id="saveEditBtn">Save to Database</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/steel_plan.js') }}"></script>
+{% endblock %}

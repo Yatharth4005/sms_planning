@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hot_metal.css') }}">
+
+<template id="planning-template">
+
+
+
+<div class="summary-cards-container" id="summary-container-block_placeholder">
+    
+    <div class="summary-card card-blue">
+        <div class="card-header">
+            <span class="card-title">BF1 PLANNING</span>
+            <span class="card-percentage" id="bf1-perc-block_placeholder">0%</span>
+        </div>
+        <div class="card-data-row">
+            <div class="data-block">
+                <div class="data-label">PLANNED</div>
+                <div class="data-value" id="bf1-card-p-block_placeholder">0</div>
+            </div>
+            <div class="data-block text-right">
+                <div class="data-label">ACTUAL</div>
+                <div class="data-value" id="bf1-card-a-block_placeholder">0</div>
+            </div>
+        </div>
+        <div class="progress-container"><div class="progress-fill" id="bf1-bar-block_placeholder"></div></div>
+    </div>
+
+    <div class="summary-card card-green">
+        <div class="card-header">
+            <span class="card-title">BF2 PLANNING</span>
+            <span class="card-percentage" id="bf2-perc-block_placeholder">0%</span>
+        </div>
+        <div class="card-data-row">
+            <div class="data-block">
+                <div class="data-label">PLANNED</div>
+                <div class="data-value" id="bf2-card-p-block_placeholder">0</div>
+            </div>
+            <div class="data-block text-right">
+                <div class="data-label">ACTUAL</div>
+                <div class="data-value" id="bf2-card-a-block_placeholder">0</div>
+            </div>
+        </div>
+        <div class="progress-container"><div class="progress-fill" id="bf2-bar-block_placeholder"></div></div>
+    </div>
+
+    <div class="summary-card card-red">
+        <div class="card-header">
+            <span class="card-title">BF TOTAL</span>
+            <span class="card-percentage" id="bft-perc-block_placeholder">0%</span>
+        </div>
+        <div class="card-data-row">
+            <div class="data-block">
+                <div class="data-label">PLANNED</div>
+                <div class="data-value" id="bft-card-p-block_placeholder">0</div>
+            </div>
+            <div class="data-block text-right">
+                <div class="data-label">ACTUAL</div>
+                <div class="data-value" id="bft-card-a-block_placeholder">0</div>
+            </div>
+        </div>
+        <div class="progress-container"><div class="progress-fill" id="bft-bar-block_placeholder"></div></div>
+    </div>
+
+    <div class="summary-card card-purple">
+        <div class="card-header">
+            <span class="card-title">SMS PLANNING</span>
+            <span class="card-total-label">Total: <span id="sms-card-total-block_placeholder">0</span></span>
+        </div>
+        <div class="card-data-row sms-grid">
+            <div class="data-block">
+                <div class="data-label">EAF-2</div>
+                <div class="data-value" id="sms-card-eaf2-block_placeholder">0</div>
+            </div>
+            <div class="data-block">
+                <div class="data-label">NOF</div>
+                <div class="data-value" id="sms-card-nof-block_placeholder">0</div>
+            </div>
+            <div class="data-block">
+                <div class="data-label">EAF-3</div>
+                <div class="data-value" id="sms-card-eaf3-block_placeholder">0</div>
+            </div>
+        </div>
+        <div class="progress-container"><div class="progress-fill" style="width: 100%;"></div></div>
+    </div>
+</div>
+
+<div class="date-block-container">
+    <div class="block-date-header">
+        <span class="date-text date-display-label">
+    <i class="fa-solid fa-calendar-days"></i> Friday, 13 Mar 2026
+</span>
+        <button class="btn-add-row" onclick="addHotMetalRow('block_main')">
+            <i class="fa-solid fa-plus"></i> Add Row
+        </button>
+    </div>
+    <div class="blue-divider"></div>
+
+    <div class="table-scroll-container">
+        <table class="excel-table">
+            <thead>
+                <tr>
+                    <th colspan="4" class="header-dark-green">
+                        BF1 PLANNING
+                        <div class="status-badge-container">
+    <span class="status-badge active" id="bf1-status" onclick="handleStatusToggle('bf1')">ACTIVE</span>
+    <span class="avail-text" id="bf1-avail">Avail: 24h</span>
+</div>
+                    </th>
+                    <th colspan="4" class="header-dark-green">
+                        BF2 PLANNING
+                        <div class="status-badge-container">
+    <span class="status-badge active" id="bf2-status" onclick="handleStatusToggle('bf2')">ACTIVE</span>
+    <span class="avail-text" id="bf2-avail">Avail: 24h</span>
+</div>
+                    </th>
+                    <th colspan="3" class="header-dark-green border-right-heavy">BF TOTAL</th>
+                    
+                    <th colspan="4" class="header-requirement">
+    SMS Planning <button class="btn btn-sm p-0 ms-2" onclick="openCalcSettings()"><i class="fas fa-calculator text-primary"></i></button>
+    <div style="display: flex; justify-content: space-around; align-items: center; gap: 5px; margin-top: 5px;">
+        <div class="text-center">
+            <div style="font-size: 9px; color: #1e293b;">EAF-2</div>
+            <span class="status-badge active" id="eaf2-status" onclick="handleStatusToggle('eaf2')">ACTIVE</span>
+            <div class="avail-text" id="eaf2-avail" style="font-size: 9px; color: #1e293b;">Avail: 24h</div>
+        </div>
+        <div class="text-center">
+            <div style="font-size: 9px; color: #1e293b;">NOF</div>
+            <span class="status-badge active" id="nof-status" onclick="handleStatusToggle('nof')">ACTIVE</span>
+            <div class="avail-text" id="nof-avail" style="font-size: 9px; color: #1e293b;">Avail: 24h</div>
+        </div>
+        <div class="text-center">
+            <div style="font-size: 9px; color: #1e293b;">EAF-3</div>
+            <span class="status-badge active" id="eaf3-status" onclick="handleStatusToggle('eaf3')">ACTIVE</span>
+            <div class="avail-text" id="eaf3-avail" style="font-size: 9px; color: #1e293b;">Avail: 24h</div>
+        </div>
+    </div>
+</th>
+                </tr>
+                
+                <tr class="sub-label-row">
+                    <td style="width: 120px;">ITEM</td><td style="width: 100px;">CUSTOMER</td><td style="width: 60px;">PLAN</td><td style="width: 60px;">ACTUAL</td>
+                    <td style="width: 120px;">ITEM</td><td style="width: 100px;">CUSTOMER</td><td style="width: 60px;">PLAN</td><td style="width: 60px;">ACTUAL</td>
+                    <td style="width: 120px;" class="border-right-heavy">ITEM</td><td style="width: 60px;">PLAN</td><td style="width: 60px;">ACTUAL</td>
+                    
+                    <td class="req-head">F/C</td>
+                    <td class="req-head">Steel</td>
+                    <td class="req-head">HM</td>
+                    <td class="req-head">DRI</td>
+                </tr>
+            </thead>
+            
+            <tbody id="tbody-block_main" oninput="updateCalculations('block_main')">
+                <tr class="data-row fixed-row">
+    <td>
+    <div class="item-cell-container">
+        <select class="item-sync-dropdown visible-dropdown" onchange="syncRowItems(this)">
+            <option value="Hot Metal" selected>Hot Metal</option>
+            <option value="Pig Casting">Pig Casting</option>
+            <option value="HBI">HBI</option>
+            <option value="Panther Shot">Panther Shot</option>
+            <option value="Surplus">Surplus</option>
+        </select>
+        <div class="capacity-badge">2700 TPD</div> 
+    </div>
+</td>
+                   <td>
+    <select class="customer-dropdown visible-dropdown">
+        <option value="" selected></option> <option value="SMS-2">SMS-2</option>
+        <option value="SMS-3">SMS-3</option>
+    </select>
+</td>
+                    <td><input type="number" class="bf1-p" value="2700"></td>
+                    <td><input type="number" class="bf1-a" value="0"></td>
+                  <td class="item-name bf2-item-sync">
+    <div class="item-cell-container"><span>Hot Metal</span><div class="capacity-badge">4500 TPD</div>
+    </div>
+</td>
+                    <td>
+    <select class="customer-dropdown visible-dropdown">
+        <option value="" selected></option> <option value="SMS-2">SMS-2</option>
+        <option value="SMS-3">SMS-3</option>
+    </select>
+</td>
+                    <td><input type="number" class="bf2-p" value="4500"></td>
+                    <td><input type="number" class="bf2-a" value="0"></td>
+                    <td class="item-name border-right-heavy bft-item-sync">Hot Metal</td>
+                    <td class="auto-calc total-p">0</td><td class="auto-calc total-a">0</td>
+                    <td class="fc-label">EAF-II</td>
+<td id="hm-steel-EAF-II-block_main">0</td>
+<td id="hm-hm-EAF-II-block_main">0</td>
+<td id="hm-dri-EAF-II-block_main">0</td>
+                </tr>
+                <tr class="data-row fixed-row">
+                    <td>
+                        <select class="item-sync-dropdown visible-dropdown" onchange="syncRowItems(this)">
+                            <option value="Pig Casting">Pig Casting</option><option value="Hot Metal">Hot Metal</option>
+                <option value="HBI">HBI</option>
+                
+                <option value="Panther Shot">Panther Shot</option>
+                 <option value="Surplus">Surplus</option>
+                        </select>
+                    </td>
+                    <td>
+    <select class="customer-dropdown visible-dropdown">
+        <option value="" selected></option> <option value="SMS-2">SMS-2</option>
+        <option value="SMS-3">SMS-3</option>
+    </select>
+</td>
+                    <td><input type="number" class="bf1-p" value="0"></td>
+                    <td><input type="number" class="bf1-a" value="0"></td>
+                    <td class="item-name bf2-item-sync">Pig Casting</td>
+                   <td>
+    <select class="customer-dropdown visible-dropdown">
+       <option value="" selected></option> <option value="SMS-2">SMS-2</option>
+        <option value="SMS-3">SMS-3</option>
+    </select>
+</td>
+                    <td><input type="number" class="bf2-p" value="0"></td>
+                    <td><input type="number" class="bf2-a" value="0"></td>
+                    <td class="item-name border-right-heavy bft-item-sync">Pig Casting</td>
+                    <td class="auto-calc total-p">0</td><td class="auto-calc total-a">0</td>
+                    <td class="fc-label">NOF</td>
+<td id="hm-steel-NOF-block_main">0</td>
+<td id="hm-hm-NOF-block_main">0</td>
+<td id="hm-dri-NOF-block_main">0</td>
+                </tr>
+                <tr class="data-row fixed-row">
+                    <td><select class="item-sync-dropdown visible-dropdown" onchange="syncRowItems(this)"><option value="HBI">HBI</option><option value="Hot Metal">Hot Metal</option>
+                
+                <option value="Pig Casting">Pig Casting</option>
+                <option value="Panther Shot">Panther Shot</option>
+                 <option value="Surplus">Surplus</option></select></td>
+                   <td>
+    <select class="customer-dropdown visible-dropdown">
+        <option value="" selected></option> <option value="SMS-2">SMS-2</option>
+        <option value="SMS-3">SMS-3</option>
+    </select>
+</td>
+                    <td><input type="number" class="bf1-p" value="0"></td>
+                    <td><input type="number" class="bf1-a" value="0"></td>
+                    <td class="item-name bf2-item-sync">HBI</td>
+                    <td>
+    <select class="customer-dropdown visible-dropdown">
+        <option value="" selected></option> <option value="SMS-1">SMS-1</option>
+        <option value="SMS-2">SMS-2</option>
+    </select>
+</td>
+                    <td><input type="number" class="bf2-p" value="0"></td>
+                    <td><input type="number" class="bf2-a" value="0"></td>
+                    <td class="item-name border-right-heavy bft-item-sync">HBI</td>
+                    <td class="auto-calc total-p">0</td><td class="auto-calc total-a">0</td>
+                    <td class="fc-label">EAF-III</td>
+<td id="hm-steel-EAF-III-block_main">0</td>
+<td id="hm-hm-EAF-III-block_main">0</td>
+<td id="hm-dri-EAF-III-block_main">0</td>
+                </tr>
+                <tr class="data-row fixed-row">
+                    <td><select class="item-sync-dropdown visible-dropdown" onchange="syncRowItems(this)"><option value="Panther Shot">Panther Shot</option><option value="Hot Metal">Hot Metal</option>
+                <option value="HBI">HBI</option>
+                <option value="Pig Casting">Pig Casting</option>
+                
+                 <option value="Surplus">Surplus</option></select></td>
+                    <td>
+    <select class="customer-dropdown visible-dropdown">
+       <option value="" selected></option> <option value="SMS-2">SMS-2</option>
+        <option value="SMS-3">SMS-3</option>
+    </select>
+</td>
+                    <td><input type="number" class="bf1-p" value="0"></td>
+                    <td><input type="number" class="bf1-a" value="0"></td>
+                    <td class="item-name bf2-item-sync">Hot Metal</td>
+                   <td>
+    <select class="customer-dropdown visible-dropdown">
+        <option value="" selected></option> <option value="SMS-2">SMS-2</option>
+        <option value="SMS-3">SMS-3</option>
+        
+    </select>
+</td>
+                    <td><input type="number" class="bf2-p" value="0"></td>
+                    <td><input type="number" class="bf2-a" value="0"></td>
+                    <td class="item-name border-right-heavy bft-item-sync">Panther Shot</td>
+                    <td class="auto-calc total-p">0</td><td class="auto-calc total-a">0</td>
+                    <td class="fc-label">SMS2</td>
+<td id="hm-steel-SMS2-block_main">0</td>
+<td id="hm-hm-SMS2-block_main">0</td>
+<td id="hm-dri-SMS2-block_main">0</td>
+                </tr>
+            </tbody>
+
+            <tfoot>
+    <tr class="grand-total-row">
+        <td colspan="2">Total</td><td id="bf1-total-p-block_placeholder">0</td><td id="bf1-total-a-block_placeholder">0</td>
+        <td colspan="2">Total</td><td id="bf2-total-p-block_placeholder">0</td><td id="bf2-total-a-block_placeholder">0</td>
+        <td class="border-right-heavy">Total</td><td id="bft-total-p-block_placeholder">0</td><td id="bft-total-a-block_placeholder">0</td>
+        <td class="final-total-label" id="hm-label-Total-block_main">TOTAL</td>
+<td id="hm-steel-Total-block_main">0</td>
+<td id="hm-hm-Total-block_main">0</td>
+<td id="hm-dri-Total-block_main">0</td>
+    </tr>
+</tfoot>
+        </table>
+    </div>
+</div>
+
+</template>
+<div id="dynamic-planning-container"></div>
+
+<script src="{{ url_for('static', filename='js/hot_metal.js') }}"></script>
+{% endblock %} 

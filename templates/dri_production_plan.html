@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block header %}
+<header class="top-header">
+    <div class="header-left">
+        <h1 class="page-title">DRI Monthly Production Plan</h1>
+        <p class="sub-title">Kiln K-1 to K-10 Planning Overview (FY 2026-27)</p>
+    </div>
+    <div class="header-right-controls">
+        <div class="btn-group btn-group-sm" role="group">
+            <button type="button" class="btn btn-outline-primary active">View</button>
+            <button type="button" class="btn btn-outline-primary">Edit</button>
+        </div>
+        <select class="form-select form-select-sm" style="width: auto;">
+            <option>2026 - 2027</option>
+        </select>
+        <select class="form-select form-select-sm" style="width: auto;">
+            <option>April</option>
+        </select>
+        <button class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-file-excel"></i> Download</button>
+        <button class="btn btn-sm btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+    </div>
+</header>
+{% endblock %}
+
+{% block content %}
+<div class="dri-prod-plan-container">
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover" id="productionTable">
+            <thead class="table-header-custom">
+                <tr>
+                    <th rowspan="2" class="sticky-col">Kiln / Unit</th>
+                    <th colspan="6">Months (H1)</th>
+                    <th colspan="6">Months (H2)</th>
+                    <th rowspan="2">Annual Target</th>
+                </tr>
+                <tr>
+                    <th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th>
+                    <th>Oct</th><th>Nov</th><th>Dec</th><th>Jan</th><th>Feb</th><th>Mar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in range(1, 11) %}
+                <tr data-kiln-index="{{ i }}">
+                    <td class="sticky-col">Kiln K-{{ i }}</td>
+                    {% for m in range(12) %}
+                    <td><input type="number" class="prod-input" value="0" data-month="{{ m }}"></td>
+                    {% endfor %}
+                    <td class="row-total fw-bold">0</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot class="table-footer-custom">
+                <tr>
+                    <td class="sticky-col">DRI-1 TOTAL (K1-K6)</td>
+                    {% for m in range(12) %}<td class="col-total-dri1" data-month="{{ m }}">0</td>{% endfor %}
+                    <td class="grand-total">0</td>
+                </tr>
+                <tr>
+                    <td class="sticky-col">DRI-2 TOTAL (K7-K10)</td>
+                    {% for m in range(12) %}<td class="col-total-dri2" data-month="{{ m }}">0</td>{% endfor %}
+                    <td class="grand-total">0</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dri_prod_month_plan.css') }}">
+<script src="{{ url_for('static', filename='js/dri_prod_month_plan.js') }}"></script>
+{% endblock %}

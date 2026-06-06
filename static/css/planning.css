@@ -1,0 +1,696 @@
+/* Add this to the very top of your planning.css */
+body {
+    zoom: 0.8; /* Reduces size to 80% */
+    background-color: #f4f7f9; /* Keeps your background consistent */
+    overflow-x: hidden; /* Prevents unwanted horizontal scrolling */
+}
+
+/* Ensure the sidebar and header don't get misaligned */
+#main-content-wrapper, .container-fluid {
+    width: 100% !important;
+}
+
+
+
+
+/* planning.css */
+:root {
+    --sms2-blue: #2f5597;
+    --sms3-green: #337507;
+    --hm-yellow: #deeaf6;
+    --hm-orange: #ffc000;
+    --excel-border: #cbd5e1;
+    --accent: #6366f1;
+}
+
+
+
+
+
+
+.date-block { 
+    background: white; border: 1px solid var(--excel-border); 
+    border-radius: 4px; margin-bottom: 40px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); width: 100%; overflow: hidden;
+}
+
+.date-header { 
+    background: #ffffff; padding: 12px 20px; border-bottom: 2px solid var(--accent); 
+    font-weight: 800; display: flex; justify-content: space-between; align-items: center;
+}
+
+.table-responsive-container { width: 100%; overflow-x: auto; display: block; background: white; padding-left: 10px; }
+
+.excel-table { border-collapse: collapse; font-size: 11px; table-layout: fixed; width: 1850px; }
+.excel-table th, .excel-table td { border: 1px solid var(--excel-border); padding: 4px; text-align: center; vertical-align: middle; height: 28px; }
+
+.hm-header-orange { background: var(--hm-orange) !important; font-weight: bold; }
+.hm-sub-orange { background-color: var(--hm-orange) !important; font-weight: bold; color: #000; }
+.hm-total-row { background: #f8fafc; font-weight: bold; }
+.hm-total-row input { background-color: #f1f5f9 !important; font-weight: bold; color: #1e293b; }
+.hm-plan-display { background: #ffff00; font-weight: bold; color: red; }
+.white-area { border: none !important; background: white; }
+
+select.section-dropdown {
+    width: 100%; border: none; outline: none; background: transparent; 
+    text-align: center; font-size: 11px; cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 5px center;
+}
+
+input { width: 100%; border: none; outline: none; background: transparent; text-align: center; font-size: 11px; }
+input:focus, select:focus { background: #fff9db; }
+
+.unit-sep { border-left: 3px solid #475569 !important; }
+.btn-add-row { background: #10b981; color: white; border: none; padding: 5px 12px; border-radius: 4px; font-size: 11px; }
+
+.btn-del {
+    background-color: #ff4d4d; color: #ffffff; border: 1px solid #ffffff; 
+    border-radius: 50%; width: 20px; height: 20px; display: flex; 
+    align-items: center; justify-content: center; cursor: pointer;
+    position: absolute; left: -10px; top: 50%; transform: translateY(-50%); z-index: 10;
+}
+
+.dynamic-row td:first-child { position: relative; overflow: visible !important; }
+.view-only-mode input, .view-only-mode select { pointer-events: none; background: transparent !important; border: none !important; }
+.view-only-mode .btn-add-row, .view-only-mode .btn-del { display: none !important; }
+
+.status-active { background: #16a34a; color: white; }
+.status-shutdown { background: #dc2626; color: white; }
+.btn-status { font-size: 9px; padding: 1px 5px; border-radius: 4px; font-weight: bold; margin-left: 5px; text-transform: uppercase; border: 1px solid transparent; }
+.caster-stats-container { font-size: 9px; margin-top: 4px; display: flex; flex-direction: column; align-items: center; }
+
+/* Fix for button clicks inside the table header */
+
+
+
+/* planning.css Additions */
+
+.modal {
+    z-index: 2000 !important;
+}
+
+.modal-backdrop {
+    z-index: 1040 !important;
+}
+
+/* Fix: Ensures the calculator button in the header is clickable */
+.excel-table th button {
+    position: relative;
+    z-index: 10;
+    pointer-events: auto !important;
+}
+
+/* Style for the input fields inside the modal */
+.cfg-hm, .cfg-dri {
+    border: 1px solid var(--excel-border) !important;
+    background: #fff !important;
+}
+
+/* planning.css - Grand Total Styling */
+.grand-total-row td {
+    height: 35px !important;
+    font-size: 12px !important;
+    border-bottom: 2px solid var(--excel-border) !important;
+}
+
+.grand-total-row .unit-sep {
+    border-left: 3px solid #475569 !important;
+}
+
+
+.planning-info-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 2px 8px;
+    border-radius: 4px;
+    cursor: help;
+    display: inline-block;
+}
+.text-danger { color: #ef4444 !important; }
+.text-success { color: #10b981 !important; }
+
+
+/* Matches the background of your column headers */
+.avail-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: rgba(0,0,0,0.1); /* Subtle darkening of header color */
+    border: 1px solid rgba(0,0,0,0.2);
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.avail-badge:hover {
+    background: rgba(0,0,0,0.2);
+    transform: scale(1.05);
+}
+
+.bg-danger {
+    background-color: #dc3545 !important;
+    color: white !important;
+}
+
+
+/* Grey Column Headers for Audit Modal */
+.audit-table thead th {
+    background-color: #f1f5f9 !important;
+    color: #475569 !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+/* Draggable Modal Styling */
+.modal-content.draggable {
+    cursor: default;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header.draggable-handle {
+    cursor: move; /* Indicates the header can be used to drag */
+    background-color: #475569 !important; /* Professional Slate Grey Header */
+}
+
+.avail-badge {
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: #1e293b;
+}
+
+
+
+
+/* Summary Cards Styling */
+
+/* Full-Width Summary Card Styling */
+#summaryCardsContainer {
+    width: 100%;
+    margin: 0;
+}
+
+.summary-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 0.8rem 1rem; /* Reduced padding from 1.25rem */
+    position: relative;
+    overflow: hidden;
+    /* CHANGE THIS: Reduced from 250px to make them smaller */
+    min-width: 190px; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eef2f6;
+}
+
+/* Color Themes from Image 1 */
+.card-blue { border-top: 4px solid #0056b3; }
+.card-purple { border-top: 4px solid #6f42c1; }
+.card-red { border-top: 4px solid #dc3545; }
+.card-green { border-top: 4px solid #198754; }
+
+.card-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.card-label {
+    font-size: 0.8rem;
+    font-weight: 800; /* Extra bold for visibility */
+    color: #1e293b;   /* Dark Slate color for high contrast */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Filled Background Themes */
+.card-blue { 
+    background-color: #f0f7ff !important; 
+    border: 1px solid #0056b3;
+    border-top: 5px solid #0056b3; 
+}
+.card-purple { 
+    background-color: #f5f3ff !important; 
+    border: 1px solid #6f42c1;
+    border-top: 5px solid #6f42c1; 
+}
+.card-red { 
+    background-color: #fef2f2 !important; 
+    border: 1px solid #dc3545;
+    border-top: 5px solid #dc3545; 
+}
+.card-green { 
+    background-color: #f0fdf4 !important; 
+    border: 1px solid #198754;
+    border-top: 5px solid #198754; 
+}
+
+/* Make sure stat values stay dark against the light background */
+/* Make the values slightly smaller to fit the narrower width */
+.stat-value {
+    font-size: 1.15rem !important; /* Reduced from 1.4rem */
+    font-weight: 800;
+    color: #343a40;
+}
+
+.card-percentage {
+    font-size: 1rem !important; /* Reduced from 1.1rem */
+}
+.stat-label {
+    color: #64748b !important; /* Slightly darker grey for labels */
+}
+
+
+
+
+/* Percentage Colors */
+.card-blue .card-percentage { color: #0056b3; }
+.card-purple .card-percentage { color: #6f42c1; }
+.card-red .card-percentage { color: #dc3545; }
+.card-green .card-percentage { color: #198754; }
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.stat-group { width: 45%; }
+.stat-group.planned { text-align: left; }
+.stat-group.actual { text-align: right; }
+
+.stat-label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #ced4da;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #343a40;
+}
+
+/* Progress Bar at Bottom */
+.card-progress-container {
+    height: 6px;
+    background: #f1f3f5;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.card-progress-bar {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease-in-out;
+}
+
+.card-blue .card-progress-bar { background: #0056b3; }
+.card-purple .card-progress-bar { background: #6f42c1; }
+.card-red .card-progress-bar { background: #dc3545; }
+.card-green .card-progress-bar { background: #198754; }
+
+/* planning.css */
+/* Solid vertical line for the boundary */
+.unit-sep { 
+    border-left: 3px solid #475569 !important; 
+}
+
+/* Forces the line through the grey section-totals row */
+.section-totals td.unit-sep {
+    border-left: 3px solid #475569 !important;
+}
+
+/* Forces the line through the grand-total-row even with colored backgrounds */
+.grand-total-row td.unit-sep {
+    border-left: 3px solid #475569 !important;
+}
+
+/* Fix for the spacer area at the very bottom right */
+.grand-total-row td.boundary-fix {
+    border-left: 3px solid #475569 !important;
+    background: white !important;
+}
+
+/* planning.css */
+
+/* Solid vertical line for all separator cells */
+.unit-sep { 
+    border-left: 3px solid #475569 !important; 
+}
+
+/* Fix for the spacer cells in the Grand Total row to prevent the line from breaking */
+.grand-total-row td.bg-white {
+    border-left: 3px solid #475569 !important;
+}
+
+/* Ensures the line goes through the "Total" row correctly */
+.section-totals td.unit-sep {
+    border-left: 3px solid #475569 !important;
+}
+
+/* planning.css */
+
+.grand-total-row td.boundary-fix {
+    border-left: 3px solid #475569 !important;
+    background: white !important;
+    width: 60px; /* Adjust this value if your F/C column is wider/narrower */
+}
+
+/* Ensure unit-sep is always visible in the bottom row */
+.grand-total-row td.unit-sep {
+    border-left: 3px solid #475569 !important;
+}
+
+
+/* Add to planning.css */
+.actual-mode .plan-col {
+    display: none !important;
+}
+
+/* Add this to the end of planning.css */
+.actual-mode .plan-col {
+    display: none !important;
+}
+
+/* Ensure the header container alignment matches other controls */
+.header-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Update this in planning.css */
+.actual-mode .plan-col {
+    display: table-cell !important; /* Keep column in the grid */
+    width: 0px !important;
+    padding: 0px !important;
+    border: none !important;
+    visibility: hidden; /* Hide the content */
+}
+
+/* Also hide the input fields inside the collapsed column */
+.actual-mode .plan-col input {
+    display: none !important;
+}
+
+/* Ensure the Header cell also shrinks correctly */
+.actual-mode th.plan-col {
+    display: table-cell !important;
+    width: 0px !important;
+    padding: 0px !important;
+    border: none !important;
+    visibility: hidden;
+}
+
+/* ==========================================================================
+   ENTERPRISE LIGHTWEIGHT METRIC SUITE - BALANCED COMPACT ALIGNMENTS
+   ========================================================================== */
+
+.kpi-light-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02);
+    
+    /* Strict cross-grid uniformity rule */
+    height: 156px !important; 
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    overflow: hidden;
+}
+
+/* Premium Light Subtle Background Tints */
+.tint-bg-indigo { background: #fdfcff !important; }
+.tint-bg-amber  { background: #fffdfa !important; }
+.tint-bg-teal   { background: #fafdfd !important; }
+
+/* Elegant Minimal Color Indicators */
+.border-indicator-indigo { border-left: 5px solid #4f46e5; }
+.border-indicator-amber  { border-left: 5px solid #d97706; }
+.border-indicator-teal   { border-left: 5px solid #0d9488; }
+
+/* Contrast Typography Trims */
+.text-indigo { color: #4f46e5 !important; }
+.text-amber  { color: #d97706 !important; }
+.text-teal   { color: #0d9488 !important; }
+.text-teal-dark { color: #115e59 !important; }
+.text-amber-dark { color: #92400e !important; }
+.text-dark-bold { color: #1e293b; font-weight: 800; }
+
+.kpi-light-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+    padding-bottom: 6px;
+    height: 24px;
+}
+
+.kpi-light-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #475569;
+}
+
+.kpi-light-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 6px;
+}
+
+/* Modern Pill Badges */
+.badge-system-live {
+    background: #e0e7ff;
+    color: #4338ca;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+.badge-system-caption {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+/* Crisp Inner Component Containers */
+.box-tint-inner { 
+    background: #ffffff; 
+    border: 1px solid #edf2f7; 
+    border-radius: 6px; 
+}
+.box-tint-inner-highlight { 
+    background: #ffffff; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 6px; 
+}
+.box-tint-teal-highlight { 
+    background: #f0fdfa; 
+}
+.border-teal-thin { border: 1px solid #99f6e4; }
+.border-light-grey { border-color: #edf2f7 !important; }
+
+/* CARD 1 SPECIFIC: Furnace Rows */
+.kpi-furnace-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.furnace-row-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    padding: 2px 8px;
+    border-radius: 6px;
+    border: 1px solid #edf2f7;
+    height: 23px;
+}
+.furnace-name { font-size: 0.68rem; font-weight: 700; color: #475569; }
+.furnace-val  { font-size: 0.78rem; font-weight: 800; color: #1e293b; margin-left: 8px; }
+
+.maint-pill-group {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+}
+.maint-badge {
+    font-size: 0.52rem;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 3px;
+    text-transform: uppercase;
+}
+.badge-ebt   { background: #fef2f2; color: #dc2626; border: 1px solid #fee2e2; }
+.badge-shell { background: #f0fdf4; color: #16a34a; border: 1px solid #dcfce7; }
+
+.maint-alert-active {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    animation: flashAlert 1.5s infinite alternate;
+}
+@keyframes flashAlert { 0% { opacity: 0.85; } 100% { opacity: 1; } }
+
+.kpi-light-total-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 24px;
+    width: 100%;
+}
+.total-box-lbl { font-size: 0.62rem; font-weight: 700; color: #475569; letter-spacing: 0.3px; }
+.total-box-val { font-size: 1rem; font-weight: 900; }
+
+/* CARD 2 SPECIFIC: Blast Furnace Outputs */
+.bf-metric-label { font-size: 0.58rem; font-weight: 700; color: #64748b; }
+.bf-metric-value { font-size: 1.05rem; font-weight: 800; line-height: 1; }
+.bf-sub-pill { font-size: 0.58rem; color: #475569; padding: 1px 6px; display: inline-block; width: 92%; }
+
+.bf-light-footer-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 10px;
+    height: 24px;
+}
+.bf-strip-caption-light { font-size: 0.62rem; font-weight: 700; }
+.bf-strip-value-light { font-size: 0.82rem; }
+
+/* CARD 3 SPECIFIC: DRI Layout Grid */
+.dri-metrics-row { gap: 4px; }
+.dri-card-unit {
+    flex: 1;
+    padding: 2px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 64px;
+}
+.dri-unit-lbl { font-size: 0.58rem; font-weight: 700; color: #64748b; }
+.dri-unit-val { font-size: 1.1rem; font-weight: 800; color: #1e293b; line-height: 1; margin: 1px 0; }
+.dri-unit-tag { font-size: 0.5rem; color: #94a3b8; font-weight: 600; }
+
+.animate-pulse { animation: pulseAnim 2s infinite alternate; }
+.fa-spin-slow { animation: fa-spin 12s infinite linear; }
+
+/* New Steel Production Card Variables */
+.border-indicator-blue { border-left: 5px solid #0284c7; }
+.tint-bg-blue { background: #f0f9ff !important; }
+.text-blue { color: #0284c7 !important; }
+
+/* Maintenance Badges: Strict Green/Red Mapping */
+.maint-badge {
+    font-size: 0.52rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.badge-normal {
+    background: #f0fdf4 !important;
+    color: #16a34a !important;
+    border: 1px solid #dcfce7 !important;
+}
+
+.badge-changed {
+    background: #fef2f2 !important;
+    color: #dc2626 !important;
+    border: 1px solid #fee2e2 !important;
+}
+
+/* Redesigned Clean Blast Furnace Grid */
+.bf-modern-grid {
+    display: flex;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1px solid #edf2f7;
+    border-radius: 6px;
+    padding: 6px 8px;
+    margin-top: 2px;
+}
+
+.bf-modern-col {
+    flex: 1;
+    padding: 0 8px;
+}
+
+.border-left-divider {
+    border-left: 1px solid #e2e8f0;
+}
+
+.bf-modern-title {
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: #d97706;
+    text-align: center;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #fef3c7;
+    padding-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.bf-modern-stat {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: #64748b;
+    margin-bottom: 3px;
+    align-items: center;
+}
+
+.bf-modern-stat strong {
+    color: #1e293b;
+    font-weight: 800;
+    font-size: 0.72rem;
+}
+
+/* Purple Theme Variables for No. of Heats Card */
+.border-indicator-purple { border-left: 5px solid #8b5cf6 !important; } 
+.tint-bg-purple { background: #faf5ff !important; } 
+.text-purple { color: #7c3aed !important; }
+
+/* Planning Validation Alerts */
+.alert-match {
+    background-color: #f0fdf4 !important;
+    border: 1px solid #bbf7d0 !important;
+    color: #15803d !important;
+}
+
+.alert-mismatch {
+    background-color: #fef2f2 !important;
+    border: 1px solid #fecaca !important;
+    color: #b91c1c !important;
+}
+
+/* Rose Theme (HM Requirement) */
+.border-indicator-rose { border-left: 5px solid #e11d48 !important; }
+.tint-bg-rose { background: #fff1f2 !important; }
+.text-rose { color: #e11d48 !important; }
+.border-rose-thin { border: 1px solid #fecdd3 !important; }
+
+/* Cyan Theme (DRI Requirement) */
+.border-indicator-cyan { border-left: 5px solid #0891b2 !important; }
+.tint-bg-cyan { background: #ecfeff !important; }
+.text-cyan { color: #0891b2 !important; }
+.border-cyan-thin { border: 1px solid #cffafe !important; }
+
+
+@keyframes pulseAnim { 0% { opacity: 0.7; } 100% { opacity: 1; } }

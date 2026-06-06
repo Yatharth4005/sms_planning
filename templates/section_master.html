@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/section_master.css') }}">
+
+<div class="section-page-layout">
+    <div class="page-top-bar">
+        <div class="page-info">
+            <h1 class="page-main-title">Section Master</h1>
+            <p class="page-sub-title">Manage production unit configurations and parameters</p>
+        </div>
+        
+        <div class="page-controls">
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="table-search" placeholder="Search across 17 columns...">
+            </div>
+            <button class="btn-primary-add" onclick="toggleModal(true)">
+                <i class="fa-solid fa-plus"></i> Add Section
+            </button>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-wrapper">
+            <table id="master-table">
+                <thead>
+                    <tr>
+                        <th>Shop</th>
+                        <th>Caster</th>
+                        <th>Strand</th>
+                        <th>Material / Grade</th>
+                        <th>Size (W * T mm)</th>
+                        <th>Thickness (MM)</th>
+                        <th>Speed (m/min)</th>
+                        <th>Throughput (TPH)</th>
+                        <th>Sect. Change (Min)</th>
+                        <th>Seq. Startup (Min)</th>
+                        <th>Route (VD/RH)</th>
+                        <th>Planned Maint.</th>
+                        <th>Unplanned Maint.</th>
+                        <th>Yield %</th>
+                        <th>Seq. Length</th>
+                        <th>Min Batch (MT)</th>
+                        <th>Max Batch (MT)</th>
+                        <th class="action-column-header">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="addModal" class="modal-overlay">
+    <div class="modal-window">
+        <div class="modal-header">
+            <h3>Add New Section</h3>
+            <button class="close-x" onclick="toggleModal(false)">&times;</button>
+        </div>
+        <form id="sectionForm">
+            <div class="form-grid">
+                <div class="input-group"><label>Shop</label><input type="text" name="shop" required></div>
+                <div class="input-group"><label>Caster</label><input type="text" name="caster" required></div>
+                <div class="input-group"><label>Strand</label><input type="text" name="strand" required></div>
+                <div class="input-group"><label>Material / Grade</label><input type="text" name="grade" required></div>
+                <div class="input-group"><label>Size (W*T)</label><input type="text" name="size" required></div>
+                <div class="input-group"><label>Thickness</label><input type="number" name="thickness" required></div>
+                <div class="input-group"><label>Speed</label><input type="number" step="0.01" name="speed" required></div>
+                <div class="input-group"><label>Throughput</label><input type="number" name="tph" required></div>
+                <div class="input-group"><label>Sect. Change</label><input type="number" name="change" required></div>
+                <div class="input-group"><label>Startup Time</label><input type="number" name="startup" required></div>
+                <div class="input-group"><label>Route</label><input type="text" name="route" required></div>
+                <div class="input-group"><label>Planned Maint.</label><input type="number" name="planned" required></div>
+                <div class="input-group"><label>Unplanned Maint.</label><input type="number" name="unplanned" required></div>
+                <div class="input-group"><label>Yield %</label><input type="number" name="yield" required></div>
+                <div class="input-group"><label>Seq. Length</label><input type="number" name="seq" required></div>
+                <div class="input-group"><label>Min Batch</label><input type="number" name="min" required></div>
+                <div class="input-group"><label>Max Batch</label><input type="number" name="max" required></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="toggleModal(false)">Cancel</button>
+                <button type="submit" class="btn-save">Save to Database</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/section_master.js') }}"></script>
+{% endblock %}

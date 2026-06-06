@@ -1,0 +1,128 @@
+/* section_master.css */
+
+.section-master-wrapper {
+    padding: 30px;
+    background-color: #f8f9fc;
+}
+
+/* Card Styling */
+.main-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Precise soft shadow */
+    border: 1px solid #e3e6f0;
+}
+
+/* Card Header */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    background-color: #f8f9fc; /* Light grey background */
+    border-bottom: 1px solid #e3e6f0;
+}
+
+.card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #4e73df; /* Modern Blue Title */
+    margin: 0;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Search Input */
+.search-input {
+    padding: 8px 12px;
+    border: 1px solid #d1d3e2;
+    border-radius: 5px;
+    font-size: 14px;
+    color: #6e707e;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.search-input:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.2);
+}
+
+/* Import Button */
+.import-btn {
+    background: #4e73df;
+    color: white !important;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+}
+
+.import-btn:hover { background: #3c61ce; }
+
+/* Table Styling */
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #f8f9fc;
+    color: #4e73df; /* Column headers in blue */
+    font-weight: 700;
+    padding: 15px;
+    font-size: 14px;
+    border-bottom: 2px solid #e3e6f0;
+    min-width: 150px;
+}
+
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e3e6f0;
+    color: #5a5c69;
+    font-size: 14px;
+}
+
+/* Alternate Row Colors */
+tr:nth-child(even) { background-color: #fcfdff; }
+tr:hover { background-color: #f1f3ff; }
+
+/* Actions */
+.btn-edit {
+    color: #4e73df;
+    cursor: pointer;
+    font-size: 16px;
+    margin-right: 15px;
+    transition: 0.2s;
+}
+
+.btn-delete {
+    color: #e63946;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.btn-edit:hover, .btn-delete:hover { transform: scale(1.15); }
+
+/* Empty State */
+.empty-msg {
+    text-align: center;
+    padding: 80px !important;
+    color: #94a3b8;
+}
+
+.empty-msg i { font-size: 40px; margin-bottom: 10px; }

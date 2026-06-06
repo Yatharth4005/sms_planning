@@ -1,0 +1,415 @@
+/* Add this to the very top of your planning.css */
+body {
+    zoom: 0.8; /* Reduces size to 80% */
+    background-color: #f4f7f9; /* Keeps your background consistent */
+    overflow-x: hidden; /* Prevents unwanted horizontal scrolling */
+}
+
+/* Ensure the sidebar and header don't get misaligned */
+#main-content-wrapper, .container-fluid {
+    width: 100% !important;
+}
+
+
+
+/* Container & Block Header matching Caster Planning UI */
+.date-block-container {
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.block-date-header {
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+}
+
+.date-text {
+    font-weight: 800;
+    color: #1e293b;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.date-text i { color: #3b82f6; }
+
+.blue-divider {
+    height: 2px;
+    background-color: #6366f1;
+    width: 100%;
+}
+
+.table-scroll-container { width: 100%; overflow-x: auto; }
+
+.excel-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: white;
+    font-size: 11px;
+}
+
+.excel-table th, .excel-table td {
+    border: 1px solid #cbd5e1;
+    padding: 6px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.header-dark-green {
+    background-color: #064e3b;
+    color: white;
+    font-weight: bold;
+    height: 60px;
+}
+
+/* Updated Requirement Header matching image */
+.header-requirement {
+    background-color: #d9e1f2 !important; /* Lighter blue from image */
+    color: #1e293b;
+    font-weight: bold;
+    vertical-align: middle !important;
+}
+
+.req-sub-title { font-weight: normal; font-size: 11px; margin-top: 3px; }
+
+/* Gold header matching image */
+.req-head {
+    background-color: #ffc000 !important;
+    color: black !important;
+    font-weight: bold;
+}
+
+.border-right-heavy { border-right: 3px solid #cbd5e1; }
+
+.data-row td { position: relative; }
+.excel-table input { width: 100%; border: none; text-align: center; outline: none; background: transparent; }
+
+/* DROPDOWN FIX: Applied to Customer column */
+/* Update this section in your hot_metal.css */
+.visible-dropdown {
+    appearance: none; /* Removes default browser styling */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    
+    background-color: transparent !important;
+    border: none !important; /* Removes the box border if you want it clean like the image */
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    cursor: pointer;
+    
+    /* Adds the centered chevron arrow from your image */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center; 
+    color: transparent; /* Hides the word "Select" while keeping the arrow */
+}
+
+/* Show text only when an actual value is selected (optional) */
+.visible-dropdown:not([value=""]) {
+    color: #0c0c0cee;
+    background-position: right 5px center; /* Moves arrow to side if text exists */
+}
+
+.customer-dropdown {
+    color: #000000f1;
+    font-weight: 600;
+}
+
+.auto-calc { background: #f1f5f9; font-weight: bold; }
+
+.fixed-row .btn-del { display: none; }
+
+.dynamic-row td .btn-del {
+    background-color: #ff4d4d; color: white; border: 2px solid white; 
+    border-radius: 50%; width: 18px; height: 18px; position: absolute; 
+    left: -9px; top: 6px; z-index: 10; cursor: pointer;
+    display: block;
+}
+
+.grand-total-row td { background: #f1f5f9; font-weight: 800; color: #1e293b; }
+.fc-label { background-color: white; font-weight: bold; }
+
+.status-badge-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+/* Replace .status-toggle with this */
+.status-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 4px; /* Matches your image radius */
+    font-size: 10px;
+    font-weight: 800;
+    color: white;
+    cursor: pointer;
+    text-align: center;
+    min-width: 60px;
+    user-select: none;
+    transition: background-color 0.2s;
+}
+
+/* Green Active State */
+.status-badge.active {
+    background-color: #16a34a; /* Matches image green */
+}
+
+/* Red Shutdown State */
+.status-badge.shutdown {
+    background-color: #dc2626; /* Matches image red */
+}
+
+.status-badge-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.avail-text { 
+    font-size: 11px; 
+    color: #ffd43b; 
+    font-weight: bold; 
+}
+
+
+/* Specific styling for the SMS Planning area in Hot Metal */
+.header-requirement {
+    background-color: #d9e1f2 !important; /* Light blue header */
+    padding: 10px 5px !important;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 800;
+    cursor: pointer;
+    min-width: 50px;
+}
+
+.status-badge.active { background-color: #16a34a; color: white; }
+.status-badge.shutdown { background-color: #dc2626; color: white; }
+
+.avail-text { font-weight: bold; margin-top: 2px; }
+
+
+/* 1. Increase row height to accommodate two lines of text */
+.excel-table td {
+    padding: 8px 4px; /* Increased top/bottom padding */
+    height: 50px;     /* Set a fixed height for all body cells to keep them uniform */
+    vertical-align: middle;
+}
+
+/* 2. Styling for the Capacity label */
+.capacity-text {
+    font-size: 9px;
+    color: #64748b; /* Subtle grey color */
+    font-weight: 600;
+    margin-top: 2px;
+    display: block;
+    line-height: 1;
+}
+
+/* 3. Ensure dropdowns don't overlap the capacity text */
+.item-sync-dropdown {
+    margin-bottom: 0px;
+}
+
+/* 4. Make all cells in the table body have the same size and alignment */
+.excel-table tbody td {
+    height: 55px; /* Adjust this value until the boxes look perfectly uniform */
+}
+
+
+
+
+
+/* Center the content and provide space for the arrow */
+.item-cell-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 2px;
+}
+
+/* Style the dropdown to show a small, subtle arrow */
+.item-sync-dropdown {
+    border: none !important;
+    background-color: transparent !important;
+    font-weight: 600;
+    font-size: 11px;
+    text-align: center;
+    cursor: pointer;
+    padding-right: 15px; /* Space for the arrow */
+    
+    /* Adds a small custom chevron arrow */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right center;
+    appearance: none; 
+    -webkit-appearance: none;
+}
+
+/* Capacity Pill Design */
+.capacity-badge {
+    display: inline-block;
+    background-color: #f1f5f9; 
+    color: #64748b;            
+    border: 1px solid #cbd5e1; 
+    border-radius: 4px;        
+    padding: 1px 6px;          
+    font-size: 9px;
+    font-weight: 700;
+    margin-top: 4px;           
+    line-height: 1.2;
+    pointer-events: none; /* User clicks through to the dropdown */
+}
+
+
+/* --- EXACT SUMMARY CARDS UI STYLING --- */
+
+/* Main container holding the 4 cards in a row */
+.summary-cards-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px; /* Spacing between cards */
+    margin-bottom: 25px; /* Space above the date/table block */
+    padding: 10px 5px; /* Slight padding to avoid edges */
+}
+
+/* Individual Card Styling */
+.summary-card {
+    border-radius: 12px; /* Smooth corners */
+    width: calc(25% - 10px); /* 4 cards fitting the width */
+    height: 120px; /* Fixed height for consistency */
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    position: relative;
+    border: 2px solid transparent; /* Base for color outline */
+    transition: transform 0.2s ease; /* Subtle hover effect optional */
+}
+
+/* --- Color Theme Variations (Border & Light Background) --- */
+.card-blue { 
+    border-color: #0056b3; /* Primary Blue from image */
+    background-color: #f0f7ff; /* Very light blue tint */
+}
+.card-purple { 
+    border-color: #6f42c1; /* Primary Purple from image */
+    background-color: #f8f5fe; /* Very light purple tint */
+}
+.card-red { 
+    border-color: #dc3545; /* Primary Red from image */
+    background-color: #fff5f5; /* Very light red tint */
+}
+.card-green { 
+    border-color: #198754; /* Primary Green from image */
+    background-color: #f1fcf6; /* Very light green tint */
+}
+
+/* --- Header Text Colors matching theme --- */
+.card-blue .card-title, .card-blue .card-percentage { color: #0056b3; }
+.card-purple .card-title, .card-purple .card-percentage, .card-purple .card-total-label span { color: #6f42c1; }
+.card-red .card-title, .card-red .card-percentage { color: #dc3545; }
+.card-green .card-title, .card-green .card-percentage { color: #198754; }
+
+/* Card Top Section (Title & Percentage/Total) */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.card-title {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.card-percentage {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* SMS Total Label (E.g., "Total: 26,280") */
+.card-total-label {
+    font-size: 11px;
+    color: #64748b; /* Subtle Grey */
+    font-weight: 600;
+}
+/* span inside card-total-label gets color from theme above */
+
+/* --- Data Value Styling --- */
+.card-data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* Lined up baseline */
+    flex-grow: 1; /* Pushes progress bar to bottom */
+    margin-bottom: 8px; /* Space above progress bar */
+}
+
+/* Special grid for SMS card's 3 values */
+.sms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    text-align: center;
+    gap: 5px;
+    align-items: center;
+}
+
+.data-block { display: flex; flex-direction: column; }
+.data-block.text-right { text-align: right; }
+
+.data-label {
+    font-size: 10px;
+    color: #64748b; /* Subtle Grey */
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.data-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: #334155; /* Near black text */
+}
+
+/* --- Progress Bar (Dynamic Width) --- */
+.progress-container {
+    background: rgba(0,0,0,0.05); /* Very faint background track */
+    height: 6px; /* Thin bar matching image */
+    border-radius: 10px;
+    width: 100%;
+    overflow: hidden; /* For dynamic width fill */
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    width: 0%; /* Changed via JS dynamically */
+    transition: width 0.5s ease-in-out; /* Smooth growth animation */
+}
+
+/* Coloring the fill based on card theme */
+.card-blue .progress-fill { background-color: #0056b3; }
+.card-purple .progress-fill { background-color: #6f42c1; }
+.card-red .progress-fill { background-color: #dc3545; }
+.card-green .progress-fill { background-color: #198754; }

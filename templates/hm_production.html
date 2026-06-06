@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block header %}
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hm_production.css') }}">
+
+<header class="top-header">
+    <div class="header-left">
+        <h1 class="page-title">Hot Metal Production Analysis</h1>
+        <p class="sub-title">SMS Production Unit Overview</p>
+    </div>
+
+    <div class="header-right-controls" style="display: flex; gap: 15px; align-items: flex-end;">
+        <div class="control-group">
+            <span class="control-label" style="font-size: 10px; font-weight: 700; color: #64748b; display: block; margin-bottom: 4px;">PLANNING MODE</span>
+            <div class="btn-group-container shadow-sm">
+                <button type="button" id="btn-view" class="mode-toggle-btn active" onclick="setMode('view')">View</button>
+                <button type="button" id="btn-edit" class="mode-toggle-btn" onclick="setMode('edit')">Edit</button>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <span class="control-label" style="font-size: 10px; font-weight: 700; color: #64748b;">FINANCIAL YEAR</span>
+            <select id="finYearSelect" class="form-select form-select-sm shadow-sm" style="width: 130px; font-size: 0.8rem; font-weight: bold;"></select>
+        </div>
+
+        <div class="control-group" id="monthGroup">
+            <span class="control-label" style="font-size: 10px; font-weight: 700; color: #64748b;">MONTH</span>
+            <select id="monthSelect" class="form-select form-select-sm shadow-sm" style="width: 120px; font-size: 0.8rem; font-weight: bold;"></select>
+        </div>
+    </div>
+</header>
+{% endblock header %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <h6 class="text-uppercase text-secondary fw-bold mb-3" style="letter-spacing: 0.5px; font-size: 1.2rem;">
+        <i class="fa-solid fa-chart-pie me-2"></i> HM Monthly Requirement for SMS
+    </h6>
+    <div class="summary-cards-container scorecards-row mb-4">
+        <div class="summary-card theme-blue">
+            <div class="card-header"><span class="card-title">EAF-II SMS 2</span><i class="fas fa-industry card-icon"></i></div>
+            <div class="card-body"><div><span class="stat-value fs-2" id="hm-eaf2-value">--</span><span class="unit-label">MT</span></div></div>
+            <div class="card-indicator"></div>
+        </div>
+        <div class="summary-card theme-red">
+            <div class="card-header"><span class="card-title">NOF SMS 2</span><i class="fas fa-fire card-icon"></i></div>
+            <div class="card-body"><div><span class="stat-value fs-2" id="hm-nof-value">--</span><span class="unit-label">MT</span></div></div>
+            <div class="card-indicator"></div>
+        </div>
+        <div class="summary-card theme-orange">
+            <div class="card-header"><span class="card-title">TOTAL SMS 2</span><i class="fas fa-layer-group card-icon"></i></div>
+            <div class="card-body"><div><span class="stat-value fs-2" id="hm-sms2-total-value">--</span><span class="unit-label">MT</span></div></div>
+            <div class="card-indicator"></div>
+        </div>
+        <div class="summary-card theme-purple">
+            <div class="card-header"><span class="card-title">EAF-III SMS 3</span><i class="fas fa-chart-line card-icon"></i></div>
+            <div class="card-body"><div><span class="stat-value fs-2" id="hm-eaf3-value">--</span><span class="unit-label">MT</span></div></div>
+            <div class="card-indicator"></div>
+        </div>
+        <div class="summary-card theme-green">
+            <div class="card-header"><span class="card-title">TOTAL HM REQUIREMENT</span><i class="fas fa-chart-pie card-icon"></i></div>
+            <div class="card-body"><div><span class="stat-value fs-2" id="hm-total-value">--</span><span class="unit-label">MT</span></div></div>
+            <div class="card-indicator"></div>
+        </div>
+    </div>
+
+    <div id="capacity-insight-panel" class="capacity-insight-panel mb-4"></div>
+
+    <div class="planning-header shadow-sm mb-3">
+        <h4 class="m-0"><i class="fa-solid fa-fire-burner me-2"></i>Blast Furnace Monthly Planning</h4>
+        <div class="header-actions">
+            <button class="btn btn-primary me-2" onclick="saveAllData()"><i class="fa-solid fa-floppy-disk me-2"></i>Save All</button>
+            <button class="btn btn-success" onclick="downloadExcel()"><i class="fa-solid fa-file-excel me-2"></i>Download Excel</button>
+        </div>
+    </div>
+
+    <div class="table-responsive rounded shadow-sm" style="background: white; border: 1px solid #e2e8f0;"></div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/hm_production.js') }}"></script>
+{% endblock %}

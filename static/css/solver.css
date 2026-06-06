@@ -1,0 +1,314 @@
+:root { --navy: #003366; --orange: #f47920; --navy-light: #eef4f9; }
+body { zoom: 0.8; background-color: #f1f6f9; font-family: 'Segoe UI', sans-serif; overflow-x: hidden; }
+.text-navy { color: var(--navy); }
+.text-orange { color: var(--orange) !important; }
+.text-green { color: #4ade80 !important; }
+.fw-black { font-weight: 900; }
+.uppercase { text-transform: uppercase; }
+
+/* TAB BUTTONS (Restored Colored Buttons) */
+.tab-button-container { display: flex; margin-bottom: 1.5rem; }
+
+.custom-solver-pills {
+    display: flex;
+    gap: 12px;
+    padding: 0;
+}
+
+.custom-solver-pills .nav-link {
+    background-color: #ffffff;
+    color: #007bff; /* Bright blue text for contrast */
+    font-weight: 700; /* Bolder text */
+    font-size: 14px;
+    border-radius: 6px;
+    padding: 10px 22px;
+    border: 1px solid #cbd5e1;
+    transition: all 0.2s ease;
+}
+
+.custom-solver-pills .nav-link:hover {
+    border-color: #007bff;
+    background-color: #f0f7ff;
+}
+
+.custom-solver-pills .nav-link.active {
+    background-color: #007bff !important; /* Bold blue active state */
+    color: #ffffff !important;
+    border-color: #007bff;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.25);
+}
+
+/* BUTTONS */
+.btn-run-optimizer { background-color: #001f3f !important; color: white !important; font-weight: 800; border-radius: 8px; border: none; }
+.btn-run-optimizer i { color: #f47920; }
+.btn-save-config { 
+    background-color: #ffffff !important; 
+    color: #475569 !important; 
+    border: 1px solid #cbd5e1 !important; 
+    font-weight: 700; 
+    border-radius: 8px; 
+    transition: all 0.2s;
+}
+.btn-save-config:hover {
+    background-color: #f8fafc !important;
+    border-color: #94a3b8 !important;
+    color: var(--navy) !important;
+}
+#btn-reset-scenario:hover {
+    background-color: #fef2f2 !important;
+    border-color: #ef4444 !important;
+    color: #ef4444 !important;
+}
+.btn-add-row { background-color: #001f3f !important; color: white !important; font-weight: 800; font-size: 11px; border-radius: 6px; padding: 6px 16px; border: none; }
+
+/* OBJECTIVE MATRIX */
+.sidebar-objective { background: linear-gradient(180deg, #004d80 0%, #003366 100%); border-radius: 12px; padding: 1.5rem; color: white; }
+.matrix-title { font-size: 11px; font-weight: 900; letter-spacing: 1.5px; opacity: 0.6; color: #cbd5e1; }
+.matrix-label { font-size: 11px; font-weight: 800; margin-bottom: 5px; }
+.matrix-label-sm { font-size: 10.5px; font-weight: 700; opacity: 0.9; }
+.matrix-value-large { font-weight: 900; font-size: 2.2rem; letter-spacing: -1px; }
+.matrix-value-mid { font-weight: 900; font-size: 1.5rem; }
+.matrix-value-sm { font-weight: 800; font-size: 13px; }
+.matrix-divider { height: 1px; background-color: rgba(255, 255, 255, 0.15); margin: 10px 0; }
+
+/* TABLES */
+.header-card, .content-card { 
+    background: white; 
+    border-radius: 12px; 
+    padding: 1.5rem; 
+    border: 1px solid #f1f5f9; 
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03); 
+}
+/* 1. Upgrade the Table Headers */
+.master-table thead th { 
+    background: #f8fafc; 
+    color: #475569; /* Darkened from #94a3b8 for better contrast */
+    font-size: 12px; /* Increased from 10px */
+    font-weight: 800; 
+    text-transform: uppercase; 
+    padding: 14px 8px; /* Increased padding for breathing room */
+    border-top: 1px solid #e2e8f0; 
+}
+
+/* 2. Fix the Input Pills text alignment */
+.table-input-pill {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #dce4ec;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #003366;
+    background-color: #fcfcfc;
+    width: 100%;
+    text-align: center; /* Changed from right */
+}
+.category-pill { background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 10px; border-radius: 5px; font-size: 10px; font-weight: 800; color: #64748b; }
+
+.solution-table { min-width: 2400px; table-layout: fixed; }
+.solution-table td, .solution-table th { overflow: hidden; text-overflow: ellipsis; }
+.bg-prod-col { background-color: #fffef0 !important; border-left: 1px solid #f0e68c; border-right: 1px solid #f0e68c; }
+tfoot tr td { background-color: #f1f5f9 !important; border-top: 2px solid #cbd5e1 !important; font-weight: 900; font-size: 12px; }
+
+/* PROFILE CARDS */
+.profile-card { 
+    border-top: none;
+    position: relative;
+    overflow: hidden;
+}
+.profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--navy), #0055a4);
+}
+.param-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; border-bottom: 1px solid #f1f5f9; }
+.param-row span { 
+    font-size: 11px; 
+    font-weight: 800; 
+    color: #475569; /* Much darker slate gray */
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+}
+.pill-group { 
+    display: flex; border: 1px solid #cbd5e1; border-radius: 6px; 
+    background: white; width: 135px; overflow: hidden; transition: border-color 0.2s; 
+}
+.pill-group:focus-within {
+    border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+.param-input { 
+    flex: 0 0 80px; /* STOPS the browser from resizing the box */
+    width: 80px; border: none; text-align: center; font-weight: 800; 
+    font-size: 13px; color: var(--navy); padding: 4px; 
+}
+.param-input:focus { outline: none; }
+.unit { 
+    flex: 1; /* Takes exactly the remaining space */
+    background: #f8fafc; font-size: 11px; font-weight: 800; padding: 4px 2px; 
+    border-left: 1px solid #cbd5e1; display: flex; align-items: center; 
+    justify-content: center; color: #475569; 
+}
+
+/* Improved Dropdown and Input Styling to match Image 2 */
+.table-select {
+    appearance: none; /* Removes default browser arrow */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    padding: 0.4rem 2rem 0.4rem 0.75rem;
+    width: 100%;
+    border: 1px solid #dce4ec;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2c3e50;
+    transition: border-color 0.2s;
+}
+
+.table-select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+
+/* Specific width for RM_TYPE column to prevent squeezing */
+.master-table td:nth-child(2) {
+    min-width: 220px;
+}
+
+/* Fix for Select Dropdowns to match Image 2 */
+.table-select {
+    appearance: none;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    padding: 0.5rem 2.5rem 0.5rem 0.75rem; /* Space for the arrow */
+    width: 100%;
+    border: 1px solid #dce4ec;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #003366; /* Navy text */
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.table-input-pill {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid transparent; 
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    background-color: transparent; 
+    width: 100%;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+.table-input-pill:hover {
+    border-color: #cbd5e1;
+    background-color: #f8fafc;
+}
+.table-input-pill:focus {
+    border-color: #3b82f6;
+    background-color: #ffffff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+/* Ensure the RM_TYPE column is wide enough */
+.master-table th:nth-child(2), 
+.master-table td:nth-child(2) {
+    width: 250px;
+}
+/* 3. Enlarge Checkboxes for better UI */
+.feas-check {
+    transform: scale(1.3);
+    cursor: pointer;
+    margin-top: 4px;
+}
+/* COMPACT TOP SUMMARY CARDS - HIGH VISUAL IMPACT */
+.summary-card-top {
+    background-color: #ffffff;
+    border-radius: 8px; 
+    padding: 12px 20px; /* Increased padding for breathing room */
+    display: flex;
+    align-items: baseline; 
+    gap: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); /* Better base shadow */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth, premium transition */
+    cursor: pointer;
+    user-select: none;
+}
+
+/* THE HOVER EFFECT: Lifts the card and deepens the shadow */
+.summary-card-top:hover {
+    transform: translateY(-4px); 
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); 
+}
+
+/* Text styling */
+.summary-title-top {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.summary-value-top {
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: -0.5px; 
+}
+
+/* Card Themes: Full borders with a thick left accent */
+.border-blue { 
+    border: 1px solid #bfdbfe; 
+    border-left: 5px solid #3b82f6; /* Thick blue left accent */
+    background-color: #eff6ff; 
+}
+.border-blue:hover {
+    border-color: #93c5fd; 
+    border-left-color: #2563eb;
+}
+.text-blue { color: #1e40af; } 
+
+.border-purple { 
+    border: 1px solid #e9d5ff; 
+    border-left: 5px solid #8b5cf6; /* Thick purple left accent */
+    background-color: #f5f3ff; 
+}
+.border-purple:hover {
+    border-color: #d8b4fe;
+    border-left-color: #7c3aed;
+}
+.text-purple { color: #5b21b6; }
+
+/* Forces inactive tabs to collapse entirely, preventing layout shifts */
+.tab-content > .tab-pane:not(.show) {
+    display: none !important;
+}
+
+/* Add RM Row Button Enhancement */
+.btn-add-row { 
+    background-color: #0f172a !important; /* Rich, modern dark slate */
+    color: white !important; 
+    font-weight: 700; 
+    font-size: 12px; 
+    border-radius: 8px; 
+    padding: 8.5px 18px; 
+    border: none; 
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-add-row:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 8px -1px rgba(0, 0, 0, 0.15);
+}
+
+.btn-add-row:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}

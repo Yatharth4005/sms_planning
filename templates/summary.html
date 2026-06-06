@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block header %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/summary.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2 family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock header %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <header class="summary-header">
+        <div class="header-title-block">
+            <h1 class="page-title">PRODUCTION & REQUIREMENT Analysis</h1>
+            <p class="page-subtitle">Steel, BF & DRI Planning Overview</p>
+        </div>
+        
+        <div class="filter-controls">
+            <div class="select-wrapper">
+                <i class="far fa-calendar-alt select-icon"></i>
+                <select id="monthSelect" class="form-select" onchange="initDashboard()">
+                    <option value="April">April</option>
+                    <option value="May">May</option>
+                    <option value="June">June</option>
+                    <option value="July">July</option>
+                    <option value="August">August</option>
+                    <option value="September">September</option>
+                    <option value="October">October</option>
+                    <option value="November">November</option>
+                    <option value="December">December</option>
+                    <option value="January">January</option>
+                    <option value="February">February</option>
+                    <option value="March">March</option>
+                </select>
+            </div>
+            
+            <div class="select-wrapper">
+                <i class="fas fa-layer-group select-icon"></i>
+                <select id="finYearSelect" class="form-select" onchange="initDashboard()">
+                    <option value="2024">2024 - 2025</option>
+                    <option value="2025">2025 - 2026</option>
+                    <option value="2026" selected>2026 - 2027</option>
+                </select>
+            </div>
+            
+            <button onclick="initDashboard()" class="btn-refresh">
+                <i class="fas fa-sync-alt"></i> Refresh
+            </button>
+        </div>
+            
+            
+    </header>
+
+    <section id="card-grid" class="kpi-card-grid"></section>
+
+    <section class="analytics-row-grid">
+        <div class="chart-card">
+            <h3 class="chart-title">Production Mix (MT)</h3>
+            <div class="chart-canvas-wrapper">
+                <canvas id="productionMixChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3 class="chart-title">BF Planning Split (MT)</h3>
+            <div class="chart-canvas-wrapper">
+                <canvas id="bfSplitChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3 class="chart-title">DRI Planning Mix (MT)</h3>
+            <div class="chart-canvas-wrapper">
+                <canvas id="driMixChart"></canvas>
+            </div>
+        </div>
+
+        <aside class="side-utility-panel">
+            <div class="insight-panel-card">
+                <div class="panel-header">
+                    <i class="far fa-lightbulb insight-icon"></i>
+                    <h3>KEY INSIGHTS</h3>
+                </div>
+                <div id="dynamicInsightsBox" class="insights-list-container"></div>
+            </div>
+
+        </aside>
+    </section>
+
+    <div class="full-width-workspace">
+        <div class="main-table-container">
+            <div class="table-section-header">
+                <i class="far fa-calendar-check section-icon"></i>
+                <h2>MONTHLY PLANNING OVERVIEW (MT)</h2>
+            </div>
+            <div class="table-scroll-frame">
+                <table class="styled-table">
+                    <thead>
+                        <tr class="header-tier-1">
+                            <th rowspan="2" class="sticky-col">DATE</th>
+                            <th colspan="4" class="group-steel">STEEL PRODUCTION PLANNING</th>
+                            <th colspan="4" class="group-bf">BLAST FURNACE PLANNING</th>
+                            <th colspan="3" class="group-dri">DRI PLANNING</th>
+                        </tr>
+                        <tr class="header-tier-2">
+                            <th class="group-steel">NOF</th>
+                            <th class="group-steel">EAF-II</th>
+                            <th class="group-steel">EAF-III</th>
+                            <th class="group-steel text-highlight">TOTAL</th>
+                            <th class="group-bf">BF-1</th>
+                            <th class="group-bf">BF-2</th>
+                            <th class="group-bf">BF (TOTAL)</th>
+                            <th class="group-bf text-highlight">TOTAL </th>
+                            <th class="group-dri">DRI-1</th>
+                            <th class="group-dri">DRI-2</th>
+                            <th class="group-dri text-highlight">DRI (1+2)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="planningTableBody"></tbody>
+                    <tfoot>
+                        <tr id="planningTableFooter" class="total-row"></tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="table-system-footer">
+                <span>All values are in Metric Tons (MT)</span>
+                <span id="lastUpdatedTimestamp">Last Updated: Just Now</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/summary.js') }}"></script>
+{% endblock %}

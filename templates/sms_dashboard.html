@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block header %}{% endblock header %}
+{% block content %}
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sms_dashboard.css') }}">
+
+<div class="sms-dashboard-root">
+    
+    <header class="sms-header">
+        <div>
+            <h1>SMS Intelligent Production Control Center</h1>
+            <p>Real-time Advanced Furnace Analytics & Optimization Insights Engine</p>
+        </div>
+        
+        <div class="flex items-center gap-4 flex-wrap">
+            <div class="control-group">
+                <label>Financial Year</label>
+                <select id="dashboardYear">
+                    <option value="2026">2026 - 2027</option>
+                    <option value="2025">2025 - 2026</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Planning Month</label>
+                <select id="dashboardMonth">
+                    <option value="4" selected>April</option>
+                    <option value="5">May</option>
+                    <option value="6">June</option>
+                    <option value="7">July</option>
+                    <option value="8">August</option>
+                    <option value="9">September</option>
+                    <option value="10">October</option>
+                    <option value="11">November</option>
+                    <option value="12">December</option>
+                    <option value="1">January</option>
+                    <option value="2">February</option>
+                    <option value="3">March</option>
+                </select>
+            </div>
+            <button id="refreshBtn" class="action-btn">
+                <i class="fas fa-sync-alt"></i> Refresh Center
+            </button>
+        </div>
+    </header>
+
+    <div class="sms-dashboard-container space-y-6">
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="kpi-card-premium cyano">
+                <div class="card-inner">
+                    <div class="meta">
+                        <span class="label">Total Steel Production</span>
+                        <div id="kpi-steel-prod" class="value">0.00 <span class="unit">MT</span></div>
+                        <p class="desc"><i class="fas fa-chart-line"></i> Aggregate output streams</p>
+                    </div>
+                    <div class="icon-box"><i class="fas fa-industry"></i></div>
+                </div>
+            </div>
+
+            <div class="kpi-card-premium purp">
+                <div class="card-inner">
+                    <div class="meta">
+                        <span class="label">Total Process Heats</span>
+                        <div id="kpi-total-heats" class="value">0</div>
+                        <p id="kpi-heats-split" class="desc font-mono">NOF: 0 | E2: 0 | E3: 0</p>
+                    </div>
+                    <div class="icon-box"><i class="fas fa-fire"></i></div>
+                </div>
+            </div>
+
+            <div class="kpi-card-premium emerald">
+                <div class="card-inner">
+                    <div class="meta">
+                        <span class="label">Plan Achievement Rate</span>
+                        <div id="kpi-achievement" class="value font-emerald">0.0%</div>
+                        <p class="desc">Actual vs Production Plan Targets</p>
+                    </div>
+                    <div class="icon-box"><i class="fas fa-bullseye"></i></div>
+                </div>
+            </div>
+
+            <div class="kpi-card-premium scarlet">
+                <div class="card-inner">
+                    <div class="meta">
+                        <span class="label">Total Shutdown Losses</span>
+                        <div id="kpi-shutdown-hrs" class="value text-rose-400">0.0 <span class="unit">Hrs</span></div>
+                        <p id="kpi-loss-estimate" class="desc text-rose-300">Est Loss: ~0 T</p>
+                    </div>
+                    <div class="icon-box"><i class="fas fa-exclamation-triangle"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="panel-card lg:col-span-2">
+                <h3><span class="pulse-indicator bg-cyan-400"></span> Furnace-wise Steel Production Trend</h3>
+                <div id="productionTrendChart" class="w-full h-72"></div>
+            </div>
+            <div class="panel-card">
+                <h3><span class="pulse-indicator bg-amber-400"></span> Metallic Materials Optimization Mix</h3>
+                <div id="materialConsumptionChart" class="w-full h-72"></div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="panel-card">
+                <h3><i class="fas fa-tools text-orange-400 mr-2"></i> Active Furnace State Alignments</h3>
+                <div id="conditionPieChart" class="w-full h-64 flex items-center justify-center"></div>
+            </div>
+            <div class="panel-card">
+                <h3><i class="fas fa-layer-group text-indigo-400 mr-2"></i> Top Performing Sections Matrix Output</h3>
+                <div id="sectionPerformanceChart" class="w-full h-64"></div>
+            </div>
+            <div class="panel-card flex flex-col justify-between">
+                <h3><i class="fas fa-brain text-emerald-400 mr-2"></i> Predictive Forecasting Engine</h3>
+                <div class="space-y-4 my-auto py-2">
+                    <div class="forecast-tile">
+                        <div>
+                            <span>Forecasted Month End Yield</span>
+                            <h4 id="forecast-month-end">0.0 MT</h4>
+                        </div>
+                        <i class="fas fa-forward text-emerald-400 opacity-70 text-xl"></i>
+                    </div>
+                    <div class="forecast-tile">
+                        <div>
+                            <span>Required Runtime Net Velocity</span>
+                            <h4 id="forecast-required-rate" class="text-cyan-400">0.0 MT/Day</h4>
+                        </div>
+                        <i class="fas fa-tachometer-alt text-cyan-400 opacity-70 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-card p-0 overflow-hidden">
+            <div class="px-5 py-4 border-b border-gray-800 flex justify-between items-center">
+                <h3><i class="fas fa-compress-alt text-cyan-400 mr-2"></i> Casting Lines Performance Matrix (Plan vs Actual Validation)</h3>
+            </div>
+            <div class="overflow-x-auto w-full">
+                <table class="sms-data-grid">
+                    <thead>
+                        <tr>
+                            <th>Production Unit</th>
+                            <th>Caster Type Designation</th>
+                            <th class="text-right">Target Plan Qty</th>
+                            <th class="text-right">Actual Realized Qty</th>
+                            <th class="text-center">Downtime Hours</th>
+                            <th class="text-right">Fulfillment Efficiency</th>
+                        </tr>
+                    </thead>
+                    <tbody id="casterGridBody">
+                        <tr>
+                            <td colspan="6" class="text-center py-8 text-gray-500 italic">
+                                <i class="fas fa-circle-notch fa-spin mr-2 text-cyan-400"></i> Connecting to SMS server architecture...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="bg-gradient-to-r from-gray-900 to-[#111622] border border-gray-800 rounded-xl p-4 shadow-xl">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-3 flex items-center gap-2">
+                <i class="fas fa-info-circle"></i> AI-Generated Operational Analytics Logs
+            </h4>
+            <ul id="aiInsightsLogs" class="space-y-2 text-xs text-gray-300">
+                <li class="text-gray-500 italic">Awaiting API metrics stream configuration updates...</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="{{ url_for('static', filename='js/sms_dashboard.js') }}"></script>
+{% endblock %}

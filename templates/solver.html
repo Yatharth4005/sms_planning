@@ -1,0 +1,392 @@
+{% extends 'base.html' %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/solver.css') }}">
+
+<div class="container-fluid py-3 solver-dashboard">
+    <!-- Main Header -->
+    <div class="header-card mb-4 shadow-sm">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <div class="icon-box me-3"><i class="fa-solid fa-calculator"></i></div>
+                <div>
+                    <h4 class="mb-0 fw-bold text-navy uppercase">SMS Strategic Optimizer</h4>
+                    <p class="mb-0 text-muted small"><i class="fa-solid fa-microchip"></i> Mixed-Integer Linear Programming Engine V1.2</p>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <button id="btn-reset-scenario" class="btn btn-save-config px-3 shadow-sm text-danger border-danger" style="font-size: 13px;"><i class="fa-solid fa-rotate-left me-1"></i> RESET SCENARIO</button>
+                <button id="btn-set-base" class="btn btn-save-config px-3 shadow-sm border-blue text-blue" style="font-size: 13px;"><i class="fa-solid fa-anchor me-1"></i> SET BASE CASE</button>
+                <button id="btn-save-config" class="btn btn-save-config px-3 shadow-sm" style="font-size: 13px;"><i class="fa-solid fa-floppy-disk me-1"></i> SAVE CONFIG</button>
+                <button id="btn-run-main" class="btn btn-run-optimizer px-4 shadow-sm" style="font-size: 13px;"><i class="fa-solid fa-bolt me-1"></i> RUN OPTIMIZER</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB NAVIGATION (Fixed to look like Buttons as per Image 3) -->
+    <div class="tab-button-container mb-4">
+        <ul class="nav nav-pills custom-solver-pills" id="solverTabs" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-master">1A. Product Master</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-furnace">1B. Furnace Params</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-logistics">1C. Logistics & Costs</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-output">Solution Output</button>
+            </li>
+        </ul>
+    </div>
+
+    <div class="tab-content">
+        <!-- 1A. Product Master -->
+        <div class="tab-pane fade show active" id="tab-master">
+            <div class="content-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="fw-bold text-navy uppercase mb-0">1A. PRODUCT / RM DEMAND TABLE</h6>
+                    
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="summary-card-top border-blue interactive-card">
+                            <span class="summary-title-top text-blue">Total MIN (MT) Demand:</span>
+                            <span class="summary-value-top text-blue" id="total-min-mt">0</span>
+                        </div>
+                        <div class="summary-card-top border-purple interactive-card">
+                            <span class="summary-title-top text-purple">Total MAX (MT) Demand:</span>
+                            <span class="summary-value-top text-purple" id="total-max-mt">0</span>
+                        </div>
+                        <button class="btn btn-add-row px-3" id="add-rm-row-btn"><i class="fa-solid fa-plus me-1"></i> ADD RM ROW</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table master-table align-middle">
+                        <thead>
+                            <tr>
+                                <th style="width: 70px;">RM_ID</th>
+                                <th style="width: 250px;">RM_TYPE</th>
+                                <th style="width: 120px;">CATEGORY</th>
+                                <th class="text-center">SMS2_NOF</th>
+                                <th class="text-center">SMS2_EAF</th>
+                                <th class="text-center">SMS3</th>
+                                <th class="text-center">MIN_MT</th>
+                                <th class="text-center">MAX_MT</th>
+                                <th class="text-center">SELLING PRICE (₹/MT)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rm-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 1B. Furnace Params -->
+        <div class="tab-pane fade" id="tab-furnace">
+            <div class="row g-3">
+                {% set f_configs = [
+                    ('SMS2 NOF PROFILE', 'nof',  1023, 21000, [('HEAT SIZE','MT',102), ('HM','MT',97), ('DRI','MT',19.57), ('SCRAP','MT',0), ('YIELD','%',87.5), ('POWER(EAF+LRF+Auxillary)','KWH',238.81), ('OXYGEN','NM³',62.10), ('CARBONISER','KG',2.632), ('FLUX','KG',106.958), ('ELECTRODE EAF','KG',0), ('ELECTRODE LRF','KG',0.658)]),
+                    ('SMS2 EAF PROFILE', 'eaf',  1023, 21000, [('HEAT SIZE','MT',102), ('HM','MT',55), ('DRI','MT',49), ('SCRAP','MT',19.44), ('YIELD','%',82.63), ('POWER(EAF+LRF+Auxillary)','KWH',542.95), ('OXYGEN','NM³',42.70), ('CARBONISER','KG',4.839), ('FLUX','KG',136.961), ('ELECTRODE EAF','KG',1.033), ('ELECTRODE LRF','KG',0.658)]),
+                    ('SMS3 PROFILE',     'sms3', 1085, 21000, [('HEAT SIZE','MT',102), ('HM','MT',59.5), ('DRI','MT',53), ('SCRAP','MT',8.929), ('YIELD','%',84), ('POWER(EAF+LRF+Auxillary)','KWH',490.76), ('OXYGEN','NM³',45), ('CARBONISER','KG',4.697), ('FLUX','KG',132.658), ('ELECTRODE EAF','KG',1.11), ('ELECTRODE LRF','KG',0.515)])
+                ] %}
+                {% for title, id, max_heats_default, min_prod_default, params in f_configs %}
+                <div class="col-md-4">
+                    <div class="content-card profile-card">
+                        <div class="profile-header mb-3"><h6 class="fw-bold mb-0 text-navy">{{title}}</h6><i class="fa-solid fa-fire text-orange"></i></div>
+                        <div class="param-list">
+                            <!-- Capacity & Min Production constraints -->
+                            <div class="param-row" style="margin-bottom:4px;">
+                                <span class="fw-semibold text-navy">MAX HEATS</span>
+                                <div class="pill-group">
+                                    <input type="number" step="1" id="{{id}}_max_heats" value="{{max_heats_default}}" class="param-input">
+                                    <span class="unit">Heats</span>
+                                </div>
+                            </div>
+                            <div class="param-row" style="margin-bottom:8px;">
+                                <span class="fw-semibold text-navy">MIN PRODUCTION</span>
+                                <div class="pill-group">
+                                    <input type="number" step="1" id="{{id}}_min_prod" value="{{min_prod_default}}" class="param-input">
+                                    <span class="unit">MT</span>
+                                </div>
+                            </div>
+                            {% for l, u, v in params %}
+                            <div class="param-row"><span>{{l}}</span><div class="pill-group"><input type="number" step="0.01" id="{{id}}_{{l.lower().replace(' ','_')}}" value="{{v}}" class="param-input"><span class="unit">{{u}}</span></div></div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="tab-logistics">
+            <div class="row g-4">
+                <div class="col-md-7">
+                    <div class="content-card profile-card h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                            <h6 class="fw-bold text-navy mb-0 uppercase"><i class="fa-solid fa-boxes-stacked text-blue me-2"></i>Source Capacities & Base Rates</h6>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table master-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>SOURCE UNIT</th>
+                                        <th class="text-center">SPEC</th>
+                                        <th class="text-center">CAPACITY</th>
+                                        <th class="text-center">RATE</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="source-table-body">
+                                    {% set sources = [('BF-1','HM',83700,30931),('BF-1 PIG','PIG',0,30931),('BF-2','HM',140000,30931),('BF-2 PIG','PIG',0,30931),('DRI-1','DRI',58900,23755),('DRI-2','DRI',58900,23755),('MARKET SCRAP','SCRAP',50000,23160)] %}
+                                    {% for n, g, c, r in sources %}
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <i class="fa-solid fa-industry text-muted me-2 small"></i>
+                                                <b class="text-navy">{{n}}</b>
+                                            </div>
+                                        </td>
+                                        <td class="text-center"><span class="category-pill">{{g}}</span></td>
+                                        <td>
+                                            <div class="pill-group mx-auto" style="width: 140px;">
+                                                <input type="number" id="cap_{{n.lower().replace('-','_').replace(' ','_')}}" class="param-input flex-grow-1" value="{{c}}">
+                                                <span class="unit">MT</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="pill-group mx-auto" style="width: 130px;">
+                                                <span class="unit px-2 border-end border-start-0">₹</span>
+                                                <input type="number" id="rate_{{n.lower().replace('-','_').replace(' ','_')}}" class="param-input flex-grow-1" value="{{r}}">
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="content-card profile-card h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                            <h6 class="fw-bold text-navy mb-0 uppercase"><i class="fa-solid fa-truck-fast text-orange me-2"></i>Transport Logistics Matrix</h6>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table master-table text-center align-middle">
+                                <thead>
+                                    <tr>
+                                        <th class="text-start ps-3">SOURCE</th>
+                                        <th><i class="fa-solid fa-arrow-right text-muted me-1"></i> SMS-II</th>
+                                        <th><i class="fa-solid fa-arrow-right text-muted me-1"></i> SMS-III</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% set trans = [('BF-1',110,90),('BF-1 PIG',0,0),('BF-2',90,110),('BF-2 PIG',0,0),('DRI-1',110,90),('DRI-2',90,110),('SCRAP',0,0)] %}
+                                    {% for s, s2, s3 in trans %}
+                                    <tr>
+                                        <td class="fw-bold text-navy text-start ps-3">{{s}}</td>
+                                        <td>
+                                            <div class="pill-group mx-auto" style="width: 100px;">
+                                                <span class="unit px-2 border-end border-start-0">₹</span>
+                                                <input type="number" id="t_{{s.lower()}}_s2" class="param-input flex-grow-1" value="{{s2}}">
+                                            </div>
+                                        </td>
+                                        <td>
+                                             <div class="pill-group mx-auto" style="width: 100px;">
+                                                <span class="unit px-2 border-end border-start-0">₹</span>
+                                                <input type="number" id="t_{{s.lower()}}_s3" class="param-input flex-grow-1" value="{{s3}}">
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2-5. Solution Output (Matches Image 1 & 2) -->
+        <div class="tab-pane fade" id="tab-output">
+            <div id="output-placeholder" class="py-5 text-center">
+                <div class="placeholder-circle mb-4"><i class="fa-solid fa-bolt text-navy fs-2"></i></div>
+                <h4 class="fw-bold text-navy uppercase">Optimizer Ready</h4>
+                <button id="btn-initiate-solver" class="btn btn-run-optimizer px-5 py-3 shadow">INITIATE SOLVER ENGINE</button>
+            </div>
+
+            <div id="output-results" style="display: none;">
+                <div class="row g-4">
+                    <!-- Sidebar Matrix -->
+                    <div class="col-md-3">
+                        <div class="sidebar-objective shadow-sm mb-4">
+                            <div class="matrix-section mb-4"><h6 class="matrix-title">OBJECTIVE MATRIX</h6></div>
+                            <div class="matrix-section mb-3">
+                                <p class="matrix-label text-orange">NET OPTIMIZED PROFIT</p>
+                                <h2 class="matrix-value-large">₹<span id="res-net-optimized">0.00</span> <small class="fs-6">Cr</small></h2>
+                            </div>
+                            <div class="matrix-divider"></div>
+                            <div class="matrix-section py-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2"><span class="matrix-label-sm">GROSS COST</span><span class="matrix-value-sm" id="res-gross-cost">₹0 Cr</span></div>
+                                <div class="d-flex justify-content-between align-items-center"><span class="matrix-label-sm text-green">TOTAL CM BENEFIT</span><span class="matrix-value-sm text-green" id="res-cm-benefit">₹0 Cr</span></div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                <span class="matrix-label-sm text-white" style="opacity: 0.75;">MIN DEMAND</span>
+                                <span class="matrix-value-sm text-white" id="res-min-demand">0 MT</span>
+                            </div>
+                            </div>
+                            <div class="matrix-divider"></div>
+                            <div class="matrix-section pt-3">
+                                <p class="matrix-label-sm">PRODUCTION TARGET MT</p>
+                                <h3 class="matrix-value-mid"><span id="res-prod-vol">0</span> <small class="fs-6 opacity-75">MT Volume</small></h3>
+                            </div>
+                        </div>
+
+                        <div class="content-card shadow-sm">
+                            <h6 class="fw-bold text-navy small mb-3 uppercase">Furnace Saturation</h6>
+                            {% for id, label, max in [('nof','SMS-II NOF',858),('eaf','SMS-II EAF',264),('sms3','SMS-III',1085)] %}
+                            <div class="heat-gauge mb-3">
+                                <div class="d-flex justify-content-between small fw-bold mb-1"><span>{{label}}</span><span id="gauge-{{id}}-text">0 / {{max}}</span></div>
+                                <div class="progress" style="height: 8px;"><div id="gauge-{{id}}-bar" class="progress-bar bg-navy" style="width: 0%"></div></div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div id="scenario-comparison-panel" class="content-card shadow-sm mb-4 border-purple" style="display: none;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-bold text-purple uppercase mb-0"><i class="fa-solid fa-code-compare me-2"></i> Scenario Comparison: Base vs Current</h6>
+        <span class="badge bg-purple text-white">Live Delta</span>
+    </div>
+    <div class="row text-center">
+        <div class="col-md-4 border-end">
+            <p class="matrix-label-sm text-muted mb-1">NET PROFIT (Cr)</p>
+            <div class="d-flex justify-content-center align-items-baseline gap-2">
+                <span class="text-muted text-decoration-line-through small" id="cmp-profit-base">₹0</span>
+                <h3 class="fw-black text-navy mb-0" id="cmp-profit-curr">₹0</h3>
+            </div>
+            <div id="cmp-profit-diff" class="mt-1"></div>
+        </div>
+        <div class="col-md-4 border-end">
+            <p class="matrix-label-sm text-muted mb-1">PRODUCTION (k MT)</p>
+            <div class="d-flex justify-content-center align-items-baseline gap-2">
+                <span class="text-muted text-decoration-line-through small" id="cmp-prod-base">0</span>
+                <h3 class="fw-black text-navy mb-0" id="cmp-prod-curr">0</h3>
+            </div>
+            <div id="cmp-prod-diff" class="mt-1"></div>
+        </div>
+        <div class="col-md-4">
+            <p class="matrix-label-sm text-muted mb-1">GROSS COST (Cr)</p>
+            <div class="d-flex justify-content-center align-items-baseline gap-2">
+                <span class="text-muted text-decoration-line-through small" id="cmp-cost-base">₹0</span>
+                <h3 class="fw-black text-navy mb-0" id="cmp-cost-curr">₹0</h3>
+            </div>
+            <div id="cmp-cost-diff" class="mt-1"></div>
+        </div>
+    </div>
+</div>
+                    <!-- Main Results -->
+                    <div class="col-md-9">
+                        <div class="content-card shadow-sm mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold text-navy uppercase mb-0">OPTIMIZED ALLOCATION TABLE</h6>
+                                <button id="btn-export-excel" class="btn btn-save-config px-3 shadow-sm border-success text-success" style="font-size: 12px;">
+                                    <i class="fa-solid fa-file-excel me-1"></i> EXPORT TO EXCEL
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table master-table solution-table text-center align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>RM_ID</th><th>TYPE</th><th>CATEGORY</th><th>MIN DEMAND</th><th>MAX DEMAND</th>
+                                            <th class="bg-prod-col">NOF PROD</th><th class="bg-prod-col">EAF PROD</th><th class="bg-prod-col">SMS3 PROD</th>
+                                            <th>NOF ALLOC</th><th>EAF ALLOC</th><th>SMS3 ALLOC</th><th class="fw-bold">TOTAL</th>
+                                            <th class="text-success">BENEFIT</th><th class="text-danger">UNMET</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="res-allocation-body"></tbody>
+                                    <tfoot id="res-allocation-footer" class="table-light fw-bold text-navy"></tfoot>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Table 6 in solver.html -->
+                        <div class="content-card shadow-sm mt-4">
+                            <div class="table-header-styled">
+                                <h6 class="fw-bold text-navy uppercase mb-0">6. BF, DRI & SCRAP ALLOCATION</h6>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table solution-table text-center align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-start ps-4">SOURCE</th>
+                                            <th>SMS-II NOF QTY (MT)</th>
+                                            <th>SMS-II EAF QTY (MT)</th>
+                                            <th>SMS-III QTY (MT)</th>
+                                            <th>TOTAL ALLOCATED</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="res-source-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<template id="rm-row-template">
+    <tr class="rm-row">
+        <td class="fw-bold text-navy rm-id-text"></td>
+        <td>
+            <select class="form-select table-select rm_type">
+                <optgroup label="Billet">
+                    <option value="Billet FE550DLMH 130x130">Billet FE550DLMH 130x130</option>
+                    <option value="Billet SAE4140 165x165">Billet SAE4140 165x165</option>
+                    <option value="Billet C18 250x250">Billet C18 250x250</option>
+                    <option value="Billet S275HS 250x250">Billet S275HS 250x250</option>
+                    <option value="Billet 20MNCR5 130x130">Billet 20MNCR5 130x130</option>
+                    <option value="Billet HC42Ax 165x165">Billet HC42Ax 165x165</option>
+                    <option value="Billet Jspmmncu 250x250">Billet Jspmmncu 250x250</option>
+                </optgroup>
+                <optgroup label="Bloom">
+                    <option value="Bloom 55C11 285x390">Bloom 55C11 285x390</option>
+                    <option value="Bloom GR880NP 285x390">Bloom GR880NP 285x390</option>
+                </optgroup>
+                <optgroup label="Round">
+                    <option value="Round JSAW2 255DIA 255 mm">Round JSAW2 255DIA 255 mm</option>
+                    <option value="Round JSAW22 162DIA 162 mm">Round JSAW22 162DIA 162 mm</option>
+                    <option value="Round Us-ac 280DIA 280 mm">Round Us-ac 280DIA 280 mm</option>
+                </optgroup>
+                <optgroup label="Combi">
+                    <option value="Beam Blank C18HMN 480x420x120">Beam Blank C18HMN 480x420x120</option>
+                    <option value="Beam Blank S275HS 355x280x90">Beam Blank S275HS 355x280x90</option>
+                    <option value="Beam Blank ASTMA572GR50 480x420x120">Beam Blank ASTMA572GR50 480x420x120</option>
+                </optgroup>
+                <optgroup label="Slab">
+                    <option value="Slab JSPMA03-L 180x1300-2600 180x1300">Slab JSPMA03-L 180x1300-2600 180x1300</option>
+                    <option value="Slab JSPB05L-H 215x1300-2600 215x1300">Slab JSPB05L-H 215x1300-2600 215x1300</option>
+                </optgroup>
+                <optgroup label="Other">
+                    <option value="Unknown">Unknown</option>
+                </optgroup>
+            </select>
+        </td>
+        <td><span class="category-pill uppercase">BILLET</span></td>
+        <td class="text-center"><input type="checkbox" class="feas-check feas_nof"></td>
+        <td class="text-center"><input type="checkbox" class="feas-check feas_eaf"></td>
+        <td class="text-center"><input type="checkbox" class="feas-check feas_sms3"></td>
+        <td><input type="number" class="table-input-pill text-center min_dem fw-bold"></td>
+        <td><input type="number" class="table-input-pill text-center max_dem fw-bold"></td>
+        <td><input type="number" class="table-input-pill text-center sp_mt fw-bold"></td>
+        <td class="text-center"><i class="fa-solid fa-trash-can text-danger pointer btn-remove-row"></i></td>
+    </tr>
+</template>
+
+<script src="{{ url_for('static', filename='js/solver.js') }}" defer></script>
+{% endblock %}

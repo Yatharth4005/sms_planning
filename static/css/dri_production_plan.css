@@ -1,0 +1,75 @@
+body {
+    zoom: 0.8; 
+    background-color: #f4f7f9;
+    overflow-x: hidden;
+}
+
+.container-fluid {
+    width: 100% !important;
+}
+
+
+
+/* Custom Header Styling */
+.dri-custom-header {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 20px;
+}
+
+.dri-custom-header h1 {
+    font-size: 1.25rem;
+    color: #444;
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Table Styling */
+.dri-table-wrapper {
+    background: white;
+    padding: 15px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border-radius: 4px;
+}
+
+#driTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+}
+
+#driTable th, #driTable td {
+    border: 1px solid #e9ecef;
+    padding: 8px;
+    text-align: center;
+    color: #333;
+}
+
+#driTable th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.month-input {
+    width: 60px;
+    border: 1px solid #dee2e6;
+    padding: 4px;
+    text-align: center;
+    border-radius: 2px;
+}
+
+/* Footer Rows */
+.footer-row {
+    background-color: #f1f3f5;
+    font-weight: 700;
+}
+
+.grand-total {
+    background-color: #e9ecef;
+}
+
+tr:hover {
+    background-color: #fdfdfd;
+}

@@ -1,0 +1,534 @@
+{% extends "base.html" %}
+
+
+/* This empty block overrides the header in base.html specifically for this page */
+{% block header %}{% endblock header %}
+
+
+
+{% block content %}
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+
+<div class="planning-container p-2"> 
+    <div class="card shadow-sm border-0 mb-3 compact-header" style="border-radius: 8px;">
+        <div class="card-body d-flex justify-content-between align-items-center py-2">
+            <div class="header-left d-flex align-items-center">
+                <h3 class="fw-bold mb-0" style="color: #002147; border-right: 2px solid #dee2e6; padding-right: 12px; font-size: 1.25rem;">STEEL</h3>
+                <span class="text-muted ms-3 fw-medium" style="font-size: 0.95rem;">Monthly Planning</span>
+            </div>
+            
+            <div class="header-right d-flex gap-2 align-items-center">
+                <div class="filter-group">
+                    <label class="form-label mb-0 me-1 text-muted fw-bold" style="font-size: 11px;">FINANCIAL YEAR</label>
+                    <select id="finYearSelect" class="form-select form-select-sm shadow-sm" style="width: 120px; font-size: 0.8rem;"></select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="form-label mb-0 me-1 text-muted fw-bold" style="font-size: 11px;">MONTH</label>
+                    <select id="monthSelect" class="form-select form-select-sm shadow-sm" style="width: 110px; font-size: 0.8rem;"></select>
+                </div>
+
+
+            <button class="btn btn-warning btn-sm px-3 d-flex align-items-center gap-2 text-white" id="downloadExcelBtn" style="font-size: 0.8rem; height: 31px; background-color: #fd7e14; border-color: #fd7e14;">
+    <i class="fa-solid fa-download"></i> Download Excel
+</button>
+
+                <button class="btn btn-success btn-sm px-3 ms-2 d-flex align-items-center gap-2" id="saveAllBtn" style="font-size: 0.8rem; height: 31px;">
+                    <i class="fa-solid fa-floppy-disk"></i> Save All
+                </button>
+            </div>
+        </div>
+    </div>
+
+   <div class="row g-2 mb-4" id="summaryCards">
+    <div class="col">
+        <div class="card shadow-sm h-100 summary-card" style="border-radius: 12px; border: 2px solid #0d6efd; background-color: #f0f7ff;">
+            <div class="card-body p-2">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="fw-bold text-uppercase mb-0" style="color: #0d6efd; font-size: 0.7rem; letter-spacing: 0.5px;">No. of Heats</h6>
+                    <span class="fw-bold" style="color: #0d6efd; font-size: 0.9rem;" id="card-heats-total">0</span>
+                </div>
+                <div class="row g-0 text-center">
+                    <div class="col-4 border-end border-primary border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">NOF</div>
+                        <div class="fw-bold small" id="val-h-nof">0</div>
+                    </div>
+                    <div class="col-4 border-end border-primary border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-II</div>
+                        <div class="fw-bold small" id="val-h-e2">0</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-III</div>
+                        <div class="fw-bold small" id="val-h-e3">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm h-100 summary-card" style="border-radius: 12px; border: 2px solid #6f42c1; background-color: #f8f5fe;">
+            <div class="card-body p-2">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="fw-bold text-uppercase mb-0" style="color: #6f42c1; font-size: 0.7rem; letter-spacing: 0.5px;">Steel Prod.</h6>
+                    <span class="fw-bold" style="color: #6f42c1; font-size: 0.9rem;" id="card-steel-total">0</span>
+                </div>
+                <div class="row g-0 text-center">
+                    <div class="col-4 border-end border-purple border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">NOF</div>
+                        <div class="fw-bold small" id="val-s-nof">0</div>
+                    </div>
+                    <div class="col-4 border-end border-purple border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-II</div>
+                        <div class="fw-bold small" id="val-s-e2">0</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-III</div>
+                        <div class="fw-bold small" id="val-s-e3">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm h-100 summary-card" style="border-radius: 12px; border: 2px solid #dc3545; background-color: #fff5f5;">
+            <div class="card-body p-2">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="fw-bold text-uppercase mb-0" style="color: #dc3545; font-size: 0.7rem; letter-spacing: 0.5px;">HM Req. (MT)</h6>
+                    <span class="fw-bold" style="color: #dc3545; font-size: 0.9rem;" id="card-hm-total">0</span>
+                </div>
+                <div class="row g-0 text-center">
+                    <div class="col-4 border-end border-danger border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">NOF</div>
+                        <div class="fw-bold small" id="val-m-nof">0</div>
+                    </div>
+                    <div class="col-4 border-end border-danger border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-II</div>
+                        <div class="fw-bold small" id="val-m-e2">0</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-III</div>
+                        <div class="fw-bold small" id="val-m-e3">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm h-100 summary-card" style="border-radius: 12px; border: 2px solid #198754; background-color: #f6fff9;">
+            <div class="card-body p-2">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="fw-bold text-uppercase mb-0" style="color: #198754; font-size: 0.7rem; letter-spacing: 0.5px;">DRI Req. (MT)</h6>
+                    <span class="fw-bold" style="color: #198754; font-size: 0.9rem;" id="card-dri-total">0</span>
+                </div>
+                <div class="row g-0 text-center">
+                    <div class="col-4 border-end border-success border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">NOF</div>
+                        <div class="fw-bold small" id="val-d-nof">0</div>
+                    </div>
+                    <div class="col-4 border-end border-success border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-II</div>
+                        <div class="fw-bold small" id="val-d-e2">0</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-III</div>
+                        <div class="fw-bold small" id="val-d-e3">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm h-100 summary-card" style="border-radius: 12px; border: 2px solid #0d6efd; background-color: #f0f7ff;">
+            <div class="card-body p-2">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="fw-bold text-uppercase mb-0" style="color: #0d6efd; font-size: 0.7rem; letter-spacing: 0.5px;">Total Charge</h6>
+                    <span class="fw-bold" style="color: #0d6efd; font-size: 0.9rem;" id="card-charge-total">0</span>
+                </div>
+                <div class="row g-0 text-center">
+                    <div class="col-4 border-end border-primary border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">NOF</div>
+                        <div class="fw-bold small" id="val-c-nof">0</div>
+                    </div>
+                    <div class="col-4 border-end border-primary border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-II</div>
+                        <div class="fw-bold small" id="val-c-e2">0</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-III</div>
+                        <div class="fw-bold small" id="val-c-e3">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm h-100 summary-card" style="border-radius: 12px; border: 2px solid #cb2424; background-color: #fff6f6;">
+            <div class="card-body p-2">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="fw-bold text-uppercase mb-0" style="color: #cb2424; font-size: 0.7rem; letter-spacing: 0.5px;">Heat Size (MT)</h6>
+                    <span class="fw-bold" style="color: #cb2424; font-size: 0.9rem;" id="card-hsize-total">—</span>
+                </div>
+                <div class="row g-0 text-center">
+                    <div class="col-4 border-end border-danger border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">NOF</div>
+                        <div class="fw-bold small" id="val-hsize-nof">0</div>
+                    </div>
+                    <div class="col-4 border-end border-danger border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-II</div>
+                        <div class="fw-bold small" id="val-hsize-e2">0</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-III</div>
+                        <div class="fw-bold small" id="val-hsize-e3">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm h-100 summary-card" style="border-radius: 12px; border: 2px solid #d4a314; background-color: #fffdf1;">
+            <div class="card-body p-2">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="fw-bold text-uppercase mb-0" style="color: #d4a314; font-size: 0.7rem; letter-spacing: 0.5px;">HM / Heat</h6>
+                    <span class="fw-bold" style="color: #d4a314; font-size: 0.9rem;" id="card-hmheat-total">—</span>
+                </div>
+                <div class="row g-0 text-center">
+                    <div class="col-4 border-end border-warning border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">NOF</div>
+                        <div class="fw-bold small" id="val-hmheat-nof">0</div>
+                    </div>
+                    <div class="col-4 border-end border-warning border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-II</div>
+                        <div class="fw-bold small" id="val-hmheat-e2">0</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-III</div>
+                        <div class="fw-bold small" id="val-hmheat-e3">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <div class="card shadow-sm h-100 summary-card" style="border-radius: 12px; border: 2px solid #198754; background-color: #f6fff9;">
+            <div class="card-body p-2">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="fw-bold text-uppercase mb-0" style="color: #198754; font-size: 0.7rem; letter-spacing: 0.5px;">Yield (%)</h6>
+                    <span class="fw-bold" style="color: #198754; font-size: 0.9rem;" id="card-yield-total">—</span>
+                </div>
+                <div class="row g-0 text-center">
+                    <div class="col-4 border-end border-success border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">NOF</div>
+                        <div class="fw-bold small" id="val-yield-nof">0%</div>
+                    </div>
+                    <div class="col-4 border-end border-success border-opacity-25">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-II</div>
+                        <div class="fw-bold small" id="val-yield-e2">0%</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="text-muted mb-0" style="font-size: 0.6rem;">EAF-III</div>
+                        <div class="fw-bold small" id="val-yield-e3">0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+
+    <div class="monthly-table-wrapper shadow-sm">
+        <table class="table table-bordered text-center align-middle mb-0" id="monthlyPlanningTable">
+            <thead class="sticky-header">
+                <tr>
+                    <th rowspan="2" class="sticky-col-header">Date</th>
+                    <th colspan="7">No. of Heats
+                        <i class="fa-solid fa-calculator" style="cursor:pointer; color:#ffc107;" 
+                   onclick="new bootstrap.Modal(document.getElementById('calcSettingsModal')).show()">
+                        </i>
+                    </th> 
+                    <th colspan="4">Steel Production (MT)</th>
+                    <th colspan="3">HM %</th>
+                    <th colspan="4">HM Requirement</th>
+                    <th colspan="4">DRI (Lumps) Requirement</th>
+                    <th colspan="4" class="grand-total-header">Total Charge</th>
+                    <th colspan="3" style="background-color: #e9ecef;">GPI Requirement</th> 
+
+                    <th colspan="2">No. of Buckets</th>
+                    <th colspan="2">Scrap</th>
+                    <th colspan="2">Parsada
+                        <i class="fa-solid fa-calculator ms-1" style="cursor:pointer; color:#ffc107; font-size: 0.85rem;" 
+                           onclick="new bootstrap.Modal(document.getElementById('parsadaFactorModal')).show()">
+                        </i>
+                    </th>
+                    <th colspan="2">DRI Fines (+1-3 mm)</th>
+                    <th colspan="2">Bucket Charge</th>
+                    <th colspan="3" style="background-color: #2d3748; color: #fff;">Yield %</th>
+                    <th rowspan="2">Action</th>
+                </tr>
+                <tr class="sub-header">
+                    <th>SD NOF</th><th>NOF</th>
+                    <th>SD EAF-II</th><th>EAF-II</th>
+                    <th>SD EAF-III</th><th>EAF-III</th>
+                    <th>TOTAL</th>
+                    
+                    <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th>TOTAL</th>
+                    <th>NOF</th><th>EAF-II</th><th>EAF-III</th>
+                    <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th>TOTAL</th>
+                    <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th>TOTAL</th>
+                    
+                    <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th>TOTAL</th>
+                    <th>NOF</th><th>EAF-II</th><th>EAF-III</th>
+
+                    <th>EAF-II</th><th>EAF-III</th> <th>EAF-II</th><th>EAF-III</th> <th>EAF-II</th><th>EAF-III</th> <th>EAF-II</th><th>EAF-III</th> <th>EAF-II</th><th>EAF-III</th> <th>NOF (%)</th><th>EAF-II (%)</th><th>EAF-III (%)</th> 
+                </tr>
+            </thead>
+            <tbody id="planningBody"></tbody>
+            <tfoot class="fw-bold" style="background-color: #f1f7ff; color: #002147; border-top: 2px solid #002147;">
+                <tr id="totalRow">
+                    <td class="sticky-col-cell">TOTAL</td>
+                    <td>-</td> <td id="total-h-nof">0</td>
+                    <td>-</td> <td id="total-h-e2">0</td>
+                    <td>-</td> <td id="total-h-e3">0</td>
+                    <td id="total-h-tot">0</td>
+                    
+                    <td id="total-s-nof">0</td><td id="total-s-e2">0</td><td id="total-s-e3">0</td><td id="total-s-tot">0</td>
+                    <td>-</td><td>-</td><td>-</td>
+                    <td id="total-m-nof">0</td><td id="total-m-e2">0</td><td id="total-m-e3">0</td><td id="total-m-tot">0</td>
+                    <td id="total-d-nof">0</td><td id="total-d-e2">0</td><td id="total-d-e3">0</td><td id="total-d-tot">0</td>
+                    <td id="total-c-nof">0</td><td id="total-c-e2">0</td><td id="total-c-e3">0</td><td id="total-c-gt">0</td>
+                    <td id="total-gpi-nof">0</td>
+                    <td id="total-gpi-e2">0</td>
+                    <td id="total-gpi-e3">0</td>
+                   
+                    <td id="total-b-e2">0</td><td id="total-b-e3">0</td>
+                    <td id="total-sc-e2">0</td><td id="total-sc-e3">0</td>
+                    <td id="total-p-e2">0</td><td id="total-p-e3">0</td>
+                    <td id="total-df-e2">0</td><td id="total-df-e3">0</td>
+                    <td id="total-bc-e2">0</td><td id="total-bc-e3">0</td>
+                   
+                    <td class="text-muted">-</td><td class="text-muted">-</td><td class="text-muted">-</td>
+                    <td>-</td> 
+                </tr>
+            </tfoot>
+        </table>
+<div class="modal fade" id="calcSettingsModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-light">
+                <h6 class="modal-title fw-bold"><i class="fa-solid fa-gears me-2"></i>Cycle Configuration</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <label class="small fw-bold text-muted">NOF EBT Every (Heats)</label>
+                        <input type="number" id="thr-nof-ebt" class="form-control form-control-sm" value="300">
+                    </div>
+                    <div class="col-6">
+                        <label class="small fw-bold text-muted">Shell after 'X' EBTs</label>
+                        <input type="number" id="thr-nof-cycle" class="form-control form-control-sm" value="4">
+                    </div>
+                    <div class="col-12">
+                        <label class="small fw-bold text-muted">EAF Shell Threshold (Heats)</label>
+                        <input type="number" id="thr-eaf-shell" class="form-control form-control-sm" value="420">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary btn-sm w-100" onclick="saveThresholds()">Apply & Recalculate Timeline</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="parsadaFactorModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header bg-light">
+                <h6 class="modal-title fw-bold"><i class="fa-solid fa-calculator me-2"></i>Parsada Parameter</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <label class="small fw-bold text-muted mb-1">Multiplier Factor (MT/bucket)</label>
+                        <input type="number" id="ui-parsada-multiplier" class="form-control form-control-sm text-center fw-bold" value="5" step="0.1" min="0">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer p-2">
+                <button class="btn btn-primary btn-sm w-100" onclick="updateParsadaMultiplierFactor()">Apply & Recalculate</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </div>
+
+
+    <div class="maintenance-dashboard-panel mt-5 mb-5">
+    <div class="d-flex align-items-center justify-content-between mb-4 px-2">
+        <div class="dashboard-section-title">
+            <i class="fa-solid fa-chart-line text-navy me-2"></i>
+            <span>Automated Maintenance &amp; Campaign Tracking</span>
+        </div>
+        <div class="status-indicator-tag">
+            <span class="dot-pulse"></span> Operations Live Forecast
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-xl-4 col-md-12">
+            <div class="furnace-insight-card h-100 border-top-nof">
+                <div class="card-unit-header">
+                    <div class="unit-title-group">
+                        <div class="icon-avatar nof-avatar"><i class="fa-solid fa-fire-burner"></i></div>
+                        <div>
+                            <h5 class="m-0 text-navy fw-bold" style="font-size: 0.95rem;">New Oxygen Furnace</h5>
+                            <span class="text-muted text-uppercase tracking-wider fw-semibold" style="font-size: 0.65rem;">Unit Code: NOF</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-unit-body">
+                    <div class="row g-2 mb-3 text-center">
+                        <div class="col-6">
+                            <div class="metric-mini-box">
+                                <span class="mini-label">EBT Total</span>
+                                <span class="badge bg-ebt font-monospace custom-badge-lg" id="panel-count-nof-ebt">0</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="metric-mini-box">
+                                <span class="mini-label">Shell Total</span>
+                                <span class="badge bg-shell font-monospace custom-badge-lg" id="panel-count-nof-shl">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-strip border-bottom-dash pb-2 mb-2">
+                        <span class="strip-label"><i class="fa-solid fa-history text-secondary me-1"></i> Last Maintenance:</span>
+                        <span class="strip-value text-dark fw-bold" id="panel-last-nof">—</span>
+                    </div>
+                    <div class="timeline-strip mb-3">
+                        <span class="strip-label"><i class="fa-solid fa-hourglass-start text-danger me-1"></i> Next Upcoming Run:</span>
+                        <span class="strip-value-badge" id="panel-next-nof">—</span>
+                    </div>
+
+                    <div class="log-matrix-box">
+                        <div class="log-matrix-title">Monthly Sequence Log</div>
+                        <div class="log-matrix-list" id="log-list-nof">
+                            <div class="text-muted small ps-2 py-1">No shifts planned</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-md-6">
+            <div class="furnace-insight-card h-100 border-top-e2">
+                <div class="card-unit-header">
+                    <div class="unit-title-group">
+                        <div class="icon-avatar e2-avatar"><i class="fa-solid fa-bolt-lightning"></i></div>
+                        <div>
+                            <h5 class="m-0 text-navy fw-bold" style="font-size: 0.95rem;">Electric Arc Furnace II</h5>
+                            <span class="text-muted text-uppercase tracking-wider fw-semibold" style="font-size: 0.65rem;">Unit Code: EAF-2</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-unit-body">
+                    <div class="row g-2 mb-3 text-center">
+                        <div class="col-6">
+                            <div class="metric-mini-box disabled-strip">
+                                <span class="mini-label">EBT Total</span>
+                                <span class="text-muted font-monospace small">—</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="metric-mini-box">
+                                <span class="mini-label">Shell Total</span>
+                                <span class="badge bg-shell font-monospace custom-badge-lg" id="panel-count-e2-shl">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-strip border-bottom-dash pb-2 mb-2">
+                        <span class="strip-label"><i class="fa-solid fa-history text-secondary me-1"></i> Last Maintenance:</span>
+                        <span class="strip-value text-dark fw-bold" id="panel-last-e2">—</span>
+                    </div>
+                    <div class="timeline-strip mb-3">
+                        <span class="strip-label"><i class="fa-solid fa-hourglass-start text-danger me-1"></i> Next Upcoming Run:</span>
+                        <span class="strip-value-badge" id="panel-next-e2">—</span>
+                    </div>
+
+                    <div class="log-matrix-box">
+                        <div class="log-matrix-title">Monthly Sequence Log</div>
+                        <div class="log-matrix-list" id="log-list-e2">
+                            <div class="text-muted small ps-2 py-1">No shifts planned</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-md-6">
+            <div class="furnace-insight-card h-100 border-top-e3">
+                <div class="card-unit-header">
+                    <div class="unit-title-group">
+                        <div class="icon-avatar e3-avatar"><i class="fa-solid fa-bolt-lightning"></i></div>
+                        <div>
+                            <h5 class="m-0 text-navy fw-bold" style="font-size: 0.95rem;">Electric Arc Furnace III</h5>
+                            <span class="text-muted text-uppercase tracking-wider fw-semibold" style="font-size: 0.65rem;">Unit Code: EAF-3</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-unit-body">
+                    <div class="row g-2 mb-3 text-center">
+                        <div class="col-6">
+                            <div class="metric-mini-box disabled-strip">
+                                <span class="mini-label">EBT Total</span>
+                                <span class="text-muted font-monospace small">—</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="metric-mini-box">
+                                <span class="mini-label">Shell Total</span>
+                                <span class="badge bg-shell font-monospace custom-badge-lg" id="panel-count-e3-shl">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-strip border-bottom-dash pb-2 mb-2">
+                        <span class="strip-label"><i class="fa-solid fa-history text-secondary me-1"></i> Last Maintenance:</span>
+                        <span class="strip-value text-dark fw-bold" id="panel-last-e3">—</span>
+                    </div>
+                    <div class="timeline-strip mb-3">
+                        <span class="strip-label"><i class="fa-solid fa-hourglass-start text-danger me-1"></i> Next Upcoming Run:</span>
+                        <span class="strip-value-badge" id="panel-next-e3">—</span>
+                    </div>
+
+                    <div class="log-matrix-box">
+                        <div class="log-matrix-title">Monthly Sequence Log</div>
+                        <div class="log-matrix-list" id="log-list-e3">
+                            <div class="text-muted small ps-2 py-1">No shifts planned</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/monthly.css') }}">
+<script src="{{ url_for('static', filename='js/monthly.js') }}"></script>
+{% endblock %}

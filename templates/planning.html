@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/planning.css') }}">
+
+
+<div class="container-fluid py-3">
+    <div id="summaryCardsContainer" class="row g-3 flex-nowrap overflow-auto pb-2">
+        </div>
+</div>
+
+
+
+<div id="main-content-wrapper">
+    
+    <div id="blocksContainer"></div>
+</div>
+
+<div class="modal fade" id="calcSettingsModal" tabindex="-1" aria-labelledby="calcSettingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-light">
+                <h5 class="modal-title" id="calcSettingsModalLabel">
+                    <i class="fas fa-calculator me-2 text-primary"></i>Calculation Configuration
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="view-logic-content" class="p-3 bg-light rounded border small text-muted">
+                    </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/planning.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block header %}{% endblock header %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sms_caster_monthly.css') }}">
+
+<div class="erp-viewport">
+    <header class="erp-header-professional">
+    <div class="header-main-row">
+        <div class="brand-identity">
+            <span class="brand-logo">CASTER</span>
+            <span class="brand-divider">|</span>
+            <span class="page-title-main">Monthly Planning</span>
+        </div>
+
+        <div class="header-right-controls">
+            <div class="nav-toggle-container">
+                <div class="nav-card active" onclick="handleCardToggle(this, 'sms2')">
+                    <i class="fa-solid fa-industry"></i>
+                    <span>SMS-II UNIT</span>
+                </div>
+                <div class="nav-card" onclick="handleCardToggle(this, 'sms3')">
+                    <i class="fa-solid fa-industry"></i>
+                    <span>SMS-III UNIT</span>
+                </div>
+                <div class="nav-card" id="btn-section-analysis" onclick="handleCardToggle(this, 'section_wise')">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>SECTION ANALYSIS</span>
+                </div>
+            </div>
+
+            <div class="period-selectors">
+                <div class="select-wrapper" id="month-wrapper">
+    <label>MONTH</label>
+    <select id="month-select" onchange="switchViewMode()">
+        <option value="0">January</option>
+        <option value="1">February</option>
+        <option value="2">March</option>
+        <option value="3">April</option> <option value="4">May</option>
+        <option value="5">June</option>
+        <option value="6">July</option>
+        <option value="7">August</option>
+        <option value="8">September</option>
+        <option value="9">October</option>
+        <option value="10">November</option>
+        <option value="11">December</option>
+    </select>
+</div>
+
+<div class="select-wrapper">
+    <label>YEAR</label>
+    <select id="year-range" onchange="switchViewMode()">
+        <option value="2025">2025-26</option>
+        <option value="2026">2026-27</option> <option value="2027">2027-28</option>
+    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="erp-main">
+    <div class="modern-schedule-banner">
+        <div class="banner-info">
+            <div class="calendar-accent"><i class="fa-solid fa-calendar-check"></i></div>
+            <div class="text-group">
+                <span class="label-tiny">ACTIVE PLANNING PERIOD</span>
+                <span class="value-large" id="schedule-label">April 2026</span>
+            </div>
+        </div>
+        <div class="banner-status">
+            <span class="status-indicator-modern pulse"></span>
+            <span class="status-label-modern"></span>
+        </div>
+    </div>
+
+    <div class="summary-card-row" id="monthly-summary-bar"></div>
+
+    <div id="dynamic-view-container" class="fade-in shadow-sm"></div>
+</main>
+
+    
+</div>
+
+<script src="{{ url_for('static', filename='js/sms_caster_monthly.js') }}"></script>
+{% endblock %}

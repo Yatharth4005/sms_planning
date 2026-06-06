@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="planning-container p-3">
+    <div class="row mb-4 align-items-end g-3">
+        <div class="col-md-3">
+            <label class="form-label fw-bold">Planning Month</label>
+            <select id="monthSelect" class="form-select shadow-sm"></select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label fw-bold">Year</label>
+            <input type="number" id="yearSelect" class="form-control shadow-sm" value="2024">
+        </div>
+        <div class="col-md-7 text-end">
+            <span class="badge bg-info text-dark p-2">Auto-Calculation Mode Active</span>
+        </div>
+    </div>
+
+    <div class="table-responsive shadow monthly-table-wrapper">
+        <table class="table table-bordered table-sm text-center align-middle mb-0" id="monthlyPlanningTable">
+            <thead class="table-dark sticky-header">
+                <tr>
+                    <th rowspan="2" class="sticky-col">Date</th>
+                    <th rowspan="2">Shop</th>
+                    <th rowspan="2" style="min-width: 160px;">Shutdown Planning</th>
+                    <th colspan="4">No. of Heats</th>
+                    <th colspan="4">Steel Production (MT)</th>
+                    <th colspan="4">HM Requirement</th>
+                    <th colspan="4">DRI (Lumps) Requirement</th>
+                    <th rowspan="2" class="table-primary text-dark">Total Charge</th>
+                </tr>
+                <tr class="sub-header">
+                    <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th>TOTAL</th>
+                    <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th>TOTAL</th>
+                    <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th>TOTAL</th>
+                    <th>NOF</th><th>EAF-II</th><th>EAF-III</th><th>TOTAL</th>
+                </tr>
+            </thead>
+            <tbody id="planningBody">
+                </tbody>
+        </table>
+    </div>
+</div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/monthly.css') }}">
+<script src="{{ url_for('static', filename='js/monthly.js') }}"></script>
+{% endblock %}
