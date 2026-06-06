@@ -87,19 +87,15 @@ Open your terminal in the `sms_planning` root directory and activate the virtual
 venv\Scripts\activate.bat
 ```
 
-### Step 2: Configure the Database
-The database URL is managed via environment variables. By default, it looks for `DATABASE_URL`. If not set, it defaults to the local Dockerized Postgres database mapping:
-`postgresql://samayak:samayak@localhost:5432/steel_plant_planning`
-
 Make sure the PostgreSQL instance is running before launching the server.
 
-### Step 3: Ingest Section Master Data
+### Step 2: Ingest Section Master Data
 To pre-load section master specifications from `section.xlsx` into the database:
 ```powershell
 python import_data.py
 ```
 
-### Step 4: Run the Flask Application
+### Step 3: Run the Flask Application
 Start the development server with:
 ```powershell
 python app.py
